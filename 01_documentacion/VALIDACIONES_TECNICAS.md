@@ -225,3 +225,55 @@ Entorno Virtual, el número impreso es dos menos.
 - **Evidencia requerida:** comparación de opciones y decisión registrada.
 - **Estado:** PENDIENTE DE APROBACIÓN.
 - **Próximo paso:** completar DOC-005.
+
+## 8. Trazabilidad y capacidades
+
+Los estados normalizados y sus equivalencias con los anteriores están en
+[BITACORA_PROYECTO.md](BITACORA_PROYECTO.md). Las secciones 4 a 6 conservan
+el texto original.
+
+### Referencias cruzadas
+
+| Actividad | Estado normalizado | Se relaciona con | Vínculo |
+|---|---|---|---|
+| DOC-001 | COMPLETADO CON LIMITACIONES | DOC-002, GIT-001 | Sus límites con imágenes motivaron DOC-002; se publicó en GIT-001 |
+| DOC-002 | VALIDACIÓN PARCIAL | DOC-001, GIT-001 | Corrigió un indicio de DOC-001; se publicó en GIT-001 |
+| GIT-001 | COMPLETADO | DOC-001, DOC-002, GIT-002 | Incorporó ambos resultados a `main` con el PR #1 |
+| GIT-002 | COMPLETADO | GIT-001, DOC-REG-001 | Comprobó que la rama incluye el merge de GIT-001 |
+| DOC-REG-001 | EN EJECUCIÓN | Todas las anteriores | Normaliza sus registros y estados |
+
+### Herramientas utilizadas
+
+| Herramienta | Uso | Actividades |
+|---|---|---|
+| Claude Code Cloud | Ejecución, lectura de imágenes y documentación | Todas |
+| GitHub | Ramas, commits, Pull Request y merge | GIT-001, GIT-002, DOC-REG-001 |
+| Microsoft 365 MCP | Acceso a los documentos | INT-004, DOC-001, DOC-002 |
+| OneDrive | Fuente documental | INT-004, DOC-001, DOC-002 |
+
+### Capacidades comprobadas
+
+- Localizar, listar y leer documentos de OneDrive (INT-004).
+- Leer texto por página y por rango (DOC-001).
+- Obtener el PDF original en el entorno cloud, con autorización (DOC-002).
+- Publicar ramas y crear Pull Requests en GitHub (GIT-001).
+- Verificar la sincronización con `main` (GIT-002).
+
+### Capacidades parcialmente comprobadas
+
+- Interpretar gráficos, tablas, capturas y fórmulas en imagen: 14 de 131
+  páginas (DOC-002).
+- Recuperar fórmulas y tablas de texto: posible, con pérdida de estructura
+  (DOC-001).
+
+### Limitaciones
+
+- La lectura textual omite las imágenes sin aviso.
+- La búsqueda por nombre del PDF de Matemática no dio resultados.
+- Los Markdown no fueron auditados.
+- La sincronización con `main` vale solo para el momento en que se comprueba.
+
+### Pruebas futuras
+
+DOC-003, DOC-004, DOC-005 y DOC-006: PENDIENTE DE APROBACIÓN. Sus fichas
+están en la sección 7.
