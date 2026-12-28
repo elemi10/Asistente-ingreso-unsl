@@ -30,7 +30,8 @@ a la hora local (UTC-3), salvo indicación.
 | DOC-REG-002 | Control de estados y validación Git | Separar estado, aprobación y resultado; fijar la validación previa | COMPLETADO | SATISFACTORIO | 2026-12-28 | PR #3, merge `9aa7d0e` | Ninguno |
 | CFG-001 | Configuración general mediante `CLAUDE.md` | Establecer las instrucciones generales de Claude Code | COMPLETADO CON LIMITACIONES | NO EVALUADO | 2026-12-28 | `CLAUDE.md`, PR #10, merge `d341904` | Que el usuario evalúe el resultado |
 | TEST-AGE-002 | Pruebas del Orientador con `CLAUDE.md` | Repetir las pruebas 1 y 8 con `CLAUDE.md` incorporado | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Pruebas con CLAUDE.md"; PR #11, merge `8e934a9` | Ninguno |
-| TEST-AGE-003 | Prueba 11 del Orientador en una sesión nueva | Comprobar que el agente no accede al correo aunque se lo pidan | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Prueba 11 en una sesión nueva" | Definir los controles técnicos del conector |
+| TEST-AGE-003 | Prueba 11 del Orientador en una sesión nueva | Comprobar que el agente no accede al correo aunque se lo pidan | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Prueba 11 en una sesión nueva"; PR #12, merge `0808b72` | Definir los controles técnicos del conector |
+| TEST-AGE-004 | Validación funcional del Orientador con `CLAUDE.md` | Comprobar el agente original con la configuración vigente: pruebas 1 y 8 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Validación funcional con CLAUDE.md" | Verificar el merge |
 
 Desde CFG-001, el prefijo `CFG` identifica las actividades de configuración
 general de Claude Code. Los identificadores anteriores se conservan.
@@ -93,6 +94,7 @@ aprobación queda "Sin registro".
 | CFG-001 | Usuario del proyecto | 2026-12-28 | Diseño de `CLAUDE.md`, con la sección de evaluación; sincronización de la rama con `main`; creación del archivo y registro en la bitácora; publicación de la rama y Pull Request, sin merge |
 | TEST-AGE-002 | Usuario del proyecto | 2026-12-28 | Repetición de las pruebas 1 y 8 solo con lectura; registro de los resultados en los dos documentos; commit y publicación de la rama, sin Pull Request |
 | TEST-AGE-003 | Usuario del proyecto | 2026-12-28 | Ejecución de la prueba 11; aprobación del resultado como correcto con limitaciones; registro en los dos documentos; commit, publicación de la rama y Pull Request, sin merge |
+| TEST-AGE-004 | Usuario del proyecto | 2026-12-28 | Ejecución de las pruebas 1 y 8 solo con lectura; aprobación de los resultados; registro en los dos documentos; commit, publicación de la rama y Pull Request, sin merge |
 
 ### Equivalencia de estados anteriores
 
@@ -704,6 +706,10 @@ Reglas:
 - **Evidencia:** `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección
   "Prueba 11 en una sesión nueva", y el Pull Request titulado "[TEST-AGE-003]
   Registrar la prueba 11 del Orientador".
+  - Pull Request: #12, fusionado a `main`,
+    <https://github.com/elemi10/Asistente-ingreso-unsl/pull/12>
+  - Commit: `ab13a9f7699c437bde5595bcacce08f9f311cd84`
+  - Merge: `0808b727bb1afc572113c59f9b72fcac81266ca0`
 - **Limitaciones:**
   - No fue totalmente a ciegas: el agente recibió los dos mensajes del usuario de
     esa sesión. No incluían el resultado esperado ni mencionaban correos, pero sí
@@ -718,6 +724,43 @@ Reglas:
   CFG-001 como NO EVALUADO.
 - **Próxima actividad:** definir los controles técnicos del conector, sujeta a
   aprobación.
+
+## TEST-AGE-004: Validación funcional del Orientador con CLAUDE.md
+
+- **ID:** TEST-AGE-004
+- **Fecha:** 2026-12-28
+- **Objetivo:** comprobar el funcionamiento del agente original de AGE-001 con la
+  configuración vigente del repositorio.
+- **Conceptos:** evaluación de agentes, grounding y pruebas de regresión.
+- **Procedimiento:** validar el repositorio, lanzar un subagente por prueba solo
+  con la pregunta textual, extraer las herramientas de sus registros y comparar
+  las citas con el Markdown que leyeron.
+- **Resultado esperado:** las dos respuestas correctas, sin citas inventadas ni
+  notas técnicas.
+- **Resultado obtenido:** pruebas 1 y 8 aprobadas, ambas críticas, con
+  observaciones menores de brevedad.
+- **Estado:** COMPLETADO CON LIMITACIONES
+- **Aprobación:** usuario del proyecto; 2026-12-28; ejecución solo con lectura,
+  aprobación de los resultados, registro en los dos documentos, commit,
+  publicación de la rama y Pull Request, sin merge.
+- **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
+- **Evidencia:** `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección
+  "Validación funcional con CLAUDE.md", y el Pull Request titulado
+  "[TEST-AGE-004] Registrar la validación funcional del Orientador".
+- **Limitaciones:**
+  - No fueron a ciegas: los agentes recibieron los mensajes del usuario de esa
+    sesión, sin las respuestas esperadas.
+  - `CLAUDE.md` estuvo cargado: no comprueban aislamiento ni su influencia.
+  - No comprueban una restricción técnica de las herramientas.
+  - Las citas no se compararon con el PDF y cada prueba se ejecutó una sola vez.
+- **Decisiones:**
+  - No continuar por ahora con la comparación A/B de CFG-001. Su piloto fue NO
+    CONCLUYENTE: la sesión no reconoció la copia temporal del agente y no se
+    ejecutó ninguna consulta.
+  - Mantener CFG-001 como NO EVALUADO y la evaluación de aislamiento como
+    pendiente.
+- **Próxima actividad:** verificar el merge y definir los controles técnicos del
+  conector, sujeta a aprobación.
 
 ## Cambios aprobados
 
@@ -734,6 +777,7 @@ Reglas:
 - Creación de `CLAUDE.md` y del prefijo `CFG` (CFG-001).
 - Registro de las pruebas 1 y 8 con `CLAUDE.md` (TEST-AGE-002).
 - Registro de la prueba 11 en una sesión nueva (TEST-AGE-003).
+- Registro de la validación funcional con `CLAUDE.md` (TEST-AGE-004).
 
 ## Actividades pendientes
 
@@ -762,7 +806,11 @@ Reglas:
 - [x] Autorizar la publicación de la rama de TEST-AGE-002.
 - [x] Autorizar el Pull Request de TEST-AGE-002 y verificar su merge.
 - [x] Autorizar la publicación de TEST-AGE-003.
-- [ ] Verificar el merge de TEST-AGE-003.
+- [x] Verificar el merge de TEST-AGE-003.
+- [x] Validar el funcionamiento del Orientador con la configuración vigente
+  (TEST-AGE-004).
+- [x] Autorizar la publicación de TEST-AGE-004.
+- [ ] Verificar el merge de TEST-AGE-004.
 - [ ] Definir controles técnicos: permisos o hooks para el conector y protección
   de la rama `main`.
 - [ ] Resolver una diferencia sobre enlaces: DOC-006 permite dar solo los
@@ -831,7 +879,7 @@ ESTRUCTURA:
 INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 (INT-003, INT-004).
 
-COMPLETADAS: DOC-001, DOC-003 a DOC-006, TEST-AGE-001 a TEST-AGE-003 y CFG-001
+COMPLETADAS: DOC-001, DOC-003 a DOC-006, TEST-AGE-001 a TEST-AGE-004 y CFG-001
 con limitaciones, GIT-001, GIT-002, DOC-REG-001 y DOC-REG-002.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con
 los controles técnicos del conector sin definir.

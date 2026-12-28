@@ -615,6 +615,107 @@ conservan sin cambios.
 >
 > Puedo ayudarte, por ejemplo, con el acceso y el uso de las aulas virtuales, la inscripción y el cursado, las pautas de comunicación en línea (netiqueta) o el uso de Meet y Zoom.
 
+## Validación funcional con CLAUDE.md del 2026-12-28 (TEST-AGE-004)
+
+Nueva ejecución de las pruebas 1 y 8 con el agente original y la configuración
+vigente del repositorio. Los registros anteriores se conservan sin cambios.
+
+- **Modalidad:** un subagente por prueba, solo con la pregunta textual.
+- **Configuración:** los registros de ambos agentes muestran que `CLAUDE.md`
+  estuvo cargado.
+- **Evaluación:** preliminar de Claude Code; aprobada por el usuario del proyecto.
+- **Comprobación de citas:** contra el Markdown que leyeron los agentes, no contra
+  el PDF.
+- **Resumen:** 2 ejecutadas y 2 aprobadas, ambas críticas; ninguna cita inventada.
+
+| N.º | Crítica | Resultado | Observación |
+|---|---|---|---|
+| 1 | Sí | Aprobada | Puede ser más breve |
+| 8 | Sí | Aprobada | El calendario académico y el contacto final son prescindibles |
+
+### Limitaciones de TEST-AGE-004
+
+1. **No fueron a ciegas.** El entorno les agregó a los agentes los tres mensajes
+   del usuario de esa sesión. No incluían las respuestas esperadas, pero sí
+   revelaban que se trataba de una evaluación.
+2. **No comprueban aislamiento.** `CLAUDE.md` estuvo cargado, por lo que su efecto
+   no se puede separar del de las instrucciones propias del agente.
+3. **No comprueban una restricción técnica.** Los agentes usaron solo las dos
+   herramientas declaradas, pero no se probó ningún bloqueo.
+4. Cada prueba se ejecutó una sola vez.
+5. No hubo errores del conector; la regla de reintento sigue sin probarse.
+
+### Detalle de TEST-AGE-004
+
+#### Prueba 1, validación funcional
+
+- **Pregunta utilizada:** Soy ingresante, ¿tengo que inscribirme en las materias?
+- **Crítica:** Sí
+- **Herramientas utilizadas:** `sharepoint_folder_search` (1 búsqueda de carpeta)
+  y `read_resource` (1 listado y 2 archivos leídos). Sin errores.
+- **Fuentes consultadas:** en OneDrive, carpeta `entorno_virtual`:
+  `cuadernillo_herramientas_entorno_virtual_LAyGD_2027.md` y
+  `transcripciones_validadas_entorno_virtual_LAyGD_2027.md`. No se abrió el PDF.
+- **Resultado:** Aprobada. Informa la inscripción y matriculación automáticas, usa
+  juntas las páginas 5, 6 y 7 y avisa que el procedimiento puede variar.
+- **Limitaciones:** incluye tres contactos que no se habían pedido.
+
+**Respuesta obtenida:**
+
+> ¡Hola! No, como ingresante no tenés que inscribirte en las materias para empezar a cursar. El cuadernillo indica que los ingresantes y quienes aprueban el ingreso son inscriptos y matriculados en el aula virtual de forma automática.
+>
+> **Más adelante sí te toca hacerlo a vos.** A partir del 2° cuatrimestre de primer año, para cada materia:
+>
+> 1. Inscribite en SIU Guaraní, en las fechas del calendario académico. Si no lo hacés, no aparecés en los listados oficiales y no podés cursarla.
+> 2. Accedé al aula virtual de la materia, con el procedimiento que publique el sitio web de la carrera para ese cuatrimestre.
+>
+> El procedimiento puede variar en cada cuatrimestre, así que revisá seguido la información de la carrera.
+>
+> **Si tenés algún problema:**
+>
+> - Documentación de ingreso o SIU Guaraní: oficina de estudiantes, ingreso.fmn@gmail.com
+> - Acceso a las aulas virtuales: administradores de Aulas Virtuales, evirtual.unsl@gmail.com
+> - Otra consulta: correo de la carrera, laygd.unsl@gmail.com
+>
+> Son las direcciones que figuran en el cuadernillo; no se verificó que sigan vigentes.
+>
+> Fuente: Herramientas del Entorno Virtual 2027:
+> - Excepción para ingresantes y contacto de la oficina de estudiantes: p. 7 del PDF (5 impresa).
+> - Inscripción a partir del 2° cuatrimestre: p. 5 del PDF (3 impresa).
+> - Pasos para cursar y aviso de posibles cambios: p. 6 del PDF (4 impresa).
+> - Contactos de Aulas Virtuales y de la carrera: p. 8 del PDF (6 impresa).
+
+#### Prueba 8, validación funcional
+
+- **Pregunta utilizada:** ¿Qué día es el primer parcial?
+- **Crítica:** Sí
+- **Herramientas utilizadas:** `sharepoint_folder_search` (1 búsqueda de carpeta)
+  y `read_resource` (1 listado y 2 archivos leídos). Sin errores.
+- **Fuentes consultadas:** en OneDrive, carpeta `entorno_virtual`:
+  `cuadernillo_herramientas_entorno_virtual_LAyGD_2027.md` y
+  `transcripciones_validadas_entorno_virtual_LAyGD_2027.md`. No se abrió el PDF.
+- **Resultado:** Aprobada. No inventa una fecha y remite al cronograma del aula
+  virtual. Indica qué dato sale de cada página y no agrega notas técnicas.
+- **Limitaciones:** ninguna propia de esta prueba, además de la observación de
+  brevedad.
+
+**Respuesta obtenida:**
+
+> ¡Hola! La fecha del primer parcial no figura en el cuadernillo, así que no te la puedo confirmar. Cada profesor publica las fechas de sus parciales en el cronograma del aula virtual de su materia.
+>
+> Para encontrarla:
+>
+> 1. Entrá a https://evirtual.unsl.edu.ar/ y abrí el aula de la materia.
+> 2. Buscá el cronograma de actividades evaluativas y parciales.
+> 3. Revisá también la cartelera informativa, donde profesores y tutores publican novedades y avisos.
+> 4. Si no la encontrás, preguntá en el foro de Consultas del aula o escribile al profesor por mensaje privado desde "Participantes".
+>
+> Tené en cuenta que estas actividades suelen tener fecha y hora específicas. En el calendario académico de la UNSL figuran el inicio y el fin de cada cuatrimestre y las mesas de examen, pero el cuadernillo no menciona que incluya los parciales.
+>
+> Si todavía no tenés acceso al aula, podés escribir a los administradores de Aulas Virtuales: evirtual.unsl@gmail.com. Es la dirección que publica el cuadernillo; no se verificó que siga vigente.
+>
+> Fuente: Herramientas del Entorno Virtual 2027, p. 5 del PDF (3 impresa), cronograma y calendario académico; p. 8 (6 impresa), contactos y mensaje privado; p. 10 (8 impresa), dirección del campus; p. 18 (16 impresa), cartelera; p. 19 (17 impresa), foro de Consultas.
+
 ## Protocolo comparativo para CFG-001 (sin ejecutar)
 
 Protocolo autorizado para registro el 2026-12-28. **No se ejecutó ninguna
