@@ -18,14 +18,14 @@ a la hora local (UTC-3), salvo indicación.
 | INT-006 | Sin descripción registrada | Sin registro | PENDIENTE DE VERIFICACIÓN | NO EVALUADO | Sin registro | No encontrada | Que el usuario indique objetivo y resultado |
 | DOC-001 | Lectura textual de PDF | Leer páginas específicas como texto | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-27 | `VALIDACIONES_TECNICAS.md`, sección 5 | Ninguno |
 | DOC-002 | Lectura visual de PDF | Interpretar gráficos, tablas y fórmulas en imagen | VALIDACIÓN PARCIAL | SATISFACTORIO CON OBSERVACIONES | 2026-12-27 | `VALIDACIONES_TECNICAS.md`, sección 6 | Consultar a los autores por la página 21 de Matemática |
-| DOC-003 | Calidad estructural de Markdown | Auditar los dos Markdown | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Aprobación del usuario |
-| DOC-004 | Comparación PDF contra Markdown | Medir la fidelidad de la conversión | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Completar DOC-003 |
+| DOC-003 | Calidad estructural de Markdown | Auditar los dos Markdown y contrastar los hallazgos con el PDF | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 9 | Consultar a los autores y a la carrera; resolver ENV-005 |
+| DOC-004 | Comparación PDF contra Markdown | Medir la fidelidad de la conversión | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Aprobación del usuario |
 | DOC-005 | Errores y cobertura documental | Reunir hallazgos y calcular cobertura | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Completar DOC-004 |
 | DOC-006 | Estrategia documental | Definir qué fuente usa el asistente | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Completar DOC-005 |
 | GIT-001 | Primera integración documental | Incorporar DOC-001 y DOC-002 a `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 (UTC) | PR #1, merge `03e951a` | Ninguno |
 | GIT-002 | Validación de versión actualizada | Comprobar que se trabaja sobre el último `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 | `main` y rama en `03e951a` | Repetir al iniciar cada actividad |
 | DOC-REG-001 | Normalización de trazabilidad | Unificar el registro de actividades | COMPLETADO | SATISFACTORIO | 2026-12-28 | PR #2, merge `dccca41` | Ninguno |
-| DOC-REG-002 | Control de estados y validación Git | Separar estado, aprobación y resultado; fijar la validación previa | EN EJECUCIÓN | NO EVALUADO | 2026-12-28 | Este documento | Revisión y merge del usuario |
+| DOC-REG-002 | Control de estados y validación Git | Separar estado, aprobación y resultado; fijar la validación previa | COMPLETADO | SATISFACTORIO | 2026-12-28 | PR #3, merge `9aa7d0e` | Ninguno |
 
 INT-001 e INT-003 fueron informadas como completadas por el usuario. No tienen
 registro propio; la evidencia indicada demuestra que las integraciones
@@ -76,6 +76,7 @@ aprobación queda "Sin registro".
 | GIT-001 | Usuario del proyecto | 2026-12-28 (UTC), fecha del merge | Incorporación de los dos documentos a `main` |
 | DOC-REG-001 | Usuario del proyecto | 2026-12-28 | Publicación de los cambios y, después, merge a `main` |
 | DOC-REG-002 | Usuario del proyecto | 2026-12-28 | Edición de los dos documentos, publicación de la rama y Pull Request, sin merge |
+| DOC-003 | Usuario del proyecto | 2026-12-28 | Auditoría de solo lectura; uso temporal de los PDF en el entorno cloud; registro del diagnóstico; publicación de la rama y Pull Request, sin merge |
 
 ### Equivalencia de estados anteriores
 
@@ -87,6 +88,7 @@ Las entradas históricas conservan su texto original.
 | DOC-001 | COMPLETADA CON LIMITACIONES | COMPLETADO CON LIMITACIONES | Unificación de redacción |
 | DOC-002 | COMPLETADA SOBRE UNA MUESTRA | VALIDACIÓN PARCIAL | Se revisaron 14 de 131 páginas |
 | DOC-REG-001 | EN EJECUCIÓN | COMPLETADO | Se verificó el merge `dccca41` en `main` |
+| DOC-REG-002 | EN EJECUCIÓN | COMPLETADO | Se verificó el merge `9aa7d0e` en `main` |
 
 ## Estándar de trazabilidad
 
@@ -295,16 +297,62 @@ Reglas:
 - **Resultado obtenido:** el diagnóstico no encontró diferencias con
   `origin/main` (`dccca41`), cambios sin commit, commits sin publicar ni Pull
   Requests abiertos. Documentación preparada; falta verificar el merge.
-- **Estado:** EN EJECUCIÓN
+- **Estado:** COMPLETADO. Estado inicial: EN EJECUCIÓN. Se actualizó al
+  iniciar DOC-003 porque se verificó el merge.
 - **Aprobación:** usuario del proyecto; 2026-12-28; edición de los dos
-  documentos, publicación de la rama y Pull Request, sin merge.
-- **Resultado de la validación:** NO EVALUADO
+  documentos, publicación de la rama y Pull Request, sin merge. El usuario
+  realizó el merge.
+- **Resultado de la validación:** SATISFACTORIO
 - **Evidencia:** este documento, `VALIDACIONES_TECNICAS.md` y el Pull Request
   titulado "[DOC-REG-002] Mejorar trazabilidad y validación Git".
+  - Pull Request: #3, fusionado a `main`,
+    <https://github.com/elemi10/Asistente-ingreso-unsl/pull/3>
+  - Commit: `0be3eab8de3e89371708cea67f5c3bca3b8797a3`
+  - Merge: `9aa7d0e032646ba39b2adfdaf05ebae31ae6a86f` (2026-12-28 01:50,
+    hora local)
 - **Limitaciones:** las aprobaciones sin constancia no se reconstruyeron.
 - **Decisiones:** priorizar la continuidad de la sesión; el merge lo realiza
   el usuario.
 - **Próxima actividad:** DOC-003, sujeta a aprobación.
+
+## DOC-003: Auditoría estructural de Markdown
+
+- **ID:** DOC-003
+- **Fecha:** 2026-12-28
+- **Tipo:** validación documental.
+- **Objetivo:** auditar la calidad estructural de los archivos Markdown
+  generados con Microsoft MarkItDown.
+- **Alcance:** los dos cuadernillos académicos, leídos desde OneDrive.
+- **Conceptos:** segmentación (chunking), grounding, comprensión multimodal y
+  análisis del origen de un error.
+- **Procedimiento:**
+  1. Lectura completa de los dos Markdown y búsqueda de defectos.
+  2. Ampliación pedida por el usuario: validación cruzada con los PDF.
+  3. Lectura del texto del PDF y revisión visual de 38 páginas: 35 de
+     Matemática y 3 de Entorno Virtual.
+  4. Clasificación del origen de cada hallazgo y revisión del usuario.
+- **Resultado esperado:** hallazgos con ubicación, evidencia, severidad y
+  origen.
+- **Resultado obtenido:** 24 hallazgos: 20 confirmados, 3 descartados como
+  error de conversión y 1 pendiente (ENV-005). Algunos errores ya están en los
+  PDF; volver a convertirlos no los resuelve.
+- **Estado:** COMPLETADO CON LIMITACIONES. Estado inicial: EN EJECUCIÓN.
+- **Aprobación:** usuario del proyecto; 2026-12-28.
+  - Auditoría de solo lectura.
+  - Uso de las copias temporales de los PDF, solo en el entorno cloud y para
+    las páginas necesarias.
+  - Diagnóstico y registro en los dos documentos.
+  - Publicación de la rama y Pull Request, sin merge.
+- **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
+- **Evidencia:** `VALIDACIONES_TECNICAS.md`, sección 9, y el Pull Request
+  titulado "[DOC-003] Auditoría estructural Markdown y cierre DOC-REG-002".
+- **Limitaciones:** no reemplaza a DOC-004; varios hallazgos se confirmaron
+  sobre una muestra; ENV-005 sigue pendiente.
+- **Decisiones:**
+  - No corregir los Markdown ni los PDF en esta actividad.
+  - Consultar a los autores antes de tratar los errores del original.
+  - Bajar MAT-014 de MEDIO a BAJO.
+- **Próxima actividad:** DOC-004, sujeta a aprobación.
 
 ## Cambios aprobados
 
@@ -312,14 +360,21 @@ Reglas:
 - Registro de DOC-002 en ambos archivos.
 - Normalización de la trazabilidad (DOC-REG-001).
 - Control de estados y política de inicio de actividades (DOC-REG-002).
+- Registro de los resultados de DOC-003.
 
 ## Actividades pendientes
 
 - [x] Aprobar DOC-002 y autorizar el uso de los PDF en el entorno cloud.
-- [ ] Consultar a los autores por la página 21 de Matemática.
-- [ ] Aprobar DOC-003, DOC-004, DOC-005 y DOC-006.
+- [ ] Consultar a los autores de Matemática por la página 21, MAT-004, MAT-005,
+  MAT-010 y las unidades del problema 19 (página 41).
+- [ ] Consultar a la carrera por la grabación de las clases (ENV-009).
+- [ ] Verificar ENV-005.
+- [ ] Decidir si los PDF que ya estaban en `02_conocimiento/` siguen en GitHub.
+- [x] Aprobar la ejecución de DOC-003.
+- [x] Revisar y aprobar los resultados de DOC-003.
+- [ ] Aprobar DOC-004, DOC-005 y DOC-006.
 - [x] Verificar el merge de DOC-REG-001 y actualizar su estado.
-- [ ] Verificar el merge de DOC-REG-002 y actualizar su estado.
+- [x] Verificar el merge de DOC-REG-002 y actualizar su estado.
 - [ ] Aportar descripción y evidencia de INT-002, INT-005 e INT-006.
 
 ## Prompt de restauración de contexto
@@ -365,10 +420,10 @@ ESTRUCTURA:
 INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 (INT-003, INT-004).
 
-COMPLETADAS: DOC-001 con limitaciones, GIT-001, GIT-002 y DOC-REG-001.
+COMPLETADAS: DOC-001 y DOC-003 con limitaciones, GIT-001, GIT-002,
+DOC-REG-001 y DOC-REG-002.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas.
-EN EJECUCIÓN: DOC-REG-002, hasta verificar su merge a main.
-PENDIENTES DE APROBACIÓN: DOC-003, DOC-004, DOC-005 y DOC-006.
+PENDIENTES DE APROBACIÓN: DOC-004, DOC-005 y DOC-006.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
 
 DECISIONES:
@@ -376,6 +431,8 @@ DECISIONES:
 - El PDF es la referencia principal; el Markdown es un derivado a validar.
 - Se validan siempre ambos formatos.
 - Los Markdown actuales no deben ser la única fuente del asistente.
+- Los errores del PDF original se consultan a los autores; no se corrigen por
+  cuenta propia.
 - El usuario revisa y fusiona los Pull Requests manualmente.
 - Estado, aprobación y resultado se registran por separado.
 - Toda actividad empieza con la Política de inicio de actividades.
@@ -385,7 +442,7 @@ documentos ni crear archivos sin autorización; no inventar contenido ni
 evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
-PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es DOC-003 y
+PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es DOC-004 y
 requiere aprobación explícita del usuario.
 
 Resumí el estado y esperá instrucciones.
