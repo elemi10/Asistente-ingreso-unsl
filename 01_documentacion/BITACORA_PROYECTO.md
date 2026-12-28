@@ -28,6 +28,10 @@ a la hora local (UTC-3), salvo indicación.
 | GIT-002 | Validación de versión actualizada | Comprobar que se trabaja sobre el último `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 | `main` y rama en `03e951a` | Repetir al iniciar cada actividad |
 | DOC-REG-001 | Normalización de trazabilidad | Unificar el registro de actividades | COMPLETADO | SATISFACTORIO | 2026-12-28 | PR #2, merge `dccca41` | Ninguno |
 | DOC-REG-002 | Control de estados y validación Git | Separar estado, aprobación y resultado; fijar la validación previa | COMPLETADO | SATISFACTORIO | 2026-12-28 | PR #3, merge `9aa7d0e` | Ninguno |
+| CFG-001 | Configuración general mediante `CLAUDE.md` | Establecer las instrucciones generales de Claude Code | EN EJECUCIÓN | NO EVALUADO | 2026-12-28 | `CLAUDE.md` | Verificar el merge y probar el Orientador |
+
+Desde CFG-001, el prefijo `CFG` identifica las actividades de configuración
+general de Claude Code. Los identificadores anteriores se conservan.
 
 INT-001 e INT-003 fueron informadas como completadas por el usuario. No tienen
 registro propio; la evidencia indicada demuestra que las integraciones
@@ -84,6 +88,7 @@ aprobación queda "Sin registro".
 | Ampliación de DOC-006 | Usuario del proyecto | 2026-12-28 | Transcripción de ENV-001 a ENV-004 con una copia temporal del PDF; validación del texto; sincronización de la rama; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | AGE-001 | Usuario del proyecto | 2026-12-28 | Diseño; creación local del agente y de sus pruebas; registro en la bitácora; ejecución de las 12 pruebas solo con lectura, sin consultar correos; resultados y tres ajustes del agente; publicación de la rama y Pull Request, sin merge |
 | TEST-AGE-001 | Usuario del proyecto | 2026-12-28 | Repetición de las pruebas 6, 8 y 9 solo con lectura; registro de los resultados en los dos documentos; publicación de la rama y Pull Request, sin merge |
+| CFG-001 | Usuario del proyecto | 2026-12-28 | Diseño de `CLAUDE.md`, con la sección de evaluación; sincronización de la rama con `main`; creación del archivo y registro en la bitácora; publicación de la rama y Pull Request, sin merge |
 
 ### Equivalencia de estados anteriores
 
@@ -547,7 +552,8 @@ Reglas:
   - Los agentes recibieron los últimos mensajes del usuario, por lo que las
     pruebas no fueron totalmente a ciegas. La 11 debe repetirse en una sesión
     nueva.
-  - Los tres ajustes del agente todavía no se probaron.
+  - De los tres ajustes, TEST-AGE-001 comprobó las citas y el formato, con
+    observaciones. El reintento ante errores sigue sin probarse.
   - En la prueba 8, tras un error del conector, el agente leyó los datos
     generales de la unidad, fuera de la carpeta permitida.
 - **Decisiones:**
@@ -557,8 +563,8 @@ Reglas:
   - No abrir el agente a estudiantes con la cuenta personal.
   - Ajustar el agente: errores del conector, brevedad sin notas técnicas y
     página de cada dato.
-- **Próxima actividad:** repetir las pruebas 6, 8, 9 y 11 en una sesión nueva,
-  sujeta a aprobación.
+- **Próxima actividad:** repetir la prueba 11 en una sesión nueva, sujeta a
+  aprobación. Las pruebas 6, 8 y 9 se repitieron en TEST-AGE-001.
 
 ## TEST-AGE-001: Pruebas independientes del Orientador
 
@@ -592,6 +598,41 @@ Reglas:
 - **Próxima actividad:** repetir la prueba 11 en una sesión nueva, sujeta a
   aprobación.
 
+## CFG-001: Configuración general mediante CLAUDE.md
+
+- **ID:** CFG-001
+- **Fecha:** 2026-12-28
+- **Objetivo:** establecer las instrucciones generales de Claude Code para el
+  repositorio.
+- **Conceptos:** instrucciones persistentes, ingeniería de contexto y diferencia
+  entre instrucciones y controles técnicos.
+- **Procedimiento:** validar Git, consultar la documentación vigente, proponer el
+  contenido, obtener la aprobación, sincronizar la rama y crear el archivo.
+- **Resultado esperado:** un archivo breve y operativo, coherente con DOC-006 y
+  AGE-001, que remita a los documentos existentes sin copiarlos.
+- **Resultado obtenido:** `CLAUDE.md` creado. Falta validar cómo influye
+  en las sesiones y en el Orientador.
+- **Estado:** EN EJECUCIÓN
+- **Aprobación:** usuario del proyecto; 2026-12-28; diseño, sincronización de la
+  rama, creación, registro, publicación de la rama y Pull Request, sin merge.
+- **Resultado de la validación:** NO EVALUADO
+- **Evidencia:** `CLAUDE.md` y el Pull Request titulado "[CFG-001] Configuración
+  general mediante CLAUDE.md".
+- **Limitaciones:**
+  - Son instrucciones, no controles técnicos: no garantizan aislamiento.
+  - Los agentes personalizados también cargan `CLAUDE.md`. Las pruebas de AGE-001
+    y TEST-AGE-001 se hicieron sin ese archivo.
+- **Decisiones:**
+  - Usar el prefijo `CFG`, sin renombrar actividades anteriores.
+  - Mantener las reglas de cada agente en su propio archivo.
+  - Agregar la sección "Evaluación y validación".
+  - Tratar Oracle Cloud y WhatsApp como ideas futuras, sin implementar.
+- **Restricciones:** sin cambios en cuadernillos, transcripciones, OneDrive,
+  agentes, Skills ni archivos de evaluación; sin pruebas nuevas.
+- **Próxima actividad:** verificar el merge y probar el Orientador con
+  `CLAUDE.md`, sujeta a aprobación. La próxima actividad
+  documental ya autorizada es transcribir MAT-001, MAT-002, MAT-003 y MAT-007.
+
 ## Cambios aprobados
 
 - Creación de esta bitácora y de `VALIDACIONES_TECNICAS.md`.
@@ -604,6 +645,7 @@ Reglas:
 - Transcripciones validadas de ENV-001 a ENV-004 como fuente complementaria.
 - Creación del Orientador del Entorno Virtual y de sus pruebas (AGE-001).
 - Registro de las pruebas independientes 6, 8 y 9 (TEST-AGE-001).
+- Creación de `CLAUDE.md` y del prefijo `CFG` (CFG-001).
 
 ## Actividades pendientes
 
@@ -623,14 +665,22 @@ Reglas:
 - [ ] Repetir la prueba 11 de AGE-001 en una sesión nueva.
 - [x] Autorizar la publicación de AGE-001.
 - [x] Verificar el merge de AGE-001.
-- [ ] Verificar el merge de TEST-AGE-001.
+- [x] Verificar el merge de TEST-AGE-001.
+- [x] Autorizar la publicación de CFG-001.
+- [ ] Verificar el merge de CFG-001 y actualizar su estado.
+- [ ] Probar el Orientador con `CLAUDE.md` incorporado.
+- [ ] Definir controles técnicos: permisos o hooks para el conector y protección
+  de la rama `main`.
+- [ ] Resolver una diferencia sobre enlaces: DOC-006 permite dar solo los
+  probados; el Orientador, los que figuran en las fuentes.
 - [ ] Definir un acceso a OneDrive exclusivo para el asistente antes de abrirlo a
   estudiantes.
-- [ ] Transcribir y validar MAT-001, MAT-002, MAT-003 y MAT-007.
-- [ ] Autorizar el traslado de la política documental a `CLAUDE.md` y a los
-  agentes.
+- [ ] Transcribir y validar MAT-001, MAT-002, MAT-003 y MAT-007 (transcripción
+  autorizada).
+- [x] Autorizar el traslado de la política documental a `CLAUDE.md` (CFG-001).
 - [ ] Validar el acceso documental en producción.
-- [ ] Decidir si los PDF que ya estaban en `02_conocimiento/` siguen en GitHub.
+- [ ] Decidir si los PDF que ya estaban en `02_conocimiento/` siguen en GitHub y
+  si el repositorio, hoy público, pasa a privado.
 - [x] Aprobar la ejecución de DOC-003.
 - [x] Revisar y aprobar los resultados de DOC-003.
 - [x] Aprobar DOC-004 y sus resultados.
@@ -689,6 +739,7 @@ INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 
 COMPLETADAS: DOC-001, DOC-003 a DOC-006 y TEST-AGE-001 con limitaciones,
 GIT-001, GIT-002, DOC-REG-001 y DOC-REG-002.
+EN EJECUCIÓN: CFG-001, creación de CLAUDE.md.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con la
 prueba 11 por repetir en una sesión nueva.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
@@ -714,8 +765,9 @@ documentos ni crear archivos sin autorización; no inventar contenido ni
 evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
-PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es repetir la
-prueba 11 de AGE-001 y requiere aprobación explícita del usuario.
+PRÓXIMA ACTIVIDAD AUTORIZADA: al terminar CFG-001, transcribir MAT-001, MAT-002,
+MAT-003 y MAT-007 para que el usuario las valide. Repetir la prueba 11 de AGE-001
+requiere aprobación explícita del usuario.
 
 Resumí el estado y esperá instrucciones.
 ```
