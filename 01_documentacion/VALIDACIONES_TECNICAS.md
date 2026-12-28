@@ -212,8 +212,8 @@ conversión página por página. Esa comparación no se realizó.
 - **Criterio de aceptación:** todo error tiene ubicación y evidencia, y
   todo porcentaje se apoya en páginas verificadas.
 - **Evidencia requerida:** registro de errores y matriz actualizada.
-- **Estado:** PENDIENTE DE APROBACIÓN.
-- **Próximo paso:** aprobar la actividad.
+- **Estado:** COMPLETADO CON LIMITACIONES. Resultados en la sección 11.
+- **Próximo paso:** enviar las consultas y autorizar las pruebas mínimas.
 
 ### DOC-006: Estrategia documental del asistente
 
@@ -226,8 +226,9 @@ conversión página por página. Esa comparación no se realizó.
 - **Criterio de aceptación:** estrategia aprobada, con reglas para citar
   fuentes y para informar contenido faltante.
 - **Evidencia requerida:** comparación de opciones y decisión registrada.
-- **Estado:** PENDIENTE DE APROBACIÓN.
-- **Próximo paso:** completar DOC-005.
+- **Estado:** COMPLETADO CON LIMITACIONES. Resultados en la sección 12; la
+  comparación de opciones está en la sección 10.
+- **Próximo paso:** preparar y validar las transcripciones.
 
 ## 8. Trazabilidad y capacidades
 
@@ -249,14 +250,16 @@ La validación previa obligatoria está definida en la bitácora, sección
 | DOC-REG-001 | COMPLETADO | SATISFACTORIO | Todas las anteriores | Normalizó sus registros y estados; PR #2, merge `dccca41` |
 | DOC-REG-002 | COMPLETADO | SATISFACTORIO | GIT-001, GIT-002, DOC-REG-001 | Separa estado, aprobación y resultado; convierte la comprobación de GIT-002 en política; PR #3, merge `9aa7d0e` |
 | DOC-003 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-001, DOC-002, DOC-004 | Audita los Markdown y usa evidencia visual de DOC-002; PR #4, merge `a677320` |
-| DOC-004 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-001, DOC-002, DOC-003, DOC-005, DOC-006 | Clasifica los hallazgos de DOC-003 por confiabilidad; prepara DOC-005 y DOC-006 |
+| DOC-004 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-001, DOC-002, DOC-003, DOC-005, DOC-006 | Clasifica los hallazgos de DOC-003 por confiabilidad; prepara DOC-005 y DOC-006; PR #5, merge `f8fcb98` |
+| DOC-005 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-003, DOC-004, DOC-006 | Consolida hallazgos, cobertura y pendientes |
+| DOC-006 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-004, DOC-005 | Define la política documental a partir de la matriz de DOC-005 |
 
 ### Herramientas utilizadas
 
 | Herramienta | Uso | Actividades |
 |---|---|---|
 | Claude Code Cloud | Ejecución, lectura de imágenes y documentación | Todas |
-| GitHub | Ramas, commits, Pull Request y merge | GIT-001, GIT-002, DOC-REG-001, DOC-REG-002, DOC-003 |
+| GitHub | Ramas, commits, Pull Request y merge | GIT-001, GIT-002, DOC-REG-001, DOC-REG-002, DOC-003 a DOC-006 |
 | Microsoft 365 MCP | Acceso a los documentos | INT-004, DOC-001, DOC-002, DOC-003 |
 | OneDrive | Fuente documental | INT-004, DOC-001, DOC-002, DOC-003 |
 
@@ -287,8 +290,10 @@ La validación previa obligatoria está definida en la bitácora, sección
 
 ### Pruebas futuras
 
-DOC-005 y DOC-006: PENDIENTE DE APROBACIÓN. Sus fichas están en la sección 7.
-Las dos pruebas mínimas de DOC-004 están en la sección 10, sin autorizar.
+- Pruebas mínimas de ENV-005 y de los sistemas de MAT-009 (sección 10), sin
+  autorizar.
+- Prueba de las reglas de la sección 12 con agentes, cuando se implementen.
+- Acceso documental en producción, incluidos los permisos de un estudiante.
 
 ## 9. DOC-003: Resultados de la auditoría y validación cruzada
 
@@ -582,3 +587,214 @@ calcular un porcentaje de fidelidad.
 - No se midió la fidelidad completa entre PDF y Markdown.
 - Las categorías se apoyan en evidencia previa, no en verificaciones nuevas.
 - Las reglas no se probaron con ningún agente.
+
+## 11. DOC-005: Consolidación de hallazgos y cobertura
+
+- **Fecha:** 2026-12-28
+- **Evidencias reutilizadas:** secciones 3, 6, 9 y 10. No se consultaron los
+  cuadernillos ni se cambiaron clasificaciones.
+- **Estado:** COMPLETADO CON LIMITACIONES.
+- **Revisión humana:** resultados aprobados por el usuario del proyecto.
+
+### Totales
+
+| Severidad | APTO | APTO_CON_VERIFICACION | BLOQUEADO | PENDIENTE | Total |
+|---|---|---|---|---|---|
+| CRÍTICO | 0 | 3 | 1 | 0 | 4 |
+| ALTO | 1 | 6 | 3 | 1 | 11 |
+| MEDIO | 1 | 5 | 0 | 1 | 7 |
+| BAJO | 1 | 1 | 0 | 0 | 2 |
+| **Total** | 3 | 15 | 4 | 2 | 24 |
+
+Se comprobó que los 24 identificadores son únicos y que los totales coinciden
+con las secciones 9 y 10. MAT-009 ocupa dos filas, pero cuenta una sola vez,
+con su categoría más restrictiva.
+
+### Matriz consolidada
+
+Las páginas son las del PDF. En la columna "Evidencia", "Muestra" significa
+confirmado solo en las páginas citadas; "Completa", comprobado en todas las
+páginas indicadas para ese hallazgo. El detalle está en la sección 9.
+
+#### Matemática: `Cuadernillo_2027 LAyGD.pdf`
+
+| ID | Sección | Páginas | Tipo | Severidad | Confiabilidad | Evidencia | Estado | Acción pendiente |
+|---|---|---|---|---|---|---|---|---|
+| MAT-001 | 1.4 y 2.5 | 24, 63 | ERROR_CONVERSION | CRÍTICO | APTO_CON_VERIFICACION | Muestra | Confirmado | Transcribir exponentes |
+| MAT-002 | TP 2, problema 22 | 68, 96 | ERROR_CONVERSION | CRÍTICO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcribir |
+| MAT-003 | TP 2, problema 24 | 97 | ERROR_CONVERSION | CRÍTICO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcribir |
+| MAT-004 | 1.4 y respuestas del TP 1 | 24, 75, 77, 79, 85 | ERROR_ORIGINAL | CRÍTICO | BLOQUEADO | Gráficos, tablas y recálculo | Confirmado | Consultar a los autores |
+| MAT-005 | TP 2, problema 23 | 68, 96 | ERROR_ORIGINAL | ALTO | BLOQUEADO | Completa | Confirmado | Consultar a los autores |
+| MAT-006 | 1.4.1 y 2.3.3 | 25, 50, 51 | ERROR_CONVERSION | ALTO | APTO_CON_VERIFICACION | Muestra | Confirmado | Transcribir en LaTeX |
+| MAT-007 | TP 1, problemas 5, 7–10 y 15–22 | 37–42 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcribir tablas |
+| MAT-008 | 1.3 y 2.2 | 21, 45, 46 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION, salvo los rótulos de la página 21 | Muestra | Confirmado | Transcribir; consultar la página 21 |
+| MAT-009 | Sistemas | 60, 62, 99, 100 | ERROR_ORIGINAL | ALTO | PENDIENTE | No consta si se separan sin ambigüedad | Confirmado | Prueba mínima |
+| MAT-009 | Subíndices | 26, 51, 60 | ERROR_CONVERSION | ALTO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcribir |
+| MAT-010 | TP 2, problemas 7, 13 y 29 | 67, 69, 90, 92 | ERROR_ORIGINAL | ALTO | BLOQUEADO | Completa | Confirmado | Consultar a los autores |
+| MAT-011 | Títulos | Ej. 25, 26, 45, 47 | ERROR_CONVERSION | MEDIO | APTO_CON_VERIFICACION | Muestra | Confirmado | Agregar jerarquía |
+| MAT-012 | Numeración de los TP | 39, 67, 85, 92 | SIN_INCONSISTENCIA | MEDIO | APTO | Completa | Descartado como error | Usar ID únicos |
+| MAT-013 | Tablas y párrafos | 23, 36, 47 | ERROR_CONVERSION | MEDIO | APTO_CON_VERIFICACION | Completa | Confirmado | Rehacer tablas |
+| MAT-014 | Consignas de los TP | 34, 64 | PERDIDA_VISUAL | BAJO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcribir la cita |
+| MAT-015 | Encabezados y pies | Ej. 23, 25 | SIN_INCONSISTENCIA | BAJO | APTO | Completa | Descartado como error | Quitar al segmentar |
+
+#### Entorno Virtual: `Herramientas del Entorno Virtual (LAyGD 2027).pdf`
+
+| ID | Sección | Páginas | Tipo | Severidad | Confiabilidad | Evidencia | Estado | Acción pendiente |
+|---|---|---|---|---|---|---|---|---|
+| ENV-001 | Netiqueta | 4 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION | DOC-002 | Confirmado | Transcribir |
+| ENV-002 | Perfil del estudiante | 3 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION | DOC-002 | Confirmado | Transcribir |
+| ENV-003 | Cursar una materia | 6 | PERDIDA_VISUAL | MEDIO | APTO_CON_VERIFICACION | DOC-002 | Confirmado | Transcribir |
+| ENV-004 | Meet y Zoom | 29 | ERROR_CONVERSION | ALTO | APTO_CON_VERIFICACION | DOC-002 | Confirmado | Rehacer tabla |
+| ENV-005 | Capturas y ejemplos | 27, 28 y otras | PENDIENTE_VERIFICACION | MEDIO | PENDIENTE | Parcial | Pendiente | Prueba mínima |
+| ENV-006 | "Ver Video" | 13–31 | ERROR_EXTRACCION | MEDIO | APTO_CON_VERIFICACION | Enlaces del PDF, sin probar | Confirmado | Extraer y probar |
+| ENV-007 | Títulos y rótulos | Ej. 7, 10, 15 | ERROR_CONVERSION | MEDIO | APTO_CON_VERIFICACION | Muestra | Confirmado | Agregar jerarquía |
+| ENV-008 | Excepción para ingresantes | 6, 7 | SIN_INCONSISTENCIA | ALTO | APTO | Completa | Descartado como error | Mantener unida a la regla |
+| ENV-009 | Clases grabadas | 19, 31 | ERROR_ORIGINAL | ALTO | BLOQUEADO | Completa | Confirmado | Consultar a la carrera |
+
+### Cobertura
+
+| Medida | Matemática | Entorno Virtual | Total |
+|---|---|---|---|
+| Páginas del PDF | 100 | 31 | 131 |
+| Texto leído | 63 (63 %) | 31 (100 %) | 94 (72 %) |
+| Vistas como imagen | 39 (39 %) | 13 (42 %) | 52 (40 %) |
+| Sin consultar | 37 | 0 | 37 |
+
+- **Verificado:** solo lo que describe cada hallazgo, en sus páginas.
+- **No auditado contra el PDF:** todo lo demás, aunque el Markdown se haya
+  leído completo. Leer una página no equivale a verificarla.
+- **Fidelidad total de la conversión:** no se midió.
+
+### Confirmaciones externas
+
+Los borradores de las consultas están preparados fuera del repositorio. No
+consta que se hayan enviado.
+
+| Destinatario | Temas |
+|---|---|
+| Autores del cuadernillo | MAT-004, MAT-005, MAT-010, rótulos de la página 21 y unidades del problema 19 del TP 1 |
+| La carrera | ENV-009 |
+
+### Riesgos pendientes
+
+Se suman a los de la sección 10.
+
+| Riesgo | Probabilidad | Impacto | Mitigación |
+|---|---|---|---|
+| Usar contenido no auditado como verificado | Alta | Alto | Categoría por defecto APTO_CON_VERIFICACION |
+| Leer las copias de los cuadernillos que están en GitHub | Media | Alto | Limitar las rutas y decidir si se retiran |
+| Modificar OneDrive por error | Baja | Alto | Habilitar solo herramientas de lectura |
+| Demora en las respuestas externas | Media | Medio | Mantener el bloqueo y avanzar con el resto |
+| Fallo o falta de permisos del conector en producción | Sin evidencia | Alto | Prueba específica antes de publicar |
+
+## 12. DOC-006: Política documental del MVP
+
+- **Fecha:** 2026-12-28
+- **Conceptos de IA:** recuperación aumentada (RAG), grounding, segmentación y
+  mínimo privilegio en las herramientas de un agente.
+- **Estado:** COMPLETADO CON LIMITACIONES. Política aprobada, sin implementar
+  ni probar con agentes.
+- **Destino previsto:** `CLAUDE.md` y los agentes, con otra autorización.
+
+**Decisión:** estrategia híbrida. El Markdown sirve para buscar, el PDF es la
+referencia y una transcripción validada por una persona cubre lo que el
+Markdown perdió. Evita depender de la lectura visual del PDF en cada respuesta.
+
+### A. Fuentes
+
+| Fuente | Función |
+|---|---|
+| OneDrive | Fuente documental oficial |
+| PDF | Referencia original; prevalece ante cualquier diferencia |
+| Markdown | Representación textual para localizar contenido |
+| Transcripción validada | Fórmulas, tablas e imágenes revisadas por el usuario del proyecto y guardadas por él en OneDrive, en un archivo separado |
+| GitHub | Código, configuración y documentación; no es fuente de respuestas |
+
+### B. Recuperación
+
+1. Identificar el tema. Si es un ejercicio, pedir trabajo práctico y número.
+2. Localizar el contenido en el Markdown.
+3. Buscar su categoría en la sección 11. Sin hallazgos, tratarlo como
+   APTO_CON_VERIFICACION.
+4. Actuar según la categoría.
+5. Citar la fuente y separar lo que dice el cuadernillo de la explicación
+   propia.
+
+| Categoría | Qué hace el agente |
+|---|---|
+| APTO | Responde y cita |
+| APTO_CON_VERIFICACION | Usa la transcripción validada o el PDF. Si no puede, indica la página y aclara que no verificó el dato |
+| BLOQUEADO | Informa el problema, sin dar un resultado |
+| PENDIENTE | Declara la incertidumbre y pide la información que falta |
+
+**Formato de cita:** `Cuadernillo de Matemática 2027, sección 1.4, p. 24 del
+PDF`. En Entorno Virtual se indican la página del PDF y la impresa, que es dos
+menos.
+
+### C. Tutor de Matemática
+
+| Tema | Regla |
+|---|---|
+| Fórmulas | No calcular con expresiones del Markdown sin verificar |
+| Ejercicios | Pedir trabajo práctico y número; no resolver los problemas 16 a 24 del TP 1, reservados para la clase |
+| Gráficos | Describir solo los transcriptos o vistos; si faltan, avisar |
+| Errores documentados | Informarlos como observación del cuadernillo, sin corregirlos |
+| Contenido bloqueado | Enseñar el método con un ejemplo propio e identificado, sin dar el resultado del ejercicio |
+| Explicaciones pedagógicas | Guiar por pasos y aclarar qué es explicación complementaria |
+| Referencias | Citar sección y página en cada respuesta basada en el cuadernillo |
+
+### D. Orientador del Entorno Virtual
+
+| Tema | Regla |
+|---|---|
+| Procedimientos | Dar todos los pasos, con la regla general y la excepción para ingresantes |
+| Capturas de pantalla | No mencionar los rótulos A–D ni describir imágenes no revisadas |
+| Información institucional | Responder solo con fuente; si falta, derivar a la carrera |
+| Enlaces | Dar solo los extraídos del PDF y probados |
+| Actividades | Explicar cómo funciona la herramienta; fechas y criterios los define cada docente |
+| Contenido no confirmado | No afirmar que las clases quedan grabadas ni que los límites de Meet y Zoom siguen vigentes |
+
+### E. Seguridad documental
+
+1. Acceso de solo lectura por defecto, sin modificar originales.
+2. Limitar las herramientas de cada agente a las de lectura. El conector
+   también tiene permisos de escritura (INT-004); una instrucción no alcanza.
+3. No inventar contenido institucional ni presentar errores como válidos.
+4. Registrar en cada respuesta las fuentes usadas.
+5. No decir que algo está en consulta con los autores hasta que la consulta se
+   haya enviado.
+6. No difundir datos de acceso a reuniones.
+
+### F. Limitaciones
+
+- Cuatro hallazgos bloqueados, dos pendientes y 37 páginas del PDF de
+  Matemática sin consultar.
+- Dependencia del conector MCP. Si falla, el agente lo avisa y no responde de
+  memoria como si citara el cuadernillo.
+- La lectura de texto omite imágenes sin aviso y pierde la estructura de las
+  fórmulas. La lectura visual requirió una copia temporal del PDF.
+- Falta validar el acceso documental en producción.
+- Las transcripciones validadas todavía no existen.
+
+### G. Segmentación inicial (chunking), sin implementar
+
+| Tipo | Un fragmento contiene | Ejemplo de ID |
+|---|---|---|
+| Teoría | Una subsección, con definiciones y ejemplos | `MAT-U1-1.4` |
+| Ejercicio | Un problema completo, con apartados y tablas | `TP2-P22` |
+| Respuesta | La solución, vinculada a su ejercicio | `TP2-P22-R` |
+| Procedimiento | Pasos, excepciones y contactos juntos | `ENV-E3-TAREA` |
+
+**Metadatos:** documento, unidad o eje, tema, sección, página, tipo, categoría,
+hallazgos asociados y aviso de imagen faltante. Los ID son ejemplos; los
+definitivos se fijan al implementar.
+
+### Recomendaciones para el MVP
+
+1. Empezar por el Orientador del Entorno Virtual: tiene un solo hallazgo
+   bloqueado y ENV-001 a ENV-004 ya se leyeron como imagen.
+2. Transcribir primero ENV-001 a ENV-004 y, después, MAT-001, MAT-002, MAT-003
+   y MAT-007.
+3. Enviar las consultas a los autores y a la carrera.
+4. Preparar preguntas de prueba en `04_evaluaciones/`, con casos aptos,
+   bloqueados y sin respuesta en el cuadernillo.
