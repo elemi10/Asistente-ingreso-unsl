@@ -27,21 +27,23 @@ El Markdown se obtuvo del PDF con Microsoft MarkItDown.
 
 | Documento | Formato | Páginas | Revisadas | Pendientes | Textual | Visual | PDF/MD | Estado |
 |---|---|---|---|---|---|---|---|---|
-| `Cuadernillo_2027 LAyGD.pdf` | PDF | 100 | 15 | 85 | Parcial | Muestra: 4 páginas | Pendiente | Parcial |
-| `cuadernillo_matematica_LAyGD_2027.md` | MD | No aplica | Inicio y final | Resto | Parcial | No aplica | Pendiente | Parcial |
-| `Herramientas del Entorno Virtual (LAyGD 2027).pdf` | PDF | 31 | 3 | 28 | Parcial | Muestra: 10 páginas | Pendiente | Parcial |
-| `cuadernillo_herramientas_entorno_virtual_LAyGD_2027.md` | MD | No aplica | Leído completo | Auditoría | Sin auditar | No aplica | Pendiente | Parcial |
+| `Cuadernillo_2027 LAyGD.pdf` | PDF | 100 | 63 | 37 | Parcial | Muestra: 39 páginas | Solo hallazgos de DOC-003 | Parcial |
+| `cuadernillo_matematica_LAyGD_2027.md` | MD | No aplica | Leído completo | Ninguna | Auditado (DOC-003) | No aplica | Solo hallazgos de DOC-003 | Parcial |
+| `Herramientas del Entorno Virtual (LAyGD 2027).pdf` | PDF | 31 | 31 | 0 | Completa | Muestra: 13 páginas | Solo hallazgos de DOC-003 | Parcial |
+| `cuadernillo_herramientas_entorno_virtual_LAyGD_2027.md` | MD | No aplica | Leído completo | Ninguna | Auditado (DOC-003) | No aplica | Solo hallazgos de DOC-003 | Parcial |
 
 "Revisadas" y "Pendientes" se refieren a la extracción de texto de la
 página. No implican validación de su contenido. La revisión visual se
 cuenta aparte.
 
-- **Matemática, revisadas:** 1–3, 8, 15, 20–22, 50–52, 90–92, 100.
-- **Matemática, pendientes:** 4–7, 9–14, 16–19, 23–49, 53–89, 93–99.
-- **Entorno Virtual, revisadas:** 1–3.
-- **Entorno Virtual, pendientes:** 4–31.
-- **Matemática, revisión visual:** 15, 20, 21 y 100.
-- **Entorno Virtual, revisión visual:** 3–6, 10, 15, 21, 25, 29 y 30.
+- **Matemática, revisadas:** 1–3, 8, 15, 20–26, 34–47, 50–52, 60–69, 74–85 y
+  89–100.
+- **Matemática, pendientes:** 4–7, 9–14, 16–19, 27–33, 48, 49, 53–59, 70–73 y
+  86–88.
+- **Entorno Virtual, revisadas:** 1–31.
+- **Matemática, revisión visual:** 15, 20, 21, 23–26, 34–42, 45–47, 50, 51, 60,
+  62–65, 67–69, 75, 77, 79, 85, 90, 92, 96, 97, 99 y 100.
+- **Entorno Virtual, revisión visual:** 3–7, 10, 15, 19, 21, 25 y 29–31.
 
 ## 4. INT-004: Integración Microsoft 365
 
@@ -180,8 +182,8 @@ Entorno Virtual, el número impreso es dos menos.
 - **Criterio de aceptación:** ambos documentos revisados completos en los
   nueve puntos del objetivo.
 - **Evidencia requerida:** sección, fragmento y tipo de defecto.
-- **Estado:** PENDIENTE DE APROBACIÓN.
-- **Próximo paso:** aprobar la actividad.
+- **Estado:** COMPLETADO CON LIMITACIONES. Resultados en la sección 9.
+- **Próximo paso:** resolver ENV-005 y consultar a los autores y a la carrera.
 
 ### DOC-004: Comparación PDF contra Markdown
 
@@ -197,7 +199,7 @@ Entorno Virtual, el número impreso es dos menos.
 - **Evidencia requerida:** página del PDF, fragmento del Markdown y
   clasificación.
 - **Estado:** PENDIENTE DE APROBACIÓN.
-- **Próximo paso:** completar DOC-002 y DOC-003.
+- **Próximo paso:** aprobar la actividad.
 
 ### DOC-005: Registro de errores y cobertura documental
 
@@ -244,7 +246,8 @@ La validación previa obligatoria está definida en la bitácora, sección
 | GIT-001 | COMPLETADO | SATISFACTORIO | DOC-001, DOC-002, GIT-002 | Incorporó ambos resultados a `main` con el PR #1 |
 | GIT-002 | COMPLETADO | SATISFACTORIO | GIT-001, DOC-REG-001 | Comprobó que la rama incluye el merge de GIT-001 |
 | DOC-REG-001 | COMPLETADO | SATISFACTORIO | Todas las anteriores | Normalizó sus registros y estados; PR #2, merge `dccca41` |
-| DOC-REG-002 | EN EJECUCIÓN | NO EVALUADO | GIT-001, GIT-002, DOC-REG-001 | Separa estado, aprobación y resultado; convierte la comprobación de GIT-002 en política |
+| DOC-REG-002 | COMPLETADO | SATISFACTORIO | GIT-001, GIT-002, DOC-REG-001 | Separa estado, aprobación y resultado; convierte la comprobación de GIT-002 en política; PR #3, merge `9aa7d0e` |
+| DOC-003 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-001, DOC-002, DOC-004 | Audita los Markdown y usa evidencia visual de DOC-002; no reemplaza a DOC-004 |
 
 ### Herramientas utilizadas
 
@@ -252,8 +255,8 @@ La validación previa obligatoria está definida en la bitácora, sección
 |---|---|---|
 | Claude Code Cloud | Ejecución, lectura de imágenes y documentación | Todas |
 | GitHub | Ramas, commits, Pull Request y merge | GIT-001, GIT-002, DOC-REG-001, DOC-REG-002 |
-| Microsoft 365 MCP | Acceso a los documentos | INT-004, DOC-001, DOC-002 |
-| OneDrive | Fuente documental | INT-004, DOC-001, DOC-002 |
+| Microsoft 365 MCP | Acceso a los documentos | INT-004, DOC-001, DOC-002, DOC-003 |
+| OneDrive | Fuente documental | INT-004, DOC-001, DOC-002, DOC-003 |
 
 ### Capacidades comprobadas
 
@@ -262,11 +265,13 @@ La validación previa obligatoria está definida en la bitácora, sección
 - Obtener el PDF original en el entorno cloud, con autorización (DOC-002).
 - Publicar ramas y crear Pull Requests en GitHub (GIT-001).
 - Verificar la sincronización con `main` (GIT-002).
+- Distinguir un error del original de uno de conversión (DOC-003).
+- Recuperar los enlaces incluidos en un PDF (DOC-003).
 
 ### Capacidades parcialmente comprobadas
 
-- Interpretar gráficos, tablas, capturas y fórmulas en imagen: 14 de 131
-  páginas (DOC-002).
+- Interpretar gráficos, tablas, capturas y fórmulas en imagen: 52 de 131
+  páginas (DOC-002 y DOC-003).
 - Recuperar fórmulas y tablas de texto: posible, con pérdida de estructura
   (DOC-001).
 
@@ -274,10 +279,141 @@ La validación previa obligatoria está definida en la bitácora, sección
 
 - La lectura textual omite las imágenes sin aviso.
 - La búsqueda por nombre del PDF de Matemática no dio resultados.
-- Los Markdown no fueron auditados.
+- Los Markdown se auditaron en su estructura; su fidelidad completa al PDF
+  sigue sin medirse (DOC-004).
 - La sincronización con `main` vale solo para el momento en que se comprueba.
 
 ### Pruebas futuras
 
-DOC-003, DOC-004, DOC-005 y DOC-006: PENDIENTE DE APROBACIÓN. Sus fichas
-están en la sección 7.
+DOC-004, DOC-005 y DOC-006: PENDIENTE DE APROBACIÓN. Sus fichas están en la
+sección 7.
+
+## 9. DOC-003: Resultados de la auditoría y validación cruzada
+
+- **Fecha:** 2026-12-28
+- **Alcance:** auditoría estructural de los dos Markdown y ampliación para
+  contrastar los 24 hallazgos con los PDF originales.
+- **Herramientas:** `read_resource`, búsqueda de patrones, recálculo de
+  resultados, `pdftoppm`, `pdfinfo -url` y lectura de imágenes.
+- **Conceptos de IA:** segmentación (chunking), grounding, comprensión
+  multimodal y análisis del origen de un error.
+- **Estado:** COMPLETADO CON LIMITACIONES.
+- **Revisión humana:** diagnóstico aprobado por el usuario del proyecto.
+
+### Procedimiento reproducible
+
+1. Leer completos ambos Markdown desde OneDrive.
+2. Contar encabezados, tablas, enlaces y problemas; recalcular los resultados
+   dudosos.
+3. Leer el texto de las páginas del PDF relacionadas con cada hallazgo.
+4. Comprobar que el tamaño de las copias de los PDF coincide con OneDrive y su
+   SHA-256 con el informado por el conector.
+5. Ver como imagen solo las páginas necesarias y clasificar el origen.
+6. Borrar las imágenes temporales.
+
+### Clasificación del origen
+
+| Clase | Significado |
+|---|---|
+| ERROR_CONVERSION | El PDF es correcto; el Markdown lo altera |
+| ERROR_ORIGINAL | El problema ya está en el PDF |
+| ERROR_EXTRACCION | El dato existe en el PDF, pero no se extrajo |
+| PERDIDA_VISUAL | El contenido es una imagen y falta en el Markdown |
+| PENDIENTE_VERIFICACION | Falta evidencia |
+| SIN_INCONSISTENCIA | El PDF y el Markdown coinciden |
+
+### Cobertura de los hallazgos
+
+| Medida | Cantidad |
+|---|---|
+| Detectados | 24 |
+| Comparados con el PDF, total o parcialmente | 24 |
+| Confirmados | 20 |
+| Descartados como error de conversión | 3 (MAT-012, MAT-015, ENV-008) |
+| Pendientes | 1 (ENV-005) |
+
+### Matriz: Matemática
+
+"Muestra" indica que se confirmó en las páginas citadas, no en todo el
+documento. TP significa trabajo práctico. Las páginas son las del PDF.
+
+| ID | Sección y página | Markdown | Contenido verificado y diferencia | Clasificación | Severidad | Recomendación | Estado |
+|---|---|---|---|---|---|---|---|
+| MAT-001 | Secciones 1.4 y 2.5; 24 y 63 | `1202`, `202` | `120²`, `20²` | ERROR_CONVERSION | CRÍTICO | Reescribir exponentes | Confirmado, muestra |
+| MAT-002 | TP 2, problema 22; 68 y 96 | `800−2𝑝` | `800 − 2^p` | ERROR_CONVERSION | CRÍTICO | Corregir Markdown | Confirmado |
+| MAT-003 | TP 2, problema 24; 97 | `103.10` | `10^3.10` | ERROR_CONVERSION | CRÍTICO | Corregir Markdown | Confirmado |
+| MAT-004 | Sección 1.4 y respuestas del TP 1; 24, 75, 77, 79 y 85 | Cinco valores incorrectos | Los mismos valores | ERROR_ORIGINAL | CRÍTICO | Consultar a los autores | Confirmado |
+| MAT-005 | TP 2, problema 23; 68 y 96 | `ln ln` y luego `ln` | Igual; la captura de GeoGebra usa un solo `ln` | ERROR_ORIGINAL | ALTO | Consultar a los autores | Confirmado |
+| MAT-006 | Secciones 1.4.1 y 2.3.3; 25, 50 y 51 | Fracciones partidas | Fracciones y raíces bien armadas | ERROR_CONVERSION | ALTO | Transcribir en LaTeX | Confirmado, muestra |
+| MAT-007 | TP 1, problemas 5, 7–10 y 15–22; 37–42 | Datos ausentes | 12 tablas y una imagen con tarifas | PERDIDA_VISUAL | ALTO | Transcribir | Confirmado |
+| MAT-008 | Secciones 1.3 y 2.2; 21, 45 y 46 | Fórmulas anunciadas y ausentes | Son imágenes | PERDIDA_VISUAL | ALTO | Transcribir o describir | Confirmado, muestra |
+| MAT-009 | Sistemas: 60, 62, 99 y 100. Subíndices: 26, 51 y 60 | Sistemas en una línea; subíndices separados | Los sistemas ya están así; los subíndices están bien | ERROR_ORIGINAL (sistemas) y ERROR_CONVERSION (subíndices) | ALTO | Separar ecuaciones; reescribir subíndices | Confirmado |
+| MAT-010 | TP 2, problemas 7, 13 y 29; 67, 69, 90 y 92 | Datos contradictorios | Los mismos datos | ERROR_ORIGINAL | ALTO | Consultar a los autores | Confirmado |
+| MAT-011 | Títulos; ej. 25, 26, 45 y 47 | Sin jerarquía | Títulos con formato propio | ERROR_CONVERSION | MEDIO | Agregar encabezados | Confirmado, muestra |
+| MAT-012 | Trabajos prácticos; 39, 67, 85 y 92 | Números de problema repetidos | La misma numeración | SIN_INCONSISTENCIA | MEDIO | Usar identificadores únicos | Descartado como error |
+| MAT-013 | 23, 36 y 47 | Texto como tabla y tablas como texto | Párrafo junto a una imagen; tablas correctas | ERROR_CONVERSION | MEDIO | Rehacer | Confirmado |
+| MAT-014 | Consignas de los TP; 34 y 64 | "Tené presente que:" sin continuación | Sigue una cita de Pierre Levy, en imagen | PERDIDA_VISUAL | BAJO (antes MEDIO) | Transcribir la cita | Confirmado |
+| MAT-015 | Encabezados y pies; ej. 23 y 25 | Repetidos | También están en el PDF | SIN_INCONSISTENCIA | BAJO | Quitarlos al segmentar | Descartado como error |
+
+**Evidencia de MAT-004.** No corregir sin consultar a los autores.
+
+| Página | Dice el texto | Evidencia en contra |
+|---|---|---|
+| 24 | `3∙10⁻¹⁴` = 0,00000000000014 | El decimal no corresponde a `3∙10⁻¹⁴` |
+| 75 | Exponente `−0.0002803q` | El gráfico muestra `−0.0028039353x` |
+| 77 | `1800000∙0.95ᵗt` | La tabla empieza en 180000 y da 139280.57 en el año 5 |
+| 79 | `120³` | El gráfico muestra `−0.05q²` |
+| 85 | 17966 abonados con 8 aumentos | Según el enunciado: 20000 − 339 × 8 = 17288 |
+
+### Matriz: Entorno Virtual
+
+| ID | Sección y página | Markdown | Contenido verificado y diferencia | Clasificación | Severidad | Recomendación | Estado |
+|---|---|---|---|---|---|---|---|
+| ENV-001 | Netiqueta; 4 | Lista ausente | Diez reglas en imagen | PERDIDA_VISUAL | ALTO | Transcribir | Confirmado (DOC-002) |
+| ENV-002 | Perfil; 3 | Lista ausente | Seis características en imagen | PERDIDA_VISUAL | ALTO | Transcribir | Confirmado (DOC-002) |
+| ENV-003 | Cursar una materia; 6 | Esquema ausente | Tres pasos por sistema | PERDIDA_VISUAL | MEDIO | Transcribir | Confirmado (DOC-002) |
+| ENV-004 | Meet y Zoom; 29 | Tabla partida | Tabla completa | ERROR_CONVERSION | ALTO | Rehacer | Confirmado (DOC-002) |
+| ENV-005 | Capturas y ejemplos; faltan ver 27 y 28, entre otras | Imágenes ausentes | Vistas solo en parte | PENDIENTE_VERIFICACION | MEDIO | Revisar después | Pendiente |
+| ENV-006 | "Ver Video"; 13–31 | 10 menciones sin enlace | El PDF contiene los 10 enlaces | ERROR_EXTRACCION | MEDIO | Recuperarlos | Confirmado; enlaces sin probar |
+| ENV-007 | Títulos y rótulos; ej. 7, 10 y 15 | Sin jerarquía; letras sueltas | Títulos con formato; letras dentro de las capturas | ERROR_CONVERSION | MEDIO | Agregar encabezados y limpiar | Confirmado, muestra |
+| ENV-008 | Excepción para ingresantes; 6 y 7 | Separada de la regla | Igual en el PDF | SIN_INCONSISTENCIA | ALTO, por riesgo al segmentar | Mantenerlas juntas | Descartado como error |
+| ENV-009 | Clases grabadas; 19 y 31 | "Podrán" y "quedan" | La misma contradicción | ERROR_ORIGINAL | ALTO | Consultar a la carrera | Confirmado |
+
+### Observaciones sin identificador
+
+- Matemática, página 41, problema 19: el enunciado dice "miles de millones de
+  dólares" y la tabla, "millones de U$S". Consultar a los autores.
+- Entorno Virtual: una captura incluye datos de acceso a una reunión. No
+  transcribirlos a la base de conocimiento.
+
+### Estrategia de segmentación propuesta (sin implementar)
+
+Hoy no es posible segmentar automáticamente por encabezados.
+
+- **Teoría:** un fragmento por subsección, con definiciones y ejemplos.
+- **Ejercicios:** un fragmento por problema, con sus apartados, tablas e
+  identificador único, por ejemplo `TP2-P22`.
+- **Respuestas:** separadas de las consignas y vinculadas por identificador.
+- **Procedimientos:** pasos, excepciones y contactos siempre juntos.
+- **Datos de cada fragmento:** documento, unidad o eje, sección, página, tipo
+  y aviso de imagen faltante.
+
+### Recomendaciones e impacto en los agentes
+
+1. Corregir MAT-001 a MAT-003: hoy el Tutor de Matemática calcularía con
+   fórmulas equivocadas.
+2. Consultar a los autores por MAT-004, MAT-005, MAT-010 y la página 21;
+   mientras tanto, avisar que esos pasajes están en revisión.
+3. Transcribir MAT-007, ENV-001 y ENV-002: sin esos datos no se pueden
+   responder 13 problemas ni las reglas de netiqueta.
+4. Consultar a la carrera por ENV-009, para no prometer grabaciones.
+5. Rehacer fórmulas, tablas, enlaces y encabezados antes de segmentar.
+6. Si falta una fórmula, tabla o imagen, el agente debe avisarlo.
+7. No resolver los problemas 16 a 24 del TP 1: el cuadernillo los reserva
+   para discutir en clase.
+
+### Limitaciones
+
+- No es la comparación completa entre PDF y Markdown (DOC-004).
+- Los hallazgos marcados como muestra no se comprobaron en todo el documento.
+- No se verificó la vigencia de enlaces, correos ni límites de Meet y Zoom.
