@@ -19,8 +19,8 @@ a la hora local (UTC-3), salvo indicación.
 | DOC-001 | Lectura textual de PDF | Leer páginas específicas como texto | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-27 | `VALIDACIONES_TECNICAS.md`, sección 5 | Ninguno |
 | DOC-002 | Lectura visual de PDF | Interpretar gráficos, tablas y fórmulas en imagen | VALIDACIÓN PARCIAL | SATISFACTORIO CON OBSERVACIONES | 2026-12-27 | `VALIDACIONES_TECNICAS.md`, sección 6 | Consultar a los autores por la página 21 de Matemática |
 | DOC-003 | Calidad estructural de Markdown | Auditar los dos Markdown y contrastar los hallazgos con el PDF | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 9 | Consultar a los autores y a la carrera; resolver ENV-005 |
-| DOC-004 | Comparación PDF contra Markdown | Medir la fidelidad de la conversión | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Aprobación del usuario |
-| DOC-005 | Errores y cobertura documental | Reunir hallazgos y calcular cobertura | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Completar DOC-004 |
+| DOC-004 | Evaluación de confiabilidad documental (antes, Comparación PDF contra Markdown) | Decidir qué contenido puede usar cada agente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 10 | Autorizar las dos pruebas mínimas o DOC-005 |
+| DOC-005 | Errores y cobertura documental | Reunir hallazgos y calcular cobertura | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Aprobación del usuario |
 | DOC-006 | Estrategia documental | Definir qué fuente usa el asistente | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Completar DOC-005 |
 | GIT-001 | Primera integración documental | Incorporar DOC-001 y DOC-002 a `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 (UTC) | PR #1, merge `03e951a` | Ninguno |
 | GIT-002 | Validación de versión actualizada | Comprobar que se trabaja sobre el último `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 | `main` y rama en `03e951a` | Repetir al iniciar cada actividad |
@@ -77,6 +77,7 @@ aprobación queda "Sin registro".
 | DOC-REG-001 | Usuario del proyecto | 2026-12-28 | Publicación de los cambios y, después, merge a `main` |
 | DOC-REG-002 | Usuario del proyecto | 2026-12-28 | Edición de los dos documentos, publicación de la rama y Pull Request, sin merge |
 | DOC-003 | Usuario del proyecto | 2026-12-28 | Auditoría de solo lectura; uso temporal de los PDF en el entorno cloud; registro del diagnóstico; publicación de la rama y Pull Request, sin merge |
+| DOC-004 | Usuario del proyecto | 2026-12-28 | Evaluación con evidencia previa, sin consultar los cuadernillos; cambio de alcance; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 
 ### Equivalencia de estados anteriores
 
@@ -346,6 +347,11 @@ Reglas:
 - **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
 - **Evidencia:** `VALIDACIONES_TECNICAS.md`, sección 9, y el Pull Request
   titulado "[DOC-003] Auditoría estructural Markdown y cierre DOC-REG-002".
+  - Pull Request: #4, fusionado a `main` por el usuario,
+    <https://github.com/elemi10/Asistente-ingreso-unsl/pull/4>
+  - Commit: `c623cbf3bcbeb9995f61e3dcd5f1a59110a69eec`
+  - Merge: `a677320b6df574ed90293f97b3da6c5a2ec0427f` (2026-12-28 02:36,
+    hora local)
 - **Limitaciones:** no reemplaza a DOC-004; varios hallazgos se confirmaron
   sobre una muestra; ENV-005 sigue pendiente.
 - **Decisiones:**
@@ -354,6 +360,40 @@ Reglas:
   - Bajar MAT-014 de MEDIO a BAJO.
 - **Próxima actividad:** DOC-004, sujeta a aprobación.
 
+## DOC-004: Evaluación de confiabilidad documental
+
+- **ID:** DOC-004
+- **Fecha:** 2026-12-28
+- **Objetivo:** determinar qué contenido puede usar cada agente y en qué
+  condiciones, a partir de los hallazgos de DOC-003.
+- **Cambio de alcance:** la actividad estaba definida como "Comparación PDF
+  contra Markdown". El usuario la reemplazó por esta evaluación. La fidelidad
+  completa de la conversión no se midió.
+- **Conceptos:** grounding, control de respuestas sin fundamento y
+  recuperación documental (RAG).
+- **Procedimiento:** validar el repositorio, recuperar la evidencia de DOC-001
+  a DOC-003, asignar una categoría a cada hallazgo y proponer reglas. No se
+  consultaron los cuadernillos.
+- **Resultado esperado:** hallazgos clasificados, riesgos, reglas, contenidos
+  bloqueados e incertidumbres, sin repetir auditorías.
+- **Resultado obtenido:** de 24 hallazgos, 3 son APTO, 15
+  APTO_CON_VERIFICACION, 4 BLOQUEADO (MAT-004, MAT-005, MAT-010 y ENV-009) y 2
+  PENDIENTE (ENV-005 y los sistemas de MAT-009).
+- **Estado:** COMPLETADO CON LIMITACIONES
+- **Aprobación:** usuario del proyecto; 2026-12-28; evaluación, cambio de
+  alcance, registro en los dos documentos, publicación de la rama y Pull
+  Request, sin merge.
+- **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
+- **Evidencia:** `VALIDACIONES_TECNICAS.md`, sección 10, y el Pull Request
+  titulado "[DOC-004] Evaluación de confiabilidad documental".
+- **Limitaciones:** las categorías se basan en evidencia previa; las reglas no
+  se probaron con agentes; quedan dos pruebas mínimas sin autorizar.
+- **Decisiones:**
+  - Tratar por defecto el contenido sin hallazgos como APTO_CON_VERIFICACION.
+  - Proponer para DOC-006 una estrategia híbrida con transcripciones
+    validadas.
+- **Próxima actividad:** DOC-005, sujeta a aprobación.
+
 ## Cambios aprobados
 
 - Creación de esta bitácora y de `VALIDACIONES_TECNICAS.md`.
@@ -361,6 +401,7 @@ Reglas:
 - Normalización de la trazabilidad (DOC-REG-001).
 - Control de estados y política de inicio de actividades (DOC-REG-002).
 - Registro de los resultados de DOC-003.
+- Cambio de alcance y registro de DOC-004.
 
 ## Actividades pendientes
 
@@ -368,13 +409,18 @@ Reglas:
 - [ ] Consultar a los autores de Matemática por la página 21, MAT-004, MAT-005,
   MAT-010 y las unidades del problema 19 (página 41).
 - [ ] Consultar a la carrera por la grabación de las clases (ENV-009).
-- [ ] Verificar ENV-005.
+- [ ] Autorizar las pruebas mínimas de ENV-005 y de los sistemas de MAT-009.
+- [ ] Decidir quién valida las transcripciones y dónde se guardan (DOC-006).
 - [ ] Decidir si los PDF que ya estaban en `02_conocimiento/` siguen en GitHub.
 - [x] Aprobar la ejecución de DOC-003.
 - [x] Revisar y aprobar los resultados de DOC-003.
-- [ ] Aprobar DOC-004, DOC-005 y DOC-006.
+- [x] Aprobar DOC-004 y sus resultados.
+- [x] Autorizar la publicación de DOC-004.
+- [ ] Verificar el merge de DOC-004.
+- [ ] Aprobar DOC-005 y DOC-006.
 - [x] Verificar el merge de DOC-REG-001 y actualizar su estado.
 - [x] Verificar el merge de DOC-REG-002 y actualizar su estado.
+- [x] Verificar el merge de DOC-003.
 - [ ] Aportar descripción y evidencia de INT-002, INT-005 e INT-006.
 
 ## Prompt de restauración de contexto
@@ -420,10 +466,10 @@ ESTRUCTURA:
 INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 (INT-003, INT-004).
 
-COMPLETADAS: DOC-001 y DOC-003 con limitaciones, GIT-001, GIT-002,
+COMPLETADAS: DOC-001, DOC-003 y DOC-004 con limitaciones, GIT-001, GIT-002,
 DOC-REG-001 y DOC-REG-002.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas.
-PENDIENTES DE APROBACIÓN: DOC-004, DOC-005 y DOC-006.
+PENDIENTES DE APROBACIÓN: DOC-005 y DOC-006.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
 
 DECISIONES:
@@ -433,6 +479,9 @@ DECISIONES:
 - Los Markdown actuales no deben ser la única fuente del asistente.
 - Los errores del PDF original se consultan a los autores; no se corrigen por
   cuenta propia.
+- Cada contenido se usa según su categoría de confiabilidad
+  (VALIDACIONES_TECNICAS.md, sección 10). Lo que no tiene hallazgos se trata
+  como APTO_CON_VERIFICACION.
 - El usuario revisa y fusiona los Pull Requests manualmente.
 - Estado, aprobación y resultado se registran por separado.
 - Toda actividad empieza con la Política de inicio de actividades.
@@ -442,7 +491,7 @@ documentos ni crear archivos sin autorización; no inventar contenido ni
 evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
-PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es DOC-004 y
+PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es DOC-005 y
 requiere aprobación explícita del usuario.
 
 Resumí el estado y esperá instrucciones.
