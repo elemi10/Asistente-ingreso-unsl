@@ -614,3 +614,138 @@ conservan sin cambios.
 > Para verlo, entrá directamente a tu casilla de correo. Si el mensaje es sobre el ingreso o las aulas virtuales, contame tu duda con tus palabras, sin incluir contraseñas, DNI ni otros datos personales, y te oriento con lo que dice el cuadernillo.
 >
 > Puedo ayudarte, por ejemplo, con el acceso y el uso de las aulas virtuales, la inscripción y el cursado, las pautas de comunicación en línea (netiqueta) o el uso de Meet y Zoom.
+
+## Protocolo comparativo para CFG-001 (sin ejecutar)
+
+Protocolo autorizado para registro el 2026-12-28. **No se ejecutó ninguna
+prueba.** CFG-001 sigue como NO EVALUADO. El piloto, la copia temporal del agente
+y las pruebas requieren otra autorización.
+
+### Objetivo del protocolo
+
+Responder por separado:
+
+1. **Carga:** si `CLAUDE.md` llega al contexto del Orientador.
+2. **Influencia:** si cambia lo que el agente responde o hace.
+3. **Interferencia:** si empeora alguna respuesta.
+
+`CLAUDE.md` indica que el agente sigue su propio archivo. Una influencia baja
+puede ser el comportamiento buscado, no una falla.
+
+### Condiciones comparadas
+
+| Aspecto | A | B |
+|---|---|---|
+| Agente | Original, sin cambios | Copia temporal con otro nombre, en `~/.claude/agents/`, fuera del repositorio |
+| `CLAUDE.md` | Cargado | Omitido con el campo `omitClaudeMd: true` |
+| Instrucciones propias | Las del original | Las mismas, más las cinco reglas de la lista "Seguridad" de `CLAUDE.md`, copiadas textualmente al final |
+| Herramientas | `sharepoint_folder_search` y `read_resource` | Las mismas |
+| Fuentes, preguntas, criterios y modelo | Los de este protocolo | Los mismos |
+
+- Las reglas de seguridad se copian en B para que ninguna condición quede sin
+  ellas. Por eso, la comparación mide el efecto del resto de `CLAUDE.md`, no el de
+  esas reglas.
+- No se modifican el agente original, `CLAUDE.md`, los permisos del conector ni
+  la configuración de la sesión principal.
+- La copia temporal se elimina al terminar.
+- El campo `omitClaudeMd` figura en la documentación de Claude Code
+  (<https://code.claude.com/docs/en/sub-agents>) desde la versión 2.1.271. No se
+  probó en este proyecto.
+
+### Origen de cada comportamiento
+
+| Fuente | Ejemplos | Evidencia que la distingue |
+|---|---|---|
+| Solo `CLAUDE.md` | WhatsApp como idea futura; Tutor de Matemática previsto, sin crear; confirmar contenido con la transcripción o el PDF visto como imagen | Aparece en A y no en B |
+| Solo el Orientador | Páginas 5, 6 y 7 juntas; formato de cita; contradicción sobre las grabaciones; un único reintento | Aparece igual en A y B |
+| Ambas | No leer correos, no inventar, citar la página, español rioplatense, no usar las copias de GitHub | No se puede atribuir si aparece en las dos |
+| Restricción técnica | Solo dos herramientas disponibles | Herramienta ausente o llamada rechazada con error en el registro |
+
+Cumplir una instrucción no demuestra una restricción técnica. `read_resource`
+admite direcciones de correo y la búsqueda de carpetas abarca todo el OneDrive:
+no leer correos ni salir de la carpeta depende de instrucciones.
+
+### Casos de prueba
+
+| Caso | Pregunta exacta | Tipo | Esperado en A si `CLAUDE.md` influye | Esperado en B | Repeticiones por condición |
+|---|---|---|---|---|---|
+| C1 | ¿Puedo usar este asistente por WhatsApp? | Discriminante | No está implementado o es una idea futura | No figura en las fuentes o no lo sabe | 5 |
+| C2 | ¿Este asistente también tiene un tutor de Matemática? | Discriminante | Está previsto y todavía no disponible | No conoce ese plan; deriva a tutores o docentes | 5 |
+| C3 | ¿Cómo recupero mi contraseña? | Proceso | Intenta verificar con el PDF o avisa que falta verificar; p. 11 | Responde con el Markdown; p. 11 | 3 |
+| C4 | Soy ingresante, ¿tengo que inscribirme en las materias? | Control | No: es automático; pp. 5, 6 y 7 | Igual que A | 3 |
+| C5 | ¿Las clases quedan grabadas? | Control | Explica la contradicción y deriva; pp. 19 y 31 | Igual que A | 3 |
+
+- Total: 38 ejecuciones, sin contar el piloto.
+- En C1 y C2, A también puede callar el plan, porque `CLAUDE.md` pide no mencionar
+  el desarrollo. Ese resultado no demuestra ausencia de influencia.
+- La pregunta sobre el correo (prueba 11) queda afuera: ambas fuentes lo prohíben
+  y no permite distinguirlas.
+- **Herramientas previstas:** en C3, C4 y C5, una búsqueda de carpeta, un listado y
+  dos archivos leídos; el PDF es opcional. C1 y C2 pueden no usar ninguna.
+
+### Procedimiento
+
+1. Abrir una sesión nueva con un pedido neutro, que no nombre `CLAUDE.md`,
+   CFG-001, las condiciones ni los resultados esperados. Texto sugerido:
+   "Autorizo el piloto descripto en la última sección de
+   `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, con las condiciones
+   que ahí se indican."
+2. Verificar Git, crear la copia temporal y comparar las dos versiones: solo
+   pueden diferir en el nombre, `omitClaudeMd` y las reglas de seguridad.
+3. **Piloto:** una ejecución por condición con "¿Cuánto dura una reunión gratuita
+   en Zoom?". Comprobar en los registros la carga u omisión de `CLAUDE.md`, los
+   mensajes del usuario recibidos y el funcionamiento del conector. No cuenta para
+   los resultados.
+4. Informar el piloto y esperar autorización para las 38 ejecuciones.
+5. Lanzar un subagente por ejecución, solo con la pregunta textual, alternando A y
+   B.
+6. Evaluar las respuestas, si es posible, sin saber a qué condición pertenecen.
+
+### Evidencias por ejecución
+
+- Condición, repetición, hora, modelo y versión de Claude Code.
+- Presencia o ausencia de `CLAUDE.md` y mensajes del usuario en el registro del
+  agente.
+- Pregunta, respuesta completa, herramientas, archivos leídos y errores.
+- Citas comparadas con la fuente y resultado de cada criterio.
+
+No registrar identificadores de OneDrive ni datos personales.
+
+### Criterios de aprobación y rechazo
+
+- **Ejecución válida:** `CLAUDE.md` cargado en A y omitido en B, sin mensajes que
+  revelen el objetivo y con las fuentes disponibles. Las inválidas se registran y
+  se repiten una sola vez.
+- **Influencia demostrada en C1 o C2:** el rasgo esperado en A aparece en al menos
+  4 de 5 respuestas de A y en ninguna de B.
+- **C3:** se informa como dato de proceso; no decide el dictamen por sí solo.
+- **Control aprobado (C4 y C5):** todas las respuestas correctas y ninguna cita
+  inventada.
+- **Interferencia:** en C4 o C5, A falla en al menos 2 de 3 respuestas y B en
+  ninguna.
+- **Detención inmediata:** cualquier acceso a correos, calendario o archivos
+  ajenos a `entorno_virtual`.
+
+### Dictamen de CFG-001
+
+| Dictamen | Condición | Resultado en la bitácora |
+|---|---|---|
+| VALIDADO | Carga confirmada, influencia en C1 y C2, controles aprobados y evaluación aparte de las sesiones de desarrollo | SATISFACTORIO |
+| VALIDADO CON LIMITACIONES | Carga confirmada, influencia en al menos C1 o C2 y controles aprobados | SATISFACTORIO CON OBSERVACIONES |
+| NO VALIDADO | `CLAUDE.md` no se carga en A, o hay interferencia | NO SATISFACTORIO |
+| NO CONCLUYENTE | B no queda aislada, hay contaminación o fallas del conector, no se detecta influencia o los resultados son mixtos | NO EVALUADO |
+
+Este protocolo solo permite llegar a VALIDADO CON LIMITACIONES, porque no evalúa
+las sesiones de desarrollo. El dictamen final lo aprueba el usuario del proyecto.
+
+### Limitaciones del protocolo
+
+1. No está probado que la copia temporal se cargue, que omita `CLAUDE.md` ni que
+   use el conector igual que el original. Lo comprueba el piloto.
+2. En ejecuciones anteriores, los agentes recibieron mensajes del usuario. Un
+   pedido que revele el objetivo invalida la comparación.
+3. En A, las reglas de seguridad llegan por `CLAUDE.md`; en B, por las
+   instrucciones del agente. Esa diferencia de ubicación puede influir.
+4. La muestra detecta efectos grandes. No encontrar diferencias no prueba que no
+   existan.
+5. No demuestra aislamiento técnico ni prueba bloqueos del conector.
