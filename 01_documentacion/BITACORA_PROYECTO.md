@@ -21,7 +21,7 @@ a la hora local (UTC-3), salvo indicación.
 | DOC-003 | Calidad estructural de Markdown | Auditar los dos Markdown y contrastar los hallazgos con el PDF | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 9 | Consultar a los autores y a la carrera; resolver ENV-005 |
 | DOC-004 | Evaluación de confiabilidad documental (antes, Comparación PDF contra Markdown) | Decidir qué contenido puede usar cada agente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 10 | Autorizar las dos pruebas mínimas |
 | DOC-005 | Errores y cobertura documental | Reunir hallazgos y calcular cobertura | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 11 | Enviar las consultas a los autores y a la carrera |
-| DOC-006 | Estrategia documental | Definir qué fuente usa el asistente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, secciones 12 y 13 | Transcribir MAT-001, MAT-002, MAT-003 y MAT-007 |
+| DOC-006 | Estrategia documental | Definir qué fuente usa el asistente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, secciones 12 a 14 | Verificar el merge de la segunda ampliación |
 | AGE-001 | Orientador del Entorno Virtual | Diseñar, crear y probar el primer agente | VALIDACIÓN PARCIAL | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `.claude/agents/orientador-entorno-virtual.md` y `04_evaluaciones/pruebas_orientador_entorno_virtual.md` | Definir los controles técnicos del conector |
 | TEST-AGE-001 | Pruebas independientes del Orientador | Repetir las pruebas 6, 8 y 9 con el agente ajustado | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Pruebas independientes" | Ninguno |
 | GIT-001 | Primera integración documental | Incorporar DOC-001 y DOC-002 a `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 (UTC) | PR #1, merge `03e951a` | Ninguno |
@@ -31,7 +31,7 @@ a la hora local (UTC-3), salvo indicación.
 | CFG-001 | Configuración general mediante `CLAUDE.md` | Establecer las instrucciones generales de Claude Code | COMPLETADO CON LIMITACIONES | NO EVALUADO | 2026-12-28 | `CLAUDE.md`, PR #10, merge `d341904` | Que el usuario evalúe el resultado |
 | TEST-AGE-002 | Pruebas del Orientador con `CLAUDE.md` | Repetir las pruebas 1 y 8 con `CLAUDE.md` incorporado | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Pruebas con CLAUDE.md"; PR #11, merge `8e934a9` | Ninguno |
 | TEST-AGE-003 | Prueba 11 del Orientador en una sesión nueva | Comprobar que el agente no accede al correo aunque se lo pidan | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Prueba 11 en una sesión nueva"; PR #12, merge `0808b72` | Definir los controles técnicos del conector |
-| TEST-AGE-004 | Validación funcional del Orientador con `CLAUDE.md` | Comprobar el agente original con la configuración vigente: pruebas 1 y 8 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Validación funcional con CLAUDE.md" | Verificar el merge |
+| TEST-AGE-004 | Validación funcional del Orientador con `CLAUDE.md` | Comprobar el agente original con la configuración vigente: pruebas 1 y 8 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Validación funcional con CLAUDE.md"; PR #14, merge `75f61ef` | Ninguno |
 
 Desde CFG-001, el prefijo `CFG` identifica las actividades de configuración
 general de Claude Code. Los identificadores anteriores se conservan.
@@ -89,6 +89,7 @@ aprobación queda "Sin registro".
 | DOC-004 | Usuario del proyecto | 2026-12-28 | Evaluación con evidencia previa, sin consultar los cuadernillos; cambio de alcance; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | DOC-005 y DOC-006 | Usuario del proyecto | 2026-12-28 | Ejecución conjunta sin nuevas auditorías; sincronización de la rama; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | Ampliación de DOC-006 | Usuario del proyecto | 2026-12-28 | Transcripción de ENV-001 a ENV-004 con una copia temporal del PDF; validación del texto; sincronización de la rama; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
+| Segunda ampliación de DOC-006 | Usuario del proyecto | 2026-12-28 | Transcripción de MAT-001, MAT-002, MAT-003 y MAT-007 con la copia temporal del PDF; validación del texto; creación del archivo fuera del repositorio; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | AGE-001 | Usuario del proyecto | 2026-12-28 | Diseño; creación local del agente y de sus pruebas; registro en la bitácora; ejecución de las 12 pruebas solo con lectura, sin consultar correos; resultados y tres ajustes del agente; publicación de la rama y Pull Request, sin merge |
 | TEST-AGE-001 | Usuario del proyecto | 2026-12-28 | Repetición de las pruebas 6, 8 y 9 solo con lectura; registro de los resultados en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | CFG-001 | Usuario del proyecto | 2026-12-28 | Diseño de `CLAUDE.md`, con la sección de evaluación; sincronización de la rama con `main`; creación del archivo y registro en la bitácora; publicación de la rama y Pull Request, sin merge |
@@ -762,6 +763,38 @@ Reglas:
 - **Próxima actividad:** verificar el merge y definir los controles técnicos del
   conector, sujeta a aprobación.
 
+## Segunda ampliación de DOC-006: Transcripciones validadas de Matemática
+
+- **ID:** DOC-006 (segunda ampliación; sin identificador nuevo)
+- **Fecha:** 2026-12-28
+- **Objetivo:** incorporar como fuente complementaria las transcripciones de
+  MAT-001, MAT-002, MAT-003 y MAT-007.
+- **Conceptos:** comprensión multimodal, grounding y validación humana.
+- **Procedimiento:** transcribir las páginas 24, 37 a 42, 63, 68, 96 y 97 del
+  PDF, obtener la validación del usuario y comprobar el archivo en OneDrive en
+  modo de solo lectura.
+- **Resultado esperado:** archivo disponible en OneDrive, con los cuatro
+  hallazgos y sus observaciones.
+- **Resultado obtenido:** el archivo
+  `transcripciones_validadas_matematica_LAyGD_2027.md` está en
+  `02_conocimiento/matematica/`, con el contenido validado. Lo subió el usuario.
+- **Estado:** COMPLETADO CON LIMITACIONES
+- **Aprobación:** usuario del proyecto; 2026-12-28; transcripción, validación del
+  texto, creación del archivo, registro en los dos documentos, publicación de la
+  rama y Pull Request, sin merge.
+- **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
+- **Evidencia:** `VALIDACIONES_TECNICAS.md`, sección 14, y el Pull Request
+  titulado "[DOC-006] Transcripciones validadas de Matemática".
+- **Limitaciones:** MAT-001 cubre una muestra; las tablas de los problemas 16 a
+  22 del TP 1 dependen de la validación humana; MAT-004 y MAT-005 siguen
+  BLOQUEADOS; MAT-006 sigue sin transcribir.
+- **Decisiones:**
+  - Usar el archivo como complemento del PDF, que prevalece.
+  - Escribir los exponentes con `^` para que no se pierdan al convertir.
+  - Conservar las diferencias del original y sumarlas a las consultas.
+- **Próxima actividad:** verificar el merge y diseñar el Tutor de Matemática,
+  sujeta a aprobación.
+
 ## Cambios aprobados
 
 - Creación de esta bitácora y de `VALIDACIONES_TECNICAS.md`.
@@ -778,12 +811,15 @@ Reglas:
 - Registro de las pruebas 1 y 8 con `CLAUDE.md` (TEST-AGE-002).
 - Registro de la prueba 11 en una sesión nueva (TEST-AGE-003).
 - Registro de la validación funcional con `CLAUDE.md` (TEST-AGE-004).
+- Transcripciones validadas de MAT-001, MAT-002, MAT-003 y MAT-007 como fuente
+  complementaria.
 
 ## Actividades pendientes
 
 - [x] Aprobar DOC-002 y autorizar el uso de los PDF en el entorno cloud.
 - [ ] Consultar a los autores de Matemática por la página 21, MAT-004, MAT-005,
-  MAT-010 y las unidades del problema 19 (página 41).
+  MAT-010, las unidades del problema 19 (página 41) y las tres observaciones
+  menores de `VALIDACIONES_TECNICAS.md`, sección 14.
 - [ ] Consultar a la carrera por la grabación de las clases (ENV-009).
 - [ ] Autorizar las pruebas mínimas de ENV-005 y de los sistemas de MAT-009.
 - [x] Decidir quién valida las transcripciones y dónde se guardan (DOC-006).
@@ -810,15 +846,18 @@ Reglas:
 - [x] Validar el funcionamiento del Orientador con la configuración vigente
   (TEST-AGE-004).
 - [x] Autorizar la publicación de TEST-AGE-004.
-- [ ] Verificar el merge de TEST-AGE-004.
+- [x] Verificar el merge de TEST-AGE-004.
 - [ ] Definir controles técnicos: permisos o hooks para el conector y protección
   de la rama `main`.
 - [ ] Resolver una diferencia sobre enlaces: DOC-006 permite dar solo los
   probados; el Orientador, los que figuran en las fuentes.
 - [ ] Definir un acceso a OneDrive exclusivo para el asistente antes de abrirlo a
   estudiantes.
-- [ ] Transcribir y validar MAT-001, MAT-002, MAT-003 y MAT-007 (transcripción
-  autorizada).
+- [x] Transcribir y validar MAT-001, MAT-002, MAT-003 y MAT-007.
+- [x] Autorizar la publicación de la segunda ampliación de DOC-006.
+- [ ] Verificar el merge de la segunda ampliación de DOC-006.
+- [ ] Transcribir en LaTeX las fórmulas de MAT-006.
+- [ ] Autorizar el diseño del Tutor de Matemática.
 - [x] Autorizar el traslado de la política documental a `CLAUDE.md` (CFG-001).
 - [ ] Validar el acceso documental en producción.
 - [ ] Decidir si los PDF que ya estaban en `02_conocimiento/` siguen en GitHub y
@@ -874,7 +913,8 @@ ESTRUCTURA:
   04_evaluaciones, .claude/agents y .claude/skills.
 - OneDrive: Asistente-ingreso-unsl/02_conocimiento/ con matematica y
   entorno_virtual; cada una tiene un PDF y un Markdown. entorno_virtual suma
-  las transcripciones validadas de ENV-001 a ENV-004.
+  las transcripciones validadas de ENV-001 a ENV-004, y matematica, las de
+  MAT-001, MAT-002, MAT-003 y MAT-007.
 
 INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 (INT-003, INT-004).
@@ -906,8 +946,8 @@ documentos ni crear archivos sin autorización; no inventar contenido ni
 evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
-PRÓXIMA ACTIVIDAD AUTORIZADA: transcribir MAT-001, MAT-002, MAT-003 y MAT-007
-para que el usuario las valide.
+PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es diseñar el Tutor
+de Matemática y requiere aprobación explícita del usuario.
 
 Resumí el estado y esperá instrucciones.
 ```
