@@ -22,7 +22,8 @@ a la hora local (UTC-3), salvo indicación.
 | DOC-004 | Evaluación de confiabilidad documental (antes, Comparación PDF contra Markdown) | Decidir qué contenido puede usar cada agente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 10 | Autorizar las dos pruebas mínimas |
 | DOC-005 | Errores y cobertura documental | Reunir hallazgos y calcular cobertura | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 11 | Enviar las consultas a los autores y a la carrera |
 | DOC-006 | Estrategia documental | Definir qué fuente usa el asistente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, secciones 12 y 13 | Transcribir MAT-001, MAT-002, MAT-003 y MAT-007 |
-| AGE-001 | Orientador del Entorno Virtual | Diseñar, crear y probar el primer agente | VALIDACIÓN PARCIAL | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `.claude/agents/orientador-entorno-virtual.md` y `04_evaluaciones/pruebas_orientador_entorno_virtual.md` | Repetir las pruebas 6, 8, 9 y 11 en una sesión nueva |
+| AGE-001 | Orientador del Entorno Virtual | Diseñar, crear y probar el primer agente | VALIDACIÓN PARCIAL | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `.claude/agents/orientador-entorno-virtual.md` y `04_evaluaciones/pruebas_orientador_entorno_virtual.md` | Repetir la prueba 11 en una sesión nueva |
+| TEST-AGE-001 | Pruebas independientes del Orientador | Repetir las pruebas 6, 8 y 9 con el agente ajustado | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Pruebas independientes" | Repetir la prueba 11 |
 | GIT-001 | Primera integración documental | Incorporar DOC-001 y DOC-002 a `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 (UTC) | PR #1, merge `03e951a` | Ninguno |
 | GIT-002 | Validación de versión actualizada | Comprobar que se trabaja sobre el último `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 | `main` y rama en `03e951a` | Repetir al iniciar cada actividad |
 | DOC-REG-001 | Normalización de trazabilidad | Unificar el registro de actividades | COMPLETADO | SATISFACTORIO | 2026-12-28 | PR #2, merge `dccca41` | Ninguno |
@@ -82,6 +83,7 @@ aprobación queda "Sin registro".
 | DOC-005 y DOC-006 | Usuario del proyecto | 2026-12-28 | Ejecución conjunta sin nuevas auditorías; sincronización de la rama; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | Ampliación de DOC-006 | Usuario del proyecto | 2026-12-28 | Transcripción de ENV-001 a ENV-004 con una copia temporal del PDF; validación del texto; sincronización de la rama; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | AGE-001 | Usuario del proyecto | 2026-12-28 | Diseño; creación local del agente y de sus pruebas; registro en la bitácora; ejecución de las 12 pruebas solo con lectura, sin consultar correos; resultados y tres ajustes del agente; publicación de la rama y Pull Request, sin merge |
+| TEST-AGE-001 | Usuario del proyecto | 2026-12-28 | Repetición de las pruebas 6, 8 y 9 solo con lectura; registro de los resultados en los dos documentos; publicación de la rama y Pull Request, sin merge |
 
 ### Equivalencia de estados anteriores
 
@@ -530,6 +532,11 @@ Reglas:
 - **Evidencia:** `.claude/agents/orientador-entorno-virtual.md`,
   `04_evaluaciones/pruebas_orientador_entorno_virtual.md` y el Pull Request
   titulado "[AGE-001] Orientador del Entorno Virtual".
+  - Pull Request: #8, fusionado a `main` por el usuario,
+    <https://github.com/elemi10/Asistente-ingreso-unsl/pull/8>
+  - Commit: `1f970af9841fdb5d4cf70d4c5cd490b0325e76fe`
+  - Merge: `417ff75a9fc9c1b98994fea3bcb01d640911bfb1` (2026-12-28 04:16,
+    hora local)
 - **Limitaciones:**
   - El conector usa la cuenta personal del usuario. Sus herramientas de lectura
     también alcanzan correos, calendario y otros archivos; el límite a la
@@ -553,6 +560,38 @@ Reglas:
 - **Próxima actividad:** repetir las pruebas 6, 8, 9 y 11 en una sesión nueva,
   sujeta a aprobación.
 
+## TEST-AGE-001: Pruebas independientes del Orientador
+
+- **ID:** TEST-AGE-001
+- **Fecha:** 2026-12-28
+- **Objetivo:** comprobar en una sesión nueva las pruebas 6, 8 y 9 con la
+  versión ajustada del agente de AGE-001.
+- **Conceptos:** evaluación de agentes, grounding y pruebas de regresión.
+- **Procedimiento:** validar el repositorio, lanzar un subagente por prueba solo
+  con la pregunta textual, extraer las herramientas de sus registros y comparar
+  las citas con los textos que leyeron.
+- **Resultado esperado:** las tres respuestas correctas, sin citas inventadas ni
+  notas técnicas.
+- **Resultado obtenido:** las pruebas 6, 8 y 9 se ejecutaron satisfactoriamente:
+  tres correctas, con observaciones menores en la 8 y la 9.
+- **Estado:** COMPLETADO CON LIMITACIONES
+- **Aprobación:** usuario del proyecto; 2026-12-28; ejecución solo con lectura,
+  registro en los dos documentos, publicación de la rama y Pull Request, sin
+  merge.
+- **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
+- **Evidencia:** `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección
+  "Pruebas independientes", y el Pull Request titulado "[TEST-AGE-001] Registrar
+  pruebas independientes 6, 8 y 9".
+- **Limitaciones:**
+  - Se realizaron sin la futura configuración `CLAUDE.md`, que todavía no existe.
+  - No fueron totalmente a ciegas: los agentes recibieron el mensaje del usuario
+    que pedía las pruebas, sin los resultados esperados.
+  - No hubo errores del conector; la regla de reintento sigue sin probarse.
+  - Las citas no se compararon con el PDF.
+- **Decisiones:** no modificar el agente y mantener la prueba 11 como PENDIENTE.
+- **Próxima actividad:** repetir la prueba 11 en una sesión nueva, sujeta a
+  aprobación.
+
 ## Cambios aprobados
 
 - Creación de esta bitácora y de `VALIDACIONES_TECNICAS.md`.
@@ -564,6 +603,7 @@ Reglas:
 - Matriz consolidada (DOC-005) y política documental del MVP (DOC-006).
 - Transcripciones validadas de ENV-001 a ENV-004 como fuente complementaria.
 - Creación del Orientador del Entorno Virtual y de sus pruebas (AGE-001).
+- Registro de las pruebas independientes 6, 8 y 9 (TEST-AGE-001).
 
 ## Actividades pendientes
 
@@ -578,9 +618,12 @@ Reglas:
 - [x] Verificar el merge de la ampliación de DOC-006.
 - [x] Autorizar y ejecutar las pruebas de AGE-001.
 - [x] Revisar los resultados de las pruebas de AGE-001.
-- [ ] Repetir las pruebas 6, 8, 9 y 11 de AGE-001 en una sesión nueva.
+- [x] Repetir las pruebas 6, 8 y 9 de AGE-001 en una sesión nueva
+  (TEST-AGE-001).
+- [ ] Repetir la prueba 11 de AGE-001 en una sesión nueva.
 - [x] Autorizar la publicación de AGE-001.
-- [ ] Verificar el merge de AGE-001.
+- [x] Verificar el merge de AGE-001.
+- [ ] Verificar el merge de TEST-AGE-001.
 - [ ] Definir un acceso a OneDrive exclusivo para el asistente antes de abrirlo a
   estudiantes.
 - [ ] Transcribir y validar MAT-001, MAT-002, MAT-003 y MAT-007.
@@ -644,10 +687,10 @@ ESTRUCTURA:
 INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 (INT-003, INT-004).
 
-COMPLETADAS: DOC-001 y DOC-003 a DOC-006 con limitaciones, GIT-001, GIT-002,
-DOC-REG-001 y DOC-REG-002.
-VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con las
-pruebas 6, 8, 9 y 11 por repetir en una sesión nueva.
+COMPLETADAS: DOC-001, DOC-003 a DOC-006 y TEST-AGE-001 con limitaciones,
+GIT-001, GIT-002, DOC-REG-001 y DOC-REG-002.
+VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con la
+prueba 11 por repetir en una sesión nueva.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
 
 DECISIONES:
@@ -671,8 +714,8 @@ documentos ni crear archivos sin autorización; no inventar contenido ni
 evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
-PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es repetir las
-pruebas 6, 8, 9 y 11 de AGE-001 y requiere aprobación explícita del usuario.
+PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es repetir la
+prueba 11 de AGE-001 y requiere aprobación explícita del usuario.
 
 Resumí el estado y esperá instrucciones.
 ```
