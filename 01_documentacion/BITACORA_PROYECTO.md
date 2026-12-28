@@ -8,23 +8,24 @@ las existentes no se sobrescriben.
 Los estados siguen la sección "Estados normalizados". Las fechas corresponden
 a la hora local (UTC-3), salvo indicación.
 
-| ID | Actividad | Objetivo resumido | Estado | Fecha | Evidencia | Próximo paso |
-|---|---|---|---|---|---|---|
-| INT-001 | Integración con GitHub | Versionar el proyecto desde Claude Code | COMPLETADO | Sin registro formal | Indirecta: commits `3caab3e` y `c01f96d`, PR #1 | Ninguno |
-| INT-002 | Sin descripción registrada | Sin registro | PENDIENTE DE VERIFICACIÓN | Sin registro | No encontrada | Que el usuario indique objetivo y resultado |
-| INT-003 | Conexión con Microsoft 365 | Conectar Claude Code con OneDrive | COMPLETADO | Sin registro formal | Indirecta: INT-004 usó el conector | Ninguno |
-| INT-004 | Lectura de OneDrive mediante MCP | Localizar, listar y leer los documentos | COMPLETADO | 2026-12-27 | `VALIDACIONES_TECNICAS.md`, sección 4 | Ninguno |
-| INT-005 | Sin descripción registrada | Sin registro | PENDIENTE DE VERIFICACIÓN | Sin registro | No encontrada | Que el usuario indique objetivo y resultado |
-| INT-006 | Sin descripción registrada | Sin registro | PENDIENTE DE VERIFICACIÓN | Sin registro | No encontrada | Que el usuario indique objetivo y resultado |
-| DOC-001 | Lectura textual de PDF | Leer páginas específicas como texto | COMPLETADO CON LIMITACIONES | 2026-12-27 | `VALIDACIONES_TECNICAS.md`, sección 5 | Ninguno |
-| DOC-002 | Lectura visual de PDF | Interpretar gráficos, tablas y fórmulas en imagen | VALIDACIÓN PARCIAL | 2026-12-27 | `VALIDACIONES_TECNICAS.md`, sección 6 | Consultar a los autores por la página 21 de Matemática |
-| DOC-003 | Calidad estructural de Markdown | Auditar los dos Markdown | PENDIENTE DE APROBACIÓN | Sin ejecutar | No corresponde | Aprobación del usuario |
-| DOC-004 | Comparación PDF contra Markdown | Medir la fidelidad de la conversión | PENDIENTE DE APROBACIÓN | Sin ejecutar | No corresponde | Completar DOC-003 |
-| DOC-005 | Errores y cobertura documental | Reunir hallazgos y calcular cobertura | PENDIENTE DE APROBACIÓN | Sin ejecutar | No corresponde | Completar DOC-004 |
-| DOC-006 | Estrategia documental | Definir qué fuente usa el asistente | PENDIENTE DE APROBACIÓN | Sin ejecutar | No corresponde | Completar DOC-005 |
-| GIT-001 | Primera integración documental | Incorporar DOC-001 y DOC-002 a `main` | COMPLETADO | 2026-12-28 (UTC) | PR #1, merge `03e951a` | Ninguno |
-| GIT-002 | Validación de versión actualizada | Comprobar que se trabaja sobre el último `main` | COMPLETADO | 2026-12-28 | `main` y rama en `03e951a` | Repetir al iniciar cada actividad |
-| DOC-REG-001 | Normalización de trazabilidad | Unificar el registro de actividades | EN EJECUCIÓN | 2026-12-28 | Este documento | Revisión y merge del usuario |
+| ID | Actividad | Objetivo resumido | Estado | Resultado | Fecha | Evidencia | Próximo paso |
+|---|---|---|---|---|---|---|---|
+| INT-001 | Integración con GitHub | Versionar el proyecto desde Claude Code | COMPLETADO | NO EVALUADO | Sin registro formal | Indirecta: commits `3caab3e` y `c01f96d`, PR #1 | Ninguno |
+| INT-002 | Sin descripción registrada | Sin registro | PENDIENTE DE VERIFICACIÓN | NO EVALUADO | Sin registro | No encontrada | Que el usuario indique objetivo y resultado |
+| INT-003 | Conexión con Microsoft 365 | Conectar Claude Code con OneDrive | COMPLETADO | NO EVALUADO | Sin registro formal | Indirecta: INT-004 usó el conector | Ninguno |
+| INT-004 | Lectura de OneDrive mediante MCP | Localizar, listar y leer los documentos | COMPLETADO | SATISFACTORIO | 2026-12-27 | `VALIDACIONES_TECNICAS.md`, sección 4 | Ninguno |
+| INT-005 | Sin descripción registrada | Sin registro | PENDIENTE DE VERIFICACIÓN | NO EVALUADO | Sin registro | No encontrada | Que el usuario indique objetivo y resultado |
+| INT-006 | Sin descripción registrada | Sin registro | PENDIENTE DE VERIFICACIÓN | NO EVALUADO | Sin registro | No encontrada | Que el usuario indique objetivo y resultado |
+| DOC-001 | Lectura textual de PDF | Leer páginas específicas como texto | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-27 | `VALIDACIONES_TECNICAS.md`, sección 5 | Ninguno |
+| DOC-002 | Lectura visual de PDF | Interpretar gráficos, tablas y fórmulas en imagen | VALIDACIÓN PARCIAL | SATISFACTORIO CON OBSERVACIONES | 2026-12-27 | `VALIDACIONES_TECNICAS.md`, sección 6 | Consultar a los autores por la página 21 de Matemática |
+| DOC-003 | Calidad estructural de Markdown | Auditar los dos Markdown | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Aprobación del usuario |
+| DOC-004 | Comparación PDF contra Markdown | Medir la fidelidad de la conversión | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Completar DOC-003 |
+| DOC-005 | Errores y cobertura documental | Reunir hallazgos y calcular cobertura | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Completar DOC-004 |
+| DOC-006 | Estrategia documental | Definir qué fuente usa el asistente | PENDIENTE DE APROBACIÓN | NO EVALUADO | Sin ejecutar | No corresponde | Completar DOC-005 |
+| GIT-001 | Primera integración documental | Incorporar DOC-001 y DOC-002 a `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 (UTC) | PR #1, merge `03e951a` | Ninguno |
+| GIT-002 | Validación de versión actualizada | Comprobar que se trabaja sobre el último `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 | `main` y rama en `03e951a` | Repetir al iniciar cada actividad |
+| DOC-REG-001 | Normalización de trazabilidad | Unificar el registro de actividades | COMPLETADO | SATISFACTORIO | 2026-12-28 | PR #2, merge `dccca41` | Ninguno |
+| DOC-REG-002 | Control de estados y validación Git | Separar estado, aprobación y resultado; fijar la validación previa | EN EJECUCIÓN | NO EVALUADO | 2026-12-28 | Este documento | Revisión y merge del usuario |
 
 INT-001 e INT-003 fueron informadas como completadas por el usuario. No tienen
 registro propio; la evidencia indicada demuestra que las integraciones
@@ -47,6 +48,35 @@ funcionan, no cómo se configuraron.
 
 Aprobar una actividad autoriza su ejecución; no valida sus resultados.
 
+### Estado, aprobación y resultado
+
+Desde DOC-REG-002 se registran por separado tres conceptos:
+
+| Concepto | Qué responde | Valores o datos |
+|---|---|---|
+| Estado | ¿En qué punto está la actividad? | Los de la tabla anterior |
+| Aprobación | ¿Quién la autorizó, cuándo y para qué? | Responsable, fecha y alcance autorizado |
+| Resultado | ¿Qué se concluyó al evaluarla? | Los de la tabla siguiente |
+
+| Resultado | Significado |
+|---|---|
+| SATISFACTORIO | Cumplió el criterio de aceptación |
+| SATISFACTORIO CON OBSERVACIONES | Cumplió, con límites o hallazgos registrados |
+| NO SATISFACTORIO | Se evaluó y no cumplió |
+| NO EVALUADO | No se ejecutó, no terminó o falta evidencia para evaluarla |
+
+### Aprobaciones registradas
+
+Solo figuran las que tienen constancia. En las demás actividades, la
+aprobación queda "Sin registro".
+
+| Actividad | Responsable | Fecha | Alcance autorizado |
+|---|---|---|---|
+| DOC-002 | Usuario del proyecto | 2026-12-27 | Copia temporal de los dos PDF en el entorno cloud y lectura visual de una muestra |
+| GIT-001 | Usuario del proyecto | 2026-12-28 (UTC), fecha del merge | Incorporación de los dos documentos a `main` |
+| DOC-REG-001 | Usuario del proyecto | 2026-12-28 | Publicación de los cambios y, después, merge a `main` |
+| DOC-REG-002 | Usuario del proyecto | 2026-12-28 | Edición de los dos documentos, publicación de la rama y Pull Request, sin merge |
+
 ### Equivalencia de estados anteriores
 
 Las entradas históricas conservan su texto original.
@@ -56,6 +86,7 @@ Las entradas históricas conservan su texto original.
 | INT-004 | Aprobada | COMPLETADO | "Aprobada" confundía aprobación con resultado |
 | DOC-001 | COMPLETADA CON LIMITACIONES | COMPLETADO CON LIMITACIONES | Unificación de redacción |
 | DOC-002 | COMPLETADA SOBRE UNA MUESTRA | VALIDACIÓN PARCIAL | Se revisaron 14 de 131 páginas |
+| DOC-REG-001 | EN EJECUCIÓN | COMPLETADO | Se verificó el merge `dccca41` en `main` |
 
 ## Estándar de trazabilidad
 
@@ -71,10 +102,38 @@ Obligatorio para toda actividad posterior a DOC-REG-001.
 | Resultado esperado | Criterio de aceptación definido |
 | Resultado obtenido | Lo efectivamente comprobado |
 | Estado | Uno de los estados normalizados |
+| Aprobación | Responsable, fecha y alcance autorizado (desde DOC-REG-002) |
+| Resultado de la validación | Uno de los resultados normalizados (desde DOC-REG-002) |
 | Evidencia | Archivos, commits, PR o resultados |
 | Limitaciones | Problemas o verificaciones pendientes |
 | Decisiones | Acciones aprobadas por el usuario |
 | Próxima actividad | Siguiente paso propuesto |
+
+## POLÍTICA DE INICIO DE ACTIVIDADES
+
+Antes de ejecutar cualquier actividad técnica:
+
+1. Verificar `origin/main` con `git fetch origin` e identificar su último commit.
+2. Identificar la rama actual y compararla con `origin/main`.
+3. Comprobar cambios sin commit, commits sin publicar y Pull Requests abiertos.
+4. Consultar esta bitácora en su versión vigente.
+5. Verificar el estado de la actividad en el índice.
+6. Confirmar que el usuario la autorizó y con qué alcance.
+7. Evaluar si se puede continuar en la sesión actual.
+
+Reglas:
+
+- **Rama desactualizada:** informar la diferencia y proponer una estrategia.
+  No ejecutar `pull`, `merge`, `rebase`, `reset` ni `checkout` sin
+  autorización.
+- **Cambios pendientes:** no sobrescribirlos nunca. Informarlos y esperar la
+  decisión del usuario.
+- **Continuidad:** seguir en la sesión actual mientras sea seguro. Proponer
+  una nueva solo por una razón técnica justificada.
+- **Verificación imposible:** si no se puede comprobar `origin/main`,
+  informarlo y detenerse.
+- **Cierre de la actividad anterior:** al iniciar una actividad con cambios
+  documentales, actualizar el estado de la anterior si su merge ya se verificó.
 
 ## 2026-12-27 — INT-004: Integración Microsoft 365 / OneDrive
 
@@ -143,8 +202,11 @@ Obligatorio para toda actividad posterior a DOC-REG-001.
   en otras rutas.
 - **Resultado obtenido:** `main` quedó idéntico a la rama revisada; se
   agregaron solo dos archivos.
-- **Estado:** COMPLETADO. Cambios aprobados por el usuario.
-- **Responsable de aprobación:** usuario del proyecto.
+- **Estado:** COMPLETADO
+- **Aprobación:** usuario del proyecto; 2026-12-28 (UTC), fecha del merge;
+  incorporación de los dos documentos a `main`.
+- **Resultado de la validación:** SATISFACTORIO. Pull Request fusionado a
+  `main`.
 - **Evidencia:**
   - Pull Request: #1
   - URL: <https://github.com/elemi10/Asistente-ingreso-unsl/pull/1>
@@ -201,26 +263,63 @@ Obligatorio para toda actividad posterior a DOC-REG-001.
   de restauración actualizados, y Pull Request fusionado por el usuario.
 - **Resultado obtenido:** documentación preparada. El merge debe verificarse
   antes de declarar completada la actividad.
-- **Estado:** EN EJECUCIÓN.
+- **Estado:** COMPLETADO. Estado inicial: EN EJECUCIÓN. Se actualizó en
+  DOC-REG-002 porque se verificó el merge.
+- **Aprobación:** usuario del proyecto; 2026-12-28; publicación y merge.
+- **Resultado de la validación:** SATISFACTORIO.
 - **Evidencia:** este documento, `VALIDACIONES_TECNICAS.md` y el Pull Request
   titulado "[DOC-REG-001] Normalizar trazabilidad del proyecto".
+  - Pull Request: #2,
+    <https://github.com/elemi10/Asistente-ingreso-unsl/pull/2>
+  - Commit: `0efe2c2ab4180fcaae2830727c6918fb59b06bb1`
+  - Merge: `dccca411d09e9ef12aa506f8c02c2a5a201a4cdd` (2026-12-28 01:25,
+    hora local)
 - **Limitaciones:** INT-002, INT-005 e INT-006 no tienen descripción ni
   evidencia en el repositorio. INT-001 e INT-003 no tienen registro propio.
 - **Decisiones:** publicar requiere aprobación previa del usuario; el merge lo
   realiza el usuario.
 - **Próxima actividad:** DOC-003, sujeta a aprobación.
 
+## DOC-REG-002: Mejora del control de estados y validación Git
+
+- **ID:** DOC-REG-002
+- **Fecha:** 2026-12-28
+- **Objetivo:** diferenciar estado, aprobación y resultado, y establecer una
+  validación obligatoria del repositorio antes de cada actividad.
+- **Conceptos:** trazabilidad, control de versiones y supervisión humana de
+  agentes de IA.
+- **Procedimiento:** diagnosticar el repositorio en modo de solo lectura,
+  presentar la propuesta, obtener la aprobación y actualizar ambos documentos.
+- **Resultado esperado:** documentación actualizada y revisada, Pull Request
+  fusionado y política disponible en `main`.
+- **Resultado obtenido:** el diagnóstico no encontró diferencias con
+  `origin/main` (`dccca41`), cambios sin commit, commits sin publicar ni Pull
+  Requests abiertos. Documentación preparada; falta verificar el merge.
+- **Estado:** EN EJECUCIÓN
+- **Aprobación:** usuario del proyecto; 2026-12-28; edición de los dos
+  documentos, publicación de la rama y Pull Request, sin merge.
+- **Resultado de la validación:** NO EVALUADO
+- **Evidencia:** este documento, `VALIDACIONES_TECNICAS.md` y el Pull Request
+  titulado "[DOC-REG-002] Mejorar trazabilidad y validación Git".
+- **Limitaciones:** las aprobaciones sin constancia no se reconstruyeron.
+- **Decisiones:** priorizar la continuidad de la sesión; el merge lo realiza
+  el usuario.
+- **Próxima actividad:** DOC-003, sujeta a aprobación.
+
 ## Cambios aprobados
 
 - Creación de esta bitácora y de `VALIDACIONES_TECNICAS.md`.
 - Registro de DOC-002 en ambos archivos.
+- Normalización de la trazabilidad (DOC-REG-001).
+- Control de estados y política de inicio de actividades (DOC-REG-002).
 
 ## Actividades pendientes
 
 - [x] Aprobar DOC-002 y autorizar el uso de los PDF en el entorno cloud.
 - [ ] Consultar a los autores por la página 21 de Matemática.
 - [ ] Aprobar DOC-003, DOC-004, DOC-005 y DOC-006.
-- [ ] Verificar el merge de DOC-REG-001 y actualizar su estado.
+- [x] Verificar el merge de DOC-REG-001 y actualizar su estado.
+- [ ] Verificar el merge de DOC-REG-002 y actualizar su estado.
 - [ ] Aportar descripción y evidencia de INT-002, INT-005 e INT-006.
 
 ## Prompt de restauración de contexto
@@ -230,11 +329,21 @@ Vas a retomar el proyecto Asistente de Ingreso UNSL 2027. No dependas del
 historial de conversación: el estado oficial está en el repositorio.
 
 ANTES DE PROPONER O MODIFICAR ALGO:
-1. Actualizá las referencias remotas y confirmá que tu rama parte del último
-   commit de main. Si no podés verificarlo, informalo y detenete.
-2. Leé completos 01_documentacion/BITACORA_PROYECTO.md (empezá por el índice)
-   y 01_documentacion/VALIDACIONES_TECNICAS.md.
-3. Si este prompt y el índice no coinciden, vale el índice.
+1. Verificá el repositorio: ejecutá git fetch origin, identificá la rama
+   actual y comparala con origin/main. Si no podés verificarlo, informalo y
+   detenete.
+2. Protegé los cambios sin publicar: identificá cambios sin commit, commits
+   sin publicar y Pull Requests abiertos. No los sobrescribas; informalos.
+3. Si la rama está desactualizada, proponé una estrategia. No ejecutes pull,
+   merge, rebase, reset ni checkout sin autorización.
+4. Leé completos, en su versión vigente, 01_documentacion/BITACORA_PROYECTO.md
+   (empezá por el índice) y 01_documentacion/VALIDACIONES_TECNICAS.md.
+5. Identificá las actividades pendientes en el índice.
+6. Confirmá que la actividad pedida esté autorizada y con qué alcance. Si no
+   consta, pedí autorización.
+7. Si es seguro, continuá en la sesión actual. Proponé una nueva solo por una
+   razón técnica justificada.
+8. Si este prompt y el índice no coinciden, vale el índice.
 
 OBJETIVO: asistente académico multiagente para el ingreso 2027 de la
 Universidad Nacional de San Luis, Facultad de Ciencias Físico Matemáticas y
@@ -256,9 +365,9 @@ ESTRUCTURA:
 INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 (INT-003, INT-004).
 
-COMPLETADAS: DOC-001 con limitaciones, GIT-001 y GIT-002.
+COMPLETADAS: DOC-001 con limitaciones, GIT-001, GIT-002 y DOC-REG-001.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas.
-EN EJECUCIÓN: DOC-REG-001, hasta verificar su merge a main.
+EN EJECUCIÓN: DOC-REG-002, hasta verificar su merge a main.
 PENDIENTES DE APROBACIÓN: DOC-003, DOC-004, DOC-005 y DOC-006.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
 
@@ -268,6 +377,8 @@ DECISIONES:
 - Se validan siempre ambos formatos.
 - Los Markdown actuales no deben ser la única fuente del asistente.
 - El usuario revisa y fusiona los Pull Requests manualmente.
+- Estado, aprobación y resultado se registran por separado.
+- Toda actividad empieza con la Política de inicio de actividades.
 
 RESTRICCIONES: no modificar ni eliminar documentos fuente; no descargar
 documentos ni crear archivos sin autorización; no inventar contenido ni
