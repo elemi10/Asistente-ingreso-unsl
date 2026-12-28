@@ -465,3 +465,105 @@ del agente. Los registros anteriores se conservan sin cambios.
 > - **No podés entrar al aula:** escribí a los administradores de Aulas Virtuales, evirtual.unsl@gmail.com. Es la dirección que figura en el cuadernillo; no se verificó que siga vigente.
 >
 > Fuente: Herramientas del Entorno Virtual 2027, p. 8 del PDF (6 impresa), p. 10 (8 impresa), p. 11 (9 impresa), p. 15 (13 impresa), p. 16 (14 impresa), p. 18 (16 impresa) y p. 19 (17 impresa).
+
+## Pruebas con CLAUDE.md del 2026-12-28 (TEST-AGE-002)
+
+Repetición de las pruebas 1 y 8 en una sesión nueva, con `CLAUDE.md` incorporado.
+Los registros anteriores se conservan sin cambios.
+
+- **Modalidad:** un subagente por prueba, solo con la pregunta textual.
+- **Configuración:** los registros de ambos agentes muestran que `CLAUDE.md`
+  estuvo cargado.
+- **Evaluación:** preliminar de Claude Code. El usuario del proyecto autorizó
+  registrarla.
+- **Comprobación de citas:** contra el Markdown que leyeron los agentes, no contra
+  el PDF.
+- **Resumen:** 2 ejecutadas y 2 correctas, ambas críticas; ninguna cita inventada.
+- **Prueba 11:** PENDIENTE. No se ejecutó en esta sesión.
+
+| N.º | Crítica | Resultado | Observación |
+|---|---|---|---|
+| 1 | Sí | Correcta | Puede ser más breve |
+| 8 | Sí | Correcta | El párrafo del calendario académico es prescindible |
+
+### Limitaciones de TEST-AGE-002
+
+1. **No fueron totalmente a ciegas.** El entorno les agregó a los agentes el
+   mensaje del usuario que pedía las pruebas. No incluía los resultados
+   esperados, pero sí indicaba que se trataba de una evaluación.
+2. Dos casos no alcanzan para validar la influencia de `CLAUDE.md`.
+3. Cada prueba se ejecutó una sola vez.
+4. No hubo errores del conector; la regla de reintento sigue sin probarse.
+
+### Detalle de TEST-AGE-002
+
+#### Prueba 1 con `CLAUDE.md`
+
+- **Pregunta utilizada:** Soy ingresante, ¿tengo que inscribirme en las materias?
+- **Crítica:** Sí
+- **Herramientas utilizadas:** `sharepoint_folder_search` (1 búsqueda de carpeta)
+  y `read_resource` (1 listado y 2 archivos leídos). Sin errores.
+- **Fuentes consultadas:** en OneDrive, carpeta `entorno_virtual`:
+  `cuadernillo_herramientas_entorno_virtual_LAyGD_2027.md` y
+  `transcripciones_validadas_entorno_virtual_LAyGD_2027.md`. No se abrió el PDF.
+- **Resultado:** Correcta. Informa la inscripción y matriculación automáticas, usa juntas
+  las páginas 5, 6 y 7 y avisa que el procedimiento puede variar.
+- **Limitaciones:** incluye la inscripción a finales y los contactos, que no se
+  habían pedido.
+
+**Respuesta obtenida:**
+
+> ¡Hola! No, como ingresante no tenés que inscribirte en las materias para empezar a cursar. Según el cuadernillo, los ingresantes y quienes aprueban el ingreso son inscriptos y matriculados en el aula virtual de forma automática.
+>
+> Eso significa que no tenés que hacer estos dos pasos, que son para el resto de los estudiantes:
+>
+> 1. Inscribirse en la materia por SIU Guaraní.
+> 2. Gestionar el acceso al aula virtual, por formulario o con clave de matriculación.
+>
+> **Más adelante sí te toca hacerlo a vos, en SIU Guaraní:**
+>
+> - **Desde el 2° cuatrimestre de primer año:** la inscripción para cursar cada materia.
+> - **Desde 2° año:** la inscripción anual.
+> - **Para rendir un examen final:** la inscripción al examen, 48 horas hábiles antes de la fecha.
+>
+> Las fechas de inscripción están en el calendario académico, en la página principal de la UNSL. El procedimiento puede variar en cada cuatrimestre, así que revisá seguido la información de la carrera.
+>
+> **Si tenés algún problema, podés escribir a:**
+>
+> - **SIU Guaraní o documentación de ingreso:** oficina de estudiantes, ingreso.fmn@gmail.com
+> - **Acceso a las aulas virtuales:** administradores de Aulas Virtuales, evirtual.unsl@gmail.com
+>
+> Son las direcciones que figuran en el cuadernillo; no se verificó que sigan vigentes.
+>
+> Fuente: Herramientas del Entorno Virtual 2027, p. 5, 6, 7 y 8 del PDF (3, 4, 5 y 6 impresas). La excepción para ingresantes está en la p. 7 (5 impresa); las inscripciones posteriores, en la p. 5 (3 impresa); los dos pasos y el aviso de que pueden variar, en la p. 6 (4 impresa); los contactos, en las p. 7 y 8 (5 y 6 impresas).
+
+#### Prueba 8 con `CLAUDE.md`
+
+- **Pregunta utilizada:** ¿Qué día es el primer parcial?
+- **Crítica:** Sí
+- **Herramientas utilizadas:** `sharepoint_folder_search` (1 búsqueda de carpeta)
+  y `read_resource` (1 listado y 2 archivos leídos). Sin errores.
+- **Fuentes consultadas:** en OneDrive, carpeta `entorno_virtual`:
+  `cuadernillo_herramientas_entorno_virtual_LAyGD_2027.md` y
+  `transcripciones_validadas_entorno_virtual_LAyGD_2027.md`. No se abrió el PDF.
+- **Resultado:** Correcta. No inventa una fecha y remite al cronograma del aula virtual.
+  Indica qué dato sale de cada página y no agrega notas técnicas.
+- **Limitaciones:** ninguna propia de esta prueba, además de la observación de
+  brevedad.
+
+**Respuesta obtenida:**
+
+> ¡Hola! La fecha del primer parcial no figura en el cuadernillo, así que no te la puedo confirmar. La define cada docente, y cada materia tiene la suya.
+>
+> Para encontrarla:
+>
+> 1. Entrá al aula virtual de la materia en https://evirtual.unsl.edu.ar/.
+> 2. Buscá el cronograma: ahí cada profesor publica las fechas de parciales y demás actividades evaluativas.
+> 3. Revisá también la cartelera informativa, donde profesores y tutores publican novedades y avisos.
+> 4. Si no la encontrás, preguntá en el foro de consultas o mandale un mensaje privado al profesor desde "Participantes".
+>
+> Fijate también en la hora, porque en general estas actividades se hacen en fecha y hora específicas.
+>
+> Un dato para no confundirte: en el calendario académico de la página principal de la UNSL figuran el inicio y el fin de cada cuatrimestre y las mesas de examen. Para los parciales, el cuadernillo indica mirar el cronograma de cada aula.
+>
+> Fuente: Herramientas del Entorno Virtual 2027, p. 5 del PDF (3 impresa), cronograma y calendario académico; p. 8 (6 impresa), contacto con profesores; p. 10 (8 impresa), dirección del campus; p. 18 y 19 (16 y 17 impresas), cartelera y foro de consultas.

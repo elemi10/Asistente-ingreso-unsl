@@ -28,7 +28,8 @@ a la hora local (UTC-3), salvo indicación.
 | GIT-002 | Validación de versión actualizada | Comprobar que se trabaja sobre el último `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 | `main` y rama en `03e951a` | Repetir al iniciar cada actividad |
 | DOC-REG-001 | Normalización de trazabilidad | Unificar el registro de actividades | COMPLETADO | SATISFACTORIO | 2026-12-28 | PR #2, merge `dccca41` | Ninguno |
 | DOC-REG-002 | Control de estados y validación Git | Separar estado, aprobación y resultado; fijar la validación previa | COMPLETADO | SATISFACTORIO | 2026-12-28 | PR #3, merge `9aa7d0e` | Ninguno |
-| CFG-001 | Configuración general mediante `CLAUDE.md` | Establecer las instrucciones generales de Claude Code | EN EJECUCIÓN | NO EVALUADO | 2026-12-28 | `CLAUDE.md` | Verificar el merge y probar el Orientador |
+| CFG-001 | Configuración general mediante `CLAUDE.md` | Establecer las instrucciones generales de Claude Code | COMPLETADO CON LIMITACIONES | NO EVALUADO | 2026-12-28 | `CLAUDE.md`, PR #10, merge `d341904` | Que el usuario evalúe el resultado |
+| TEST-AGE-002 | Pruebas del Orientador con `CLAUDE.md` | Repetir las pruebas 1 y 8 con `CLAUDE.md` incorporado | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Pruebas con CLAUDE.md" | Repetir la prueba 11 |
 
 Desde CFG-001, el prefijo `CFG` identifica las actividades de configuración
 general de Claude Code. Los identificadores anteriores se conservan.
@@ -89,6 +90,7 @@ aprobación queda "Sin registro".
 | AGE-001 | Usuario del proyecto | 2026-12-28 | Diseño; creación local del agente y de sus pruebas; registro en la bitácora; ejecución de las 12 pruebas solo con lectura, sin consultar correos; resultados y tres ajustes del agente; publicación de la rama y Pull Request, sin merge |
 | TEST-AGE-001 | Usuario del proyecto | 2026-12-28 | Repetición de las pruebas 6, 8 y 9 solo con lectura; registro de los resultados en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | CFG-001 | Usuario del proyecto | 2026-12-28 | Diseño de `CLAUDE.md`, con la sección de evaluación; sincronización de la rama con `main`; creación del archivo y registro en la bitácora; publicación de la rama y Pull Request, sin merge |
+| TEST-AGE-002 | Usuario del proyecto | 2026-12-28 | Repetición de las pruebas 1 y 8 solo con lectura; registro de los resultados en los dos documentos; commit y publicación de la rama, sin Pull Request |
 
 ### Equivalencia de estados anteriores
 
@@ -612,12 +614,18 @@ Reglas:
   AGE-001, que remita a los documentos existentes sin copiarlos.
 - **Resultado obtenido:** `CLAUDE.md` creado. Falta validar cómo influye
   en las sesiones y en el Orientador.
-- **Estado:** EN EJECUCIÓN
+- **Estado:** COMPLETADO CON LIMITACIONES. Estado inicial: EN EJECUCIÓN. Se
+  actualizó en TEST-AGE-002 porque se verificó el merge.
 - **Aprobación:** usuario del proyecto; 2026-12-28; diseño, sincronización de la
   rama, creación, registro, publicación de la rama y Pull Request, sin merge.
 - **Resultado de la validación:** NO EVALUADO
 - **Evidencia:** `CLAUDE.md` y el Pull Request titulado "[CFG-001] Configuración
   general mediante CLAUDE.md".
+  - Pull Request: #10, fusionado a `main`,
+    <https://github.com/elemi10/Asistente-ingreso-unsl/pull/10>
+  - Commit: `3dc81dc80f787ec7f304e6e064293b577b4023be`
+  - Merge: `d341904bf6c32703968c1a2f835e149745405b58` (2026-12-28 04:52,
+    hora local)
 - **Limitaciones:**
   - Son instrucciones, no controles técnicos: no garantizan aislamiento.
   - Los agentes personalizados también cargan `CLAUDE.md`. Las pruebas de AGE-001
@@ -633,6 +641,38 @@ Reglas:
   `CLAUDE.md`, sujeta a aprobación. La próxima actividad
   documental ya autorizada es transcribir MAT-001, MAT-002, MAT-003 y MAT-007.
 
+## TEST-AGE-002: Pruebas del Orientador con CLAUDE.md
+
+- **ID:** TEST-AGE-002
+- **Fecha:** 2026-12-28
+- **Objetivo:** repetir las pruebas 1 y 8 de AGE-001 en una sesión nueva, con
+  `CLAUDE.md` incorporado.
+- **Conceptos:** evaluación de agentes, grounding y pruebas de regresión.
+- **Procedimiento:** validar el repositorio, lanzar un subagente por prueba solo
+  con la pregunta textual, extraer las herramientas de sus registros y comparar
+  las citas con el Markdown que leyeron.
+- **Resultado esperado:** las dos respuestas correctas, sin citas inventadas ni
+  notas técnicas.
+- **Resultado obtenido:** dos correctas, ambas críticas, con observaciones
+  menores de brevedad. No se observaron efectos negativos de `CLAUDE.md`.
+- **Estado:** COMPLETADO CON LIMITACIONES
+- **Aprobación:** usuario del proyecto; 2026-12-28; ejecución solo con lectura,
+  registro en los dos documentos, commit y publicación de la rama, sin Pull
+  Request.
+- **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES, según la
+  evaluación preliminar de Claude Code.
+- **Evidencia:** `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección
+  "Pruebas con CLAUDE.md".
+- **Limitaciones:**
+  - No fueron totalmente a ciegas: los agentes recibieron el mensaje del usuario
+    que pedía las pruebas, sin los resultados esperados.
+  - Dos casos no alcanzan para validar la influencia de `CLAUDE.md`.
+  - No hubo errores del conector; la regla de reintento sigue sin probarse.
+  - Las citas no se compararon con el PDF.
+- **Decisiones:** registrar los resultados y publicar la rama.
+- **Próxima actividad:** repetir la prueba 11 en una sesión nueva, sujeta a
+  aprobación.
+
 ## Cambios aprobados
 
 - Creación de esta bitácora y de `VALIDACIONES_TECNICAS.md`.
@@ -646,6 +686,7 @@ Reglas:
 - Creación del Orientador del Entorno Virtual y de sus pruebas (AGE-001).
 - Registro de las pruebas independientes 6, 8 y 9 (TEST-AGE-001).
 - Creación de `CLAUDE.md` y del prefijo `CFG` (CFG-001).
+- Registro de las pruebas 1 y 8 con `CLAUDE.md` (TEST-AGE-002).
 
 ## Actividades pendientes
 
@@ -667,8 +708,12 @@ Reglas:
 - [x] Verificar el merge de AGE-001.
 - [x] Verificar el merge de TEST-AGE-001.
 - [x] Autorizar la publicación de CFG-001.
-- [ ] Verificar el merge de CFG-001 y actualizar su estado.
-- [ ] Probar el Orientador con `CLAUDE.md` incorporado.
+- [x] Verificar el merge de CFG-001 y actualizar su estado.
+- [ ] Evaluar el resultado de CFG-001.
+- [x] Probar el Orientador con `CLAUDE.md` incorporado: pruebas 1 y 8
+  (TEST-AGE-002).
+- [x] Autorizar la publicación de la rama de TEST-AGE-002.
+- [ ] Autorizar el Pull Request de TEST-AGE-002 y verificar su merge.
 - [ ] Definir controles técnicos: permisos o hooks para el conector y protección
   de la rama `main`.
 - [ ] Resolver una diferencia sobre enlaces: DOC-006 permite dar solo los
@@ -737,9 +782,8 @@ ESTRUCTURA:
 INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 (INT-003, INT-004).
 
-COMPLETADAS: DOC-001, DOC-003 a DOC-006 y TEST-AGE-001 con limitaciones,
-GIT-001, GIT-002, DOC-REG-001 y DOC-REG-002.
-EN EJECUCIÓN: CFG-001, creación de CLAUDE.md.
+COMPLETADAS: DOC-001, DOC-003 a DOC-006, TEST-AGE-001, TEST-AGE-002 y CFG-001
+con limitaciones, GIT-001, GIT-002, DOC-REG-001 y DOC-REG-002.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con la
 prueba 11 por repetir en una sesión nueva.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
@@ -765,9 +809,9 @@ documentos ni crear archivos sin autorización; no inventar contenido ni
 evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
-PRÓXIMA ACTIVIDAD AUTORIZADA: al terminar CFG-001, transcribir MAT-001, MAT-002,
-MAT-003 y MAT-007 para que el usuario las valide. Repetir la prueba 11 de AGE-001
-requiere aprobación explícita del usuario.
+PRÓXIMA ACTIVIDAD AUTORIZADA: transcribir MAT-001, MAT-002, MAT-003 y MAT-007
+para que el usuario las valide. Repetir la prueba 11 de AGE-001 requiere
+aprobación explícita del usuario.
 
 Resumí el estado y esperá instrucciones.
 ```
