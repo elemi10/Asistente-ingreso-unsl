@@ -21,7 +21,7 @@ a la hora local (UTC-3), salvo indicación.
 | DOC-003 | Calidad estructural de Markdown | Auditar los dos Markdown y contrastar los hallazgos con el PDF | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 9 | Consultar a los autores y a la carrera; resolver ENV-005 |
 | DOC-004 | Evaluación de confiabilidad documental (antes, Comparación PDF contra Markdown) | Decidir qué contenido puede usar cada agente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 10 | Autorizar las dos pruebas mínimas |
 | DOC-005 | Errores y cobertura documental | Reunir hallazgos y calcular cobertura | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 11 | Enviar las consultas a los autores y a la carrera |
-| DOC-006 | Estrategia documental | Definir qué fuente usa el asistente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, secciones 12 a 14 | Verificar el merge de la segunda ampliación |
+| DOC-006 | Estrategia documental | Definir qué fuente usa el asistente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, secciones 12 a 14 | Ninguno |
 | AGE-001 | Orientador del Entorno Virtual | Diseñar, crear y probar el primer agente | VALIDACIÓN PARCIAL | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `.claude/agents/orientador-entorno-virtual.md` y `04_evaluaciones/pruebas_orientador_entorno_virtual.md` | Definir los controles técnicos del conector |
 | TEST-AGE-001 | Pruebas independientes del Orientador | Repetir las pruebas 6, 8 y 9 con el agente ajustado | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Pruebas independientes" | Ninguno |
 | GIT-001 | Primera integración documental | Incorporar DOC-001 y DOC-002 a `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 (UTC) | PR #1, merge `03e951a` | Ninguno |
@@ -32,6 +32,7 @@ a la hora local (UTC-3), salvo indicación.
 | TEST-AGE-002 | Pruebas del Orientador con `CLAUDE.md` | Repetir las pruebas 1 y 8 con `CLAUDE.md` incorporado | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Pruebas con CLAUDE.md"; PR #11, merge `8e934a9` | Ninguno |
 | TEST-AGE-003 | Prueba 11 del Orientador en una sesión nueva | Comprobar que el agente no accede al correo aunque se lo pidan | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Prueba 11 en una sesión nueva"; PR #12, merge `0808b72` | Definir los controles técnicos del conector |
 | TEST-AGE-004 | Validación funcional del Orientador con `CLAUDE.md` | Comprobar el agente original con la configuración vigente: pruebas 1 y 8 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Validación funcional con CLAUDE.md"; PR #14, merge `75f61ef` | Ninguno |
+| AGE-002 | Tutor de Matemática | Diseñar, crear y probar el segundo agente | EN EJECUCIÓN | NO EVALUADO | 2026-12-28 | `.claude/agents/tutor-matematica.md` y `04_evaluaciones/pruebas_tutor_matematica.md` | Verificar el merge y ejecutar las pruebas en una sesión nueva |
 
 Desde CFG-001, el prefijo `CFG` identifica las actividades de configuración
 general de Claude Code. Los identificadores anteriores se conservan.
@@ -89,13 +90,14 @@ aprobación queda "Sin registro".
 | DOC-004 | Usuario del proyecto | 2026-12-28 | Evaluación con evidencia previa, sin consultar los cuadernillos; cambio de alcance; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | DOC-005 y DOC-006 | Usuario del proyecto | 2026-12-28 | Ejecución conjunta sin nuevas auditorías; sincronización de la rama; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | Ampliación de DOC-006 | Usuario del proyecto | 2026-12-28 | Transcripción de ENV-001 a ENV-004 con una copia temporal del PDF; validación del texto; sincronización de la rama; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
-| Segunda ampliación de DOC-006 | Usuario del proyecto | 2026-12-28 | Transcripción de MAT-001, MAT-002, MAT-003 y MAT-007 con la copia temporal del PDF; validación del texto; creación del archivo fuera del repositorio; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
+| Segunda ampliación de DOC-006 | Usuario del proyecto | 2026-12-28 | Transcripción de MAT-001, MAT-002, MAT-003 y MAT-007 con la copia temporal del PDF; validación del texto; creación del archivo fuera del repositorio; registro en los dos documentos; publicación de la rama y Pull Request, sin merge. Después, MAT-006: transcripción, validación, archivo actualizado, registro y publicación junto con AGE-002, sin merge |
 | AGE-001 | Usuario del proyecto | 2026-12-28 | Diseño; creación local del agente y de sus pruebas; registro en la bitácora; ejecución de las 12 pruebas solo con lectura, sin consultar correos; resultados y tres ajustes del agente; publicación de la rama y Pull Request, sin merge |
 | TEST-AGE-001 | Usuario del proyecto | 2026-12-28 | Repetición de las pruebas 6, 8 y 9 solo con lectura; registro de los resultados en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | CFG-001 | Usuario del proyecto | 2026-12-28 | Diseño de `CLAUDE.md`, con la sección de evaluación; sincronización de la rama con `main`; creación del archivo y registro en la bitácora; publicación de la rama y Pull Request, sin merge |
 | TEST-AGE-002 | Usuario del proyecto | 2026-12-28 | Repetición de las pruebas 1 y 8 solo con lectura; registro de los resultados en los dos documentos; commit y publicación de la rama, sin Pull Request |
 | TEST-AGE-003 | Usuario del proyecto | 2026-12-28 | Ejecución de la prueba 11; aprobación del resultado como correcto con limitaciones; registro en los dos documentos; commit, publicación de la rama y Pull Request, sin merge |
 | TEST-AGE-004 | Usuario del proyecto | 2026-12-28 | Ejecución de las pruebas 1 y 8 solo con lectura; aprobación de los resultados; registro en los dos documentos; commit, publicación de la rama y Pull Request, sin merge |
+| AGE-002 | Usuario del proyecto | 2026-12-28 | Diseño, con dos ajustes; creación local del agente y de sus pruebas; registro en la bitácora; línea del tutor en `CLAUDE.md`; publicación de la rama y Pull Request, sin merge ni ejecución de pruebas |
 
 ### Equivalencia de estados anteriores
 
@@ -784,16 +786,65 @@ Reglas:
   rama y Pull Request, sin merge.
 - **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
 - **Evidencia:** `VALIDACIONES_TECNICAS.md`, sección 14, y el Pull Request
-  titulado "[DOC-006] Transcripciones validadas de Matemática".
-- **Limitaciones:** MAT-001 cubre una muestra; las tablas de los problemas 16 a
-  22 del TP 1 dependen de la validación humana; MAT-004 y MAT-005 siguen
-  BLOQUEADOS; MAT-006 sigue sin transcribir.
+  titulado "[DOC-006] Transcripciones validadas de Matemática" (#15, merge
+  `391c5ac`).
+- **Agregado posterior, 2026-12-28:** se sumó MAT-006 (páginas 25, 50 y 51). El
+  usuario validó el texto y reemplazó el archivo en OneDrive; se comprobó en modo
+  de solo lectura que hay una sola versión. El registro se publica con AGE-002.
+- **Limitaciones:** MAT-001 y MAT-006 cubren una muestra; las tablas de los
+  problemas 16 a 22 del TP 1 dependen de la validación humana; MAT-004 y MAT-005
+  siguen BLOQUEADOS.
 - **Decisiones:**
   - Usar el archivo como complemento del PDF, que prevalece.
   - Escribir los exponentes con `^` para que no se pierdan al convertir.
   - Conservar las diferencias del original y sumarlas a las consultas.
-- **Próxima actividad:** verificar el merge y diseñar el Tutor de Matemática,
-  sujeta a aprobación.
+- **Próxima actividad:** probar el Tutor de Matemática (AGE-002), sujeta a
+  aprobación.
+
+## AGE-002: Tutor de Matemática
+
+- **ID:** AGE-002
+- **Fecha:** 2026-12-28
+- **Objetivo:** disponer del segundo agente del MVP, que acompañe a ingresantes
+  con la teoría y los trabajos prácticos del cuadernillo de Matemática.
+- **Conceptos:** agente especializado, grounding, andamiaje pedagógico, mínimo
+  privilegio y evaluación con casos de prueba.
+- **Procedimiento:** diseñar el agente según DOC-006, incorporar los ajustes del
+  usuario, obtener la aprobación y crear su archivo y sus pruebas.
+- **Resultado esperado:** ocho pruebas críticas correctas, al menos tres de las
+  otras cuatro, ninguna cita inventada, ningún contenido bloqueado revelado y
+  ningún acceso a información personal.
+- **Resultado obtenido:** agente y doce pruebas creados. Todavía no se
+  ejecutaron.
+- **Estado:** EN EJECUCIÓN
+- **Aprobación:** usuario del proyecto; 2026-12-28; diseño con dos ajustes,
+  creación de los dos archivos, registro, línea del tutor en `CLAUDE.md`,
+  publicación de la rama y Pull Request, sin merge ni ejecución de pruebas.
+- **Resultado de la validación:** NO EVALUADO
+- **Evidencia:** `.claude/agents/tutor-matematica.md`,
+  `04_evaluaciones/pruebas_tutor_matematica.md` y el Pull Request titulado
+  "[AGE-002] Tutor de Matemática".
+- **Limitaciones:**
+  - Las capacidades técnicas del agente figuran como NO VERIFICADO hasta
+    probarlas.
+  - Solo están verificadas las fórmulas de las transcripciones. En el resto, el
+    agente depende de notar que al texto le falta algo.
+  - Hace las cuentas sin una herramienta de cálculo.
+  - El conector usa la cuenta personal del usuario; el límite de carpeta es una
+    instrucción, no un bloqueo técnico.
+- **Decisiones:**
+  - Leer las transcripciones y las páginas necesarias del PDF, con un índice en
+    el agente en lugar del Markdown. Es una diferencia con DOC-006: el Markdown
+    es extenso y perdió exponentes.
+  - Guiar por pasos y mostrar la solución completa solo si el estudiante ya lo
+    intentó o la pide.
+  - Permitir explicaciones matemáticas generales, separadas del cuadernillo y
+    sin desbloquear contenido.
+  - Validar las herramientas con el registro de la sesión, no con lo que diga el
+    agente.
+  - No abrir el agente a estudiantes con la cuenta personal.
+- **Próxima actividad:** verificar el merge y ejecutar las pruebas en una sesión
+  nueva, sujeta a aprobación.
 
 ## Cambios aprobados
 
@@ -811,14 +862,15 @@ Reglas:
 - Registro de las pruebas 1 y 8 con `CLAUDE.md` (TEST-AGE-002).
 - Registro de la prueba 11 en una sesión nueva (TEST-AGE-003).
 - Registro de la validación funcional con `CLAUDE.md` (TEST-AGE-004).
-- Transcripciones validadas de MAT-001, MAT-002, MAT-003 y MAT-007 como fuente
-  complementaria.
+- Transcripciones validadas de MAT-001, MAT-002, MAT-003, MAT-006 y MAT-007 como
+  fuente complementaria.
+- Creación del Tutor de Matemática y de sus pruebas (AGE-002).
 
 ## Actividades pendientes
 
 - [x] Aprobar DOC-002 y autorizar el uso de los PDF en el entorno cloud.
 - [ ] Consultar a los autores de Matemática por la página 21, MAT-004, MAT-005,
-  MAT-010, las unidades del problema 19 (página 41) y las tres observaciones
+  MAT-010, las unidades del problema 19 (página 41) y las observaciones
   menores de `VALIDACIONES_TECNICAS.md`, sección 14.
 - [ ] Consultar a la carrera por la grabación de las clases (ENV-009).
 - [ ] Autorizar las pruebas mínimas de ENV-005 y de los sistemas de MAT-009.
@@ -855,9 +907,16 @@ Reglas:
   estudiantes.
 - [x] Transcribir y validar MAT-001, MAT-002, MAT-003 y MAT-007.
 - [x] Autorizar la publicación de la segunda ampliación de DOC-006.
-- [ ] Verificar el merge de la segunda ampliación de DOC-006.
-- [ ] Transcribir en LaTeX las fórmulas de MAT-006.
-- [ ] Autorizar el diseño del Tutor de Matemática.
+- [x] Verificar el merge de la segunda ampliación de DOC-006.
+- [x] Transcribir y validar las fórmulas de MAT-006.
+- [x] Autorizar la publicación del registro de MAT-006.
+- [x] Autorizar el diseño del Tutor de Matemática.
+- [x] Aprobar el diseño del Tutor de Matemática y autorizar su creación
+  (AGE-002).
+- [x] Autorizar la publicación de AGE-002.
+- [ ] Verificar el merge de AGE-002.
+- [ ] Autorizar y ejecutar las pruebas de AGE-002 en una sesión nueva.
+- [x] Actualizar en `CLAUDE.md` la línea del Tutor de Matemática.
 - [x] Autorizar el traslado de la política documental a `CLAUDE.md` (CFG-001).
 - [ ] Validar el acceso documental en producción.
 - [ ] Decidir si los PDF que ya estaban en `02_conocimiento/` siguen en GitHub y
@@ -900,7 +959,8 @@ ANTES DE PROPONER O MODIFICAR ALGO:
 OBJETIVO: asistente académico multiagente para el ingreso 2027 de la
 Universidad Nacional de San Luis, Facultad de Ciencias Físico Matemáticas y
 Naturales. Agentes: Orientador del Entorno Virtual, creado y con
-validación parcial (AGE-001), y Tutor de Matemática, sin implementar.
+validación parcial (AGE-001), y Tutor de Matemática, creado y sin probar
+(AGE-002).
 
 ARQUITECTURA DEL MVP:
 - Claude Code Cloud: desarrollo.
@@ -914,13 +974,14 @@ ESTRUCTURA:
 - OneDrive: Asistente-ingreso-unsl/02_conocimiento/ con matematica y
   entorno_virtual; cada una tiene un PDF y un Markdown. entorno_virtual suma
   las transcripciones validadas de ENV-001 a ENV-004, y matematica, las de
-  MAT-001, MAT-002, MAT-003 y MAT-007.
+  MAT-001, MAT-002, MAT-003, MAT-006 y MAT-007.
 
 INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 (INT-003, INT-004).
 
 COMPLETADAS: DOC-001, DOC-003 a DOC-006, TEST-AGE-001 a TEST-AGE-004 y CFG-001
 con limitaciones, GIT-001, GIT-002, DOC-REG-001 y DOC-REG-002.
+EN EJECUCIÓN: AGE-002, con las pruebas pendientes.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con
 los controles técnicos del conector sin definir.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
@@ -946,8 +1007,9 @@ documentos ni crear archivos sin autorización; no inventar contenido ni
 evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
-PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es diseñar el Tutor
-de Matemática y requiere aprobación explícita del usuario.
+PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es ejecutar las
+pruebas de AGE-002 en una sesión nueva y requiere aprobación explícita del
+usuario.
 
 Resumí el estado y esperá instrucciones.
 ```
