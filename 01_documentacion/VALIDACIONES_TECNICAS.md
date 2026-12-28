@@ -232,22 +232,26 @@ Los estados normalizados y sus equivalencias con los anteriores están en
 [BITACORA_PROYECTO.md](BITACORA_PROYECTO.md). Las secciones 4 a 6 conservan
 el texto original.
 
+La validación previa obligatoria está definida en la bitácora, sección
+"POLÍTICA DE INICIO DE ACTIVIDADES".
+
 ### Referencias cruzadas
 
-| Actividad | Estado normalizado | Se relaciona con | Vínculo |
-|---|---|---|---|
-| DOC-001 | COMPLETADO CON LIMITACIONES | DOC-002, GIT-001 | Sus límites con imágenes motivaron DOC-002; se publicó en GIT-001 |
-| DOC-002 | VALIDACIÓN PARCIAL | DOC-001, GIT-001 | Corrigió un indicio de DOC-001; se publicó en GIT-001 |
-| GIT-001 | COMPLETADO | DOC-001, DOC-002, GIT-002 | Incorporó ambos resultados a `main` con el PR #1 |
-| GIT-002 | COMPLETADO | GIT-001, DOC-REG-001 | Comprobó que la rama incluye el merge de GIT-001 |
-| DOC-REG-001 | EN EJECUCIÓN | Todas las anteriores | Normaliza sus registros y estados |
+| Actividad | Estado normalizado | Resultado | Se relaciona con | Vínculo |
+|---|---|---|---|---|
+| DOC-001 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-002, GIT-001 | Sus límites con imágenes motivaron DOC-002; se publicó en GIT-001 |
+| DOC-002 | VALIDACIÓN PARCIAL | SATISFACTORIO CON OBSERVACIONES | DOC-001, GIT-001 | Corrigió un indicio de DOC-001; se publicó en GIT-001 |
+| GIT-001 | COMPLETADO | SATISFACTORIO | DOC-001, DOC-002, GIT-002 | Incorporó ambos resultados a `main` con el PR #1 |
+| GIT-002 | COMPLETADO | SATISFACTORIO | GIT-001, DOC-REG-001 | Comprobó que la rama incluye el merge de GIT-001 |
+| DOC-REG-001 | COMPLETADO | SATISFACTORIO | Todas las anteriores | Normalizó sus registros y estados; PR #2, merge `dccca41` |
+| DOC-REG-002 | EN EJECUCIÓN | NO EVALUADO | GIT-001, GIT-002, DOC-REG-001 | Separa estado, aprobación y resultado; convierte la comprobación de GIT-002 en política |
 
 ### Herramientas utilizadas
 
 | Herramienta | Uso | Actividades |
 |---|---|---|
 | Claude Code Cloud | Ejecución, lectura de imágenes y documentación | Todas |
-| GitHub | Ramas, commits, Pull Request y merge | GIT-001, GIT-002, DOC-REG-001 |
+| GitHub | Ramas, commits, Pull Request y merge | GIT-001, GIT-002, DOC-REG-001, DOC-REG-002 |
 | Microsoft 365 MCP | Acceso a los documentos | INT-004, DOC-001, DOC-002 |
 | OneDrive | Fuente documental | INT-004, DOC-001, DOC-002 |
 
