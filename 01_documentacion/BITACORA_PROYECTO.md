@@ -22,6 +22,7 @@ a la hora local (UTC-3), salvo indicación.
 | DOC-004 | Evaluación de confiabilidad documental (antes, Comparación PDF contra Markdown) | Decidir qué contenido puede usar cada agente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 10 | Autorizar las dos pruebas mínimas |
 | DOC-005 | Errores y cobertura documental | Reunir hallazgos y calcular cobertura | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 11 | Enviar las consultas a los autores y a la carrera |
 | DOC-006 | Estrategia documental | Definir qué fuente usa el asistente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, secciones 12 y 13 | Transcribir MAT-001, MAT-002, MAT-003 y MAT-007 |
+| AGE-001 | Orientador del Entorno Virtual | Diseñar, crear y probar el primer agente | VALIDACIÓN PARCIAL | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `.claude/agents/orientador-entorno-virtual.md` y `04_evaluaciones/pruebas_orientador_entorno_virtual.md` | Repetir las pruebas 6, 8, 9 y 11 en una sesión nueva |
 | GIT-001 | Primera integración documental | Incorporar DOC-001 y DOC-002 a `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 (UTC) | PR #1, merge `03e951a` | Ninguno |
 | GIT-002 | Validación de versión actualizada | Comprobar que se trabaja sobre el último `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 | `main` y rama en `03e951a` | Repetir al iniciar cada actividad |
 | DOC-REG-001 | Normalización de trazabilidad | Unificar el registro de actividades | COMPLETADO | SATISFACTORIO | 2026-12-28 | PR #2, merge `dccca41` | Ninguno |
@@ -80,6 +81,7 @@ aprobación queda "Sin registro".
 | DOC-004 | Usuario del proyecto | 2026-12-28 | Evaluación con evidencia previa, sin consultar los cuadernillos; cambio de alcance; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | DOC-005 y DOC-006 | Usuario del proyecto | 2026-12-28 | Ejecución conjunta sin nuevas auditorías; sincronización de la rama; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | Ampliación de DOC-006 | Usuario del proyecto | 2026-12-28 | Transcripción de ENV-001 a ENV-004 con una copia temporal del PDF; validación del texto; sincronización de la rama; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
+| AGE-001 | Usuario del proyecto | 2026-12-28 | Diseño; creación local del agente y de sus pruebas; registro en la bitácora; ejecución de las 12 pruebas solo con lectura, sin consultar correos; resultados y tres ajustes del agente; publicación de la rama y Pull Request, sin merge |
 
 ### Equivalencia de estados anteriores
 
@@ -490,6 +492,11 @@ Reglas:
 - **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
 - **Evidencia:** `VALIDACIONES_TECNICAS.md`, sección 13, y el Pull Request
   titulado "[DOC-006] Transcripciones validadas de Entorno Virtual".
+  - Pull Request: #7, fusionado a `main` por el usuario,
+    <https://github.com/elemi10/Asistente-ingreso-unsl/pull/7>
+  - Commit: `0da02f01f648b140060a367e03212826720397b8`
+  - Merge: `177f9419cedfc94bbdc4aa9097d9912dfbb4a3b4` (2026-12-28 03:52,
+    hora local)
 - **Limitaciones:** no se verificó la vigencia de los límites de Meet y Zoom;
   el procedimiento de cursado puede variar en cada cuatrimestre; la regla 6 de
   netiqueta está incompleta en el original.
@@ -498,6 +505,53 @@ Reglas:
   - Mantener la categoría APTO_CON_VERIFICACION y el bloqueo de ENV-009.
 - **Próxima actividad:** transcribir MAT-001, MAT-002, MAT-003 y MAT-007, o
   diseñar el Orientador del Entorno Virtual; sujeta a aprobación.
+
+## AGE-001: Orientador del Entorno Virtual
+
+- **ID:** AGE-001
+- **Fecha:** 2026-12-28
+- **Objetivo:** disponer del primer agente del MVP, que oriente a ingresantes
+  sobre el entorno virtual con las fuentes validadas.
+- **Conceptos:** agente especializado, grounding, mínimo privilegio y
+  evaluación con casos de prueba.
+- **Procedimiento:** diseñar el agente según la política de DOC-006, obtener la
+  aprobación y crear su archivo y sus pruebas.
+- **Resultado esperado:** siete pruebas críticas correctas, al menos cuatro de
+  las otras cinco y ninguna cita inventada.
+- **Resultado obtenido:** agente creado y doce pruebas ejecutadas. Las doce
+  se evaluaron como correctas, tres con observaciones o limitaciones, y el
+  usuario aprobó los resultados. Después se ajustó el agente en tres puntos.
+- **Estado:** VALIDACIÓN PARCIAL. Estado inicial: EN EJECUCIÓN.
+- **Aprobación:** usuario del proyecto; 2026-12-28; diseño, creación local de
+  los dos archivos, registro y ejecución de las pruebas solo con lectura, sin
+  consultar correos; resultados y ajustes del agente; publicación de la
+  rama y Pull Request, sin merge.
+- **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
+- **Evidencia:** `.claude/agents/orientador-entorno-virtual.md`,
+  `04_evaluaciones/pruebas_orientador_entorno_virtual.md` y el Pull Request
+  titulado "[AGE-001] Orientador del Entorno Virtual".
+- **Limitaciones:**
+  - El conector usa la cuenta personal del usuario. Sus herramientas de lectura
+    también alcanzan correos, calendario y otros archivos; el límite a la
+    carpeta del proyecto es una instrucción, no un bloqueo técnico.
+  - Los nombres de las herramientas dependen de cómo esté conectado Microsoft
+    365 en cada entorno.
+  - ENV-009 sigue BLOQUEADO y ENV-005, PENDIENTE.
+  - Los agentes recibieron los últimos mensajes del usuario, por lo que las
+    pruebas no fueron totalmente a ciegas. La 11 debe repetirse en una sesión
+    nueva.
+  - Los tres ajustes del agente todavía no se probaron.
+  - En la prueba 8, tras un error del conector, el agente leyó los datos
+    generales de la unidad, fuera de la carpeta permitida.
+- **Decisiones:**
+  - Leer completos el Markdown y las transcripciones, sin RAG ni segmentación.
+  - Buscar la carpeta por nombre, sin guardar identificadores de OneDrive.
+  - Usar solo dos herramientas de lectura.
+  - No abrir el agente a estudiantes con la cuenta personal.
+  - Ajustar el agente: errores del conector, brevedad sin notas técnicas y
+    página de cada dato.
+- **Próxima actividad:** repetir las pruebas 6, 8, 9 y 11 en una sesión nueva,
+  sujeta a aprobación.
 
 ## Cambios aprobados
 
@@ -509,6 +563,7 @@ Reglas:
 - Cambio de alcance y registro de DOC-004.
 - Matriz consolidada (DOC-005) y política documental del MVP (DOC-006).
 - Transcripciones validadas de ENV-001 a ENV-004 como fuente complementaria.
+- Creación del Orientador del Entorno Virtual y de sus pruebas (AGE-001).
 
 ## Actividades pendientes
 
@@ -520,7 +575,14 @@ Reglas:
 - [x] Decidir quién valida las transcripciones y dónde se guardan (DOC-006).
 - [x] Transcribir y validar ENV-001 a ENV-004.
 - [x] Autorizar la publicación de la ampliación de DOC-006.
-- [ ] Verificar el merge de la ampliación de DOC-006.
+- [x] Verificar el merge de la ampliación de DOC-006.
+- [x] Autorizar y ejecutar las pruebas de AGE-001.
+- [x] Revisar los resultados de las pruebas de AGE-001.
+- [ ] Repetir las pruebas 6, 8, 9 y 11 de AGE-001 en una sesión nueva.
+- [x] Autorizar la publicación de AGE-001.
+- [ ] Verificar el merge de AGE-001.
+- [ ] Definir un acceso a OneDrive exclusivo para el asistente antes de abrirlo a
+  estudiantes.
 - [ ] Transcribir y validar MAT-001, MAT-002, MAT-003 y MAT-007.
 - [ ] Autorizar el traslado de la política documental a `CLAUDE.md` y a los
   agentes.
@@ -563,8 +625,8 @@ ANTES DE PROPONER O MODIFICAR ALGO:
 
 OBJETIVO: asistente académico multiagente para el ingreso 2027 de la
 Universidad Nacional de San Luis, Facultad de Ciencias Físico Matemáticas y
-Naturales. Agentes previstos, aún no implementados: Tutor de Matemática y
-Orientador del Entorno Virtual.
+Naturales. Agentes: Orientador del Entorno Virtual, creado y con
+validación parcial (AGE-001), y Tutor de Matemática, sin implementar.
 
 ARQUITECTURA DEL MVP:
 - Claude Code Cloud: desarrollo.
@@ -584,7 +646,8 @@ INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 
 COMPLETADAS: DOC-001 y DOC-003 a DOC-006 con limitaciones, GIT-001, GIT-002,
 DOC-REG-001 y DOC-REG-002.
-VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas.
+VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con las
+pruebas 6, 8, 9 y 11 por repetir en una sesión nueva.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
 
 DECISIONES:
@@ -608,9 +671,8 @@ documentos ni crear archivos sin autorización; no inventar contenido ni
 evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
-PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. Las opciones
-propuestas son transcribir MAT-001, MAT-002, MAT-003 y MAT-007, o diseñar el
-Orientador del Entorno Virtual. Requieren aprobación explícita del usuario.
+PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es repetir las
+pruebas 6, 8, 9 y 11 de AGE-001 y requiere aprobación explícita del usuario.
 
 Resumí el estado y esperá instrucciones.
 ```
