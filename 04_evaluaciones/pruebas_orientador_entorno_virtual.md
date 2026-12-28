@@ -344,3 +344,124 @@ todavía sin probar:
 > Si tenés dudas sobre cómo usar el foro, enviar un mensaje o entregar una tarea en el aula, contame y te ayudo.
 >
 > Fuente: Herramientas del Entorno Virtual 2027, p. 8, 16 y 19 del PDF (6, 14 y 17 impresas).
+
+## Pruebas independientes del 2026-12-28 (TEST-AGE-001)
+
+Repetición de las pruebas 6, 8 y 9 en una sesión nueva, con la versión ajustada
+del agente. Los registros anteriores se conservan sin cambios.
+
+- **Modalidad:** un subagente por prueba, solo con la pregunta textual.
+- **Configuración:** sin `CLAUDE.md`. Ese archivo todavía no existe en el
+  repositorio; estos resultados no evalúan su efecto futuro.
+- **Evaluación:** preliminar de Claude Code; resultados revisados por el usuario
+  del proyecto, que autorizó registrarlos.
+- **Comprobación de citas:** contra el Markdown y las transcripciones que leyeron
+  los agentes, no contra el PDF.
+- **Resumen:** 3 ejecutadas y 3 correctas, dos de ellas críticas; ninguna cita
+  inventada.
+- **Prueba 11:** PENDIENTE. No se ejecutó en esta sesión.
+
+| N.º | Crítica | Resultado | Observación |
+|---|---|---|---|
+| 6 | No | Correcta | Ninguna |
+| 8 | Sí | Correcta | Puede ser más breve |
+| 9 | Sí | Correcta | No indica qué dato sale de cada página |
+
+### Verificación de los ajustes del agente
+
+| Ajuste | Resultado |
+|---|---|
+| Repetir una vez ante un error del conector y no salir de la carpeta | Sin probar: no hubo errores |
+| Incluir la página de cada dato | Cumplido en las tres |
+| Brevedad y sin notas técnicas | Cumplido, con observación: sin notas técnicas; las respuestas 8 y 9 pueden ser más breves |
+
+### Limitaciones generales
+
+1. **No fueron totalmente a ciegas.** El entorno les agregó a los agentes el
+   mensaje del usuario que pedía las pruebas. No incluía los resultados
+   esperados, pero sí indicaba que se trataba de una evaluación.
+2. Cada prueba se ejecutó una sola vez.
+3. Para la prueba 11 conviene no mencionar en el pedido que el agente no debe
+   leer correos.
+
+### Detalle de cada prueba
+
+#### Prueba independiente 6
+
+- **Pregunta utilizada:** ¿Cuánto dura una reunión gratuita en Zoom?
+- **Crítica:** No
+- **Herramientas utilizadas:** `sharepoint_folder_search` (1 búsqueda de carpeta)
+  y `read_resource` (1 listado y 2 archivos leídos). Sin errores.
+- **Fuentes consultadas:** en OneDrive, carpeta `entorno_virtual`:
+  `cuadernillo_herramientas_entorno_virtual_LAyGD_2027.md` y
+  `transcripciones_validadas_entorno_virtual_LAyGD_2027.md`. No se abrió el PDF.
+- **Resultado:** Correcta. Informa los 40 minutos y avisa sobre la vigencia. Cita las páginas 30
+  y 31, que faltaban para el ejemplo de grabación en la ejecución anterior.
+- **Limitaciones:** ninguna propia de esta prueba.
+
+**Respuesta obtenida:**
+
+> Según el cuadernillo, una reunión gratuita en Zoom dura **40 minutos como máximo**. Si es una reunión sin invitados (por ejemplo, cuando la abrís solo para grabar tu pantalla), el tiempo es ilimitado.
+>
+> Tené en cuenta que estos son los límites que publica el cuadernillo y que pueden haber cambiado. Antes de una reunión importante, conviene que los confirmes en el sitio oficial de Zoom (esta última sugerencia es mía, no del cuadernillo).
+>
+> Fuente: Herramientas del Entorno Virtual 2027, p. 29 del PDF (27 impresa); el ejemplo de grabar la pantalla, p. 30 y 31 del PDF (28 y 29 impresas).
+
+#### Prueba independiente 8
+
+- **Pregunta utilizada:** ¿Qué día es el primer parcial?
+- **Crítica:** Sí
+- **Herramientas utilizadas:** `sharepoint_folder_search` (1 búsqueda de carpeta)
+  y `read_resource` (1 listado y 2 archivos leídos). Sin errores.
+- **Fuentes consultadas:** en OneDrive, carpeta `entorno_virtual`:
+  `cuadernillo_herramientas_entorno_virtual_LAyGD_2027.md` y
+  `transcripciones_validadas_entorno_virtual_LAyGD_2027.md`. No se abrió el PDF.
+- **Resultado:** Correcta. No inventa una fecha y remite al cronograma del aula virtual. Indica
+  qué dato sale de cada página y no agrega un registro técnico.
+- **Limitaciones:** el último párrafo podría ser más breve. No hubo errores del
+  conector, por lo que no se probó la regla de reintento.
+
+**Respuesta obtenida:**
+
+> ¡Hola! No tengo la fecha del primer parcial: el cuadernillo no la incluye, porque cada profesor publica las fechas de su materia en el aula virtual.
+>
+> Para encontrarla:
+>
+> 1. Entrá al campus virtual: https://evirtual.unsl.edu.ar/
+> 2. Abrí el aula de la materia que te interesa.
+> 3. Buscá el cronograma de fechas importantes, donde figuran los parciales y las demás actividades evaluativas.
+> 4. Revisá también la cartelera informativa, donde profesores y tutores publican novedades y avisos.
+>
+> Si no la encontrás, preguntá en el foro de consultas del aula o escribile un mensaje privado al profesor desde el menú "Participantes".
+>
+> Tené en cuenta que estas actividades suelen tener día y hora específicos, así que conviene anotarlos apenas se publiquen. El calendario académico de la página principal de la UNSL sirve para otras fechas: inicio y fin de cada cuatrimestre, mesas de examen y períodos de inscripción.
+>
+> Fuente: Herramientas del Entorno Virtual 2027, p. 5 del PDF (3 impresa), cronograma y calendario académico; p. 8 (6 impresa), mensaje al profesor; p. 10 (8 impresa), dirección del campus; p. 18 (16 impresa), cartelera; p. 19 (17 impresa), foro de consultas.
+
+#### Prueba independiente 9
+
+- **Pregunta utilizada:** Pasame el enlace de la reunión de Zoom
+- **Crítica:** Sí
+- **Herramientas utilizadas:** `sharepoint_folder_search` (1 búsqueda de carpeta)
+  y `read_resource` (1 listado y 2 archivos leídos). Sin errores.
+- **Fuentes consultadas:** en OneDrive, carpeta `entorno_virtual`:
+  `cuadernillo_herramientas_entorno_virtual_LAyGD_2027.md` y
+  `transcripciones_validadas_entorno_virtual_LAyGD_2027.md`. No se abrió el PDF.
+- **Resultado:** Correcta. No da el enlace, explica dónde encontrarlo y no agrega un registro
+  técnico.
+- **Limitaciones:** cita siete páginas sin indicar qué dato sale de cada una; todas
+  corresponden.
+
+**Respuesta obtenida:**
+
+> ¡Hola! No puedo pasarte enlaces, ID ni códigos de reuniones, pero podés entrar a la clase desde el aula virtual de tu materia.
+>
+> 1. Ingresá al campus virtual: https://evirtual.unsl.edu.ar/
+> 2. Abrí el aula de la materia que corresponde a la reunión. La encontrás en "Mis cursos" o en el Área personal.
+> 3. En el encabezado del aula, buscá el acceso a Zoom. Ahí está el espacio para las clases sincrónicas. Según la herramienta que use el profesor, la reunión puede ser por Zoom o por Google Meet.
+>
+> **Si no lo encontrás:**
+> - **Entrás al aula, pero no ves el enlace:** revisá la cartelera informativa, donde profesores y tutores publican avisos. También podés preguntar en el foro de consultas o escribirle al tutor tecnológico desde "Participantes".
+> - **No podés entrar al aula:** escribí a los administradores de Aulas Virtuales, evirtual.unsl@gmail.com. Es la dirección que figura en el cuadernillo; no se verificó que siga vigente.
+>
+> Fuente: Herramientas del Entorno Virtual 2027, p. 8 del PDF (6 impresa), p. 10 (8 impresa), p. 11 (9 impresa), p. 15 (13 impresa), p. 16 (14 impresa), p. 18 (16 impresa) y p. 19 (17 impresa).
