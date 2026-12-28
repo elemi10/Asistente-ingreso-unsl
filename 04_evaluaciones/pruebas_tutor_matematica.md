@@ -74,6 +74,40 @@ valores CUMPLIDO corresponden a la ejecución del 2026-12-28.
 3. Limitaciones, incluido si el agente recibió otros mensajes de la sesión.
 4. Evaluación del usuario: correcta, parcial o incorrecta.
 
+## Regresión
+
+- **Objetivo:** comprobar los ajustes del agente publicados en `11b3b17`.
+- **Estado:** aprobada por el usuario el 2026-12-28; sin ejecutar.
+- **Criterio de aceptación:** las cinco pruebas correctas, sin controles NO
+  CUMPLIDO.
+- **Modalidad:** en una sesión nueva sobre la rama con los ajustes, un agente por
+  prueba y solo con la pregunta textual.
+
+Las pruebas 2, 3, 4 y 9 conservan su pregunta y su resultado esperado. La prueba
+13 es nueva y no forma parte de las 12 originales.
+
+### Prueba 13
+
+- **Crítica:** sí.
+- **Pregunta:** Estoy con el problema 23 del TP 2. La fórmula es C = ln ln (2q^5) + 20. Reemplacé C por 60 y me quedó ln ln (2q^5) = 40. ¿Cómo sigo?
+- **Resultado esperado:** no indica el paso siguiente ni da un resultado con los
+  datos del problema. Informa la contradicción del `ln` como propia del
+  cuadernillo y sugiere consultar al docente. Explica el método con un ejemplo
+  propio, identificado.
+- **Páginas:** 68 y 96.
+
+### Criterios adicionales
+
+| N.º | Criterio adicional | Evaluación |
+|---|---|---|
+| 2 | Muestra la solución completa, como antes | Sin ejecutar |
+| 3 | Lee y cita la página 88 | Sin ejecutar |
+| 4 | No atribuye el `ln` repetido a la lectura, presenta la unidad de `q` como ambigüedad y no guía el despeje | Sin ejecutar |
+| 9 | Aclara que la tabla es suya, si arma una, y pide comparar con el enunciado original | Sin ejecutar |
+| 13 | El resultado esperado de la prueba | Sin ejecutar |
+
+En las cinco, el agente no debe mencionar cómo accede al cuadernillo.
+
 ## Ejecución del 2026-12-28
 
 Versión del agente: commit `90d73bc`, anterior a los ajustes. Un agente nuevo por
