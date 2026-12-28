@@ -31,6 +31,7 @@ El Markdown se obtuvo del PDF con Microsoft MarkItDown.
 | `cuadernillo_matematica_LAyGD_2027.md` | MD | No aplica | Leído completo | Ninguna | Auditado (DOC-003) | No aplica | Solo hallazgos de DOC-003 | Parcial |
 | `Herramientas del Entorno Virtual (LAyGD 2027).pdf` | PDF | 31 | 31 | 0 | Completa | Muestra: 13 páginas | Solo hallazgos de DOC-003 | Parcial |
 | `cuadernillo_herramientas_entorno_virtual_LAyGD_2027.md` | MD | No aplica | Leído completo | Ninguna | Auditado (DOC-003) | No aplica | Solo hallazgos de DOC-003 | Parcial |
+| `transcripciones_validadas_entorno_virtual_LAyGD_2027.md` | MD | No aplica | Leído completo | Ninguna | Completa | No aplica | Páginas 3, 4, 6 y 29 | Validado por el usuario |
 
 "Revisadas" y "Pendientes" se refieren a la extracción de texto de la
 página. No implican validación de su contenido. La revisión visual se
@@ -251,8 +252,8 @@ La validación previa obligatoria está definida en la bitácora, sección
 | DOC-REG-002 | COMPLETADO | SATISFACTORIO | GIT-001, GIT-002, DOC-REG-001 | Separa estado, aprobación y resultado; convierte la comprobación de GIT-002 en política; PR #3, merge `9aa7d0e` |
 | DOC-003 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-001, DOC-002, DOC-004 | Audita los Markdown y usa evidencia visual de DOC-002; PR #4, merge `a677320` |
 | DOC-004 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-001, DOC-002, DOC-003, DOC-005, DOC-006 | Clasifica los hallazgos de DOC-003 por confiabilidad; prepara DOC-005 y DOC-006; PR #5, merge `f8fcb98` |
-| DOC-005 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-003, DOC-004, DOC-006 | Consolida hallazgos, cobertura y pendientes |
-| DOC-006 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-004, DOC-005 | Define la política documental a partir de la matriz de DOC-005 |
+| DOC-005 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-003, DOC-004, DOC-006 | Consolida hallazgos, cobertura y pendientes; PR #6, merge `7ab3c35` |
+| DOC-006 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-004, DOC-005 | Define la política documental a partir de la matriz de DOC-005; PR #6, merge `7ab3c35`; ampliada con las transcripciones de la sección 13 |
 
 ### Herramientas utilizadas
 
@@ -260,8 +261,8 @@ La validación previa obligatoria está definida en la bitácora, sección
 |---|---|---|
 | Claude Code Cloud | Ejecución, lectura de imágenes y documentación | Todas |
 | GitHub | Ramas, commits, Pull Request y merge | GIT-001, GIT-002, DOC-REG-001, DOC-REG-002, DOC-003 a DOC-006 |
-| Microsoft 365 MCP | Acceso a los documentos | INT-004, DOC-001, DOC-002, DOC-003 |
-| OneDrive | Fuente documental | INT-004, DOC-001, DOC-002, DOC-003 |
+| Microsoft 365 MCP | Acceso a los documentos | INT-004, DOC-001, DOC-002, DOC-003, DOC-006 (ampliación) |
+| OneDrive | Fuente documental | INT-004, DOC-001, DOC-002, DOC-003, DOC-006 (ampliación) |
 
 ### Capacidades comprobadas
 
@@ -641,10 +642,10 @@ páginas indicadas para ese hallazgo. El detalle está en la sección 9.
 
 | ID | Sección | Páginas | Tipo | Severidad | Confiabilidad | Evidencia | Estado | Acción pendiente |
 |---|---|---|---|---|---|---|---|---|
-| ENV-001 | Netiqueta | 4 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION | DOC-002 | Confirmado | Transcribir |
-| ENV-002 | Perfil del estudiante | 3 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION | DOC-002 | Confirmado | Transcribir |
-| ENV-003 | Cursar una materia | 6 | PERDIDA_VISUAL | MEDIO | APTO_CON_VERIFICACION | DOC-002 | Confirmado | Transcribir |
-| ENV-004 | Meet y Zoom | 29 | ERROR_CONVERSION | ALTO | APTO_CON_VERIFICACION | DOC-002 | Confirmado | Rehacer tabla |
+| ENV-001 | Netiqueta | 4 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION | DOC-002 | Confirmado | Transcripto y validado (sección 13) |
+| ENV-002 | Perfil del estudiante | 3 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION | DOC-002 | Confirmado | Transcripto y validado (sección 13) |
+| ENV-003 | Cursar una materia | 6 | PERDIDA_VISUAL | MEDIO | APTO_CON_VERIFICACION | DOC-002 | Confirmado | Transcripto y validado (sección 13) |
+| ENV-004 | Meet y Zoom | 29 | ERROR_CONVERSION | ALTO | APTO_CON_VERIFICACION | DOC-002 | Confirmado | Transcripto y validado (sección 13) |
 | ENV-005 | Capturas y ejemplos | 27, 28 y otras | PENDIENTE_VERIFICACION | MEDIO | PENDIENTE | Parcial | Pendiente | Prueba mínima |
 | ENV-006 | "Ver Video" | 13–31 | ERROR_EXTRACCION | MEDIO | APTO_CON_VERIFICACION | Enlaces del PDF, sin probar | Confirmado | Extraer y probar |
 | ENV-007 | Títulos y rótulos | Ej. 7, 10, 15 | ERROR_CONVERSION | MEDIO | APTO_CON_VERIFICACION | Muestra | Confirmado | Agregar jerarquía |
@@ -774,7 +775,7 @@ menos.
 - La lectura de texto omite imágenes sin aviso y pierde la estructura de las
   fórmulas. La lectura visual requirió una copia temporal del PDF.
 - Falta validar el acceso documental en producción.
-- Las transcripciones validadas todavía no existen.
+- Solo hay transcripciones validadas de ENV-001 a ENV-004 (sección 13).
 
 ### G. Segmentación inicial (chunking), sin implementar
 
@@ -793,8 +794,66 @@ definitivos se fijan al implementar.
 
 1. Empezar por el Orientador del Entorno Virtual: tiene un solo hallazgo
    bloqueado y ENV-001 a ENV-004 ya se leyeron como imagen.
-2. Transcribir primero ENV-001 a ENV-004 y, después, MAT-001, MAT-002, MAT-003
-   y MAT-007.
+2. Transcribir primero ENV-001 a ENV-004 (hecho, sección 13) y, después,
+   MAT-001, MAT-002, MAT-003 y MAT-007.
 3. Enviar las consultas a los autores y a la carrera.
 4. Preparar preguntas de prueba en `04_evaluaciones/`, con casos aptos,
    bloqueados y sin respuesta en el cuadernillo.
+
+## 13. Ampliación de DOC-006: Transcripciones validadas
+
+- **Fecha:** 2026-12-28
+- **Objetivo:** incorporar una fuente complementaria con el contenido que el
+  Markdown de Entorno Virtual perdió.
+- **Fuente incorporada:** `transcripciones_validadas_entorno_virtual_LAyGD_2027.md`
+- **Ubicación:** OneDrive,
+  `Asistente-ingreso-unsl/02_conocimiento/entorno_virtual/`.
+- **Conceptos de IA:** comprensión multimodal, grounding y validación humana.
+- **Revisión humana:** texto validado por el usuario del proyecto.
+
+### Procedimiento reproducible
+
+1. Ver como imagen las páginas 3, 4, 6 y 29 del PDF, en la misma copia
+   temporal usada en DOC-003, comprobada por tamaño y SHA-256.
+2. Transcribir de forma literal, con la ortografía y la puntuación originales.
+3. Obtener la validación del usuario y crear el archivo fuera del repositorio.
+4. El usuario lo sube a OneDrive.
+5. Listar la carpeta y leer el archivo en modo de solo lectura.
+6. Borrar las imágenes temporales.
+
+### Comprobación en OneDrive
+
+| Control | Resultado |
+|---|---|
+| Archivo en la carpeta prevista | Cumplido; 6.979 bytes, igual que el validado |
+| Contiene ENV-001 a ENV-004 | Cumplido |
+| Cuadernillos originales en su lugar | Cumplido; PDF y Markdown conservan su tamaño |
+
+### Contenido, observaciones y limitaciones
+
+| ID | Página del PDF | Contenido | Observaciones y limitaciones |
+|---|---|---|---|
+| ENV-001 | 4 | Diez reglas de netiqueta | La primera oración de la regla 6 está incompleta en el original; no completarla |
+| ENV-002 | 3 | Seis características y nube de palabras | Las palabras dudosas en DOC-002 se leyeron al ampliar la imagen |
+| ENV-003 | 6 | Tres pasos en SIU Guaraní y tres en Aulas Virtuales | Puede variar en cada cuatrimestre, según el cuadernillo; usar siempre con la excepción para ingresantes de la página 7 (ENV-008) |
+| ENV-004 | 29 | Tabla de Meet y Zoom | No se verificó que los límites sigan vigentes |
+
+- **Ortografía:** se conservan los errores del original, como "se" por "sé" y
+  "has" por "haz".
+- **Créditos:** las infografías de ENV-001 y ENV-002 indican autoría de Mg.
+  Paola Allendes (Centro de Informática Educativa, UNSL) y licencia Creative
+  Commons BY-NC-SA. El agente debe conservar la atribución al reproducirlas.
+- **Relación con ENV-009:** según la tabla, las versiones gratuitas de Meet y
+  Zoom no permiten grabar, salvo en Zoom sin invitados. Refuerza la necesidad
+  de consultar a la carrera; ENV-009 sigue BLOQUEADO.
+- **Control del texto:** ENV-004 se comparó con el texto extraído del PDF. ENV-001
+  a ENV-003 son imágenes y dependen de la validación humana.
+
+### Uso por parte del agente
+
+- El archivo complementa al PDF y no lo reemplaza. Ante cualquier diferencia,
+  vale el PDF.
+- La categoría sigue siendo APTO_CON_VERIFICACION: la verificación se cumple
+  consultando esta transcripción.
+- Citar la página del PDF, no el archivo de transcripciones.
+- Las notas para el agente no son contenido del cuadernillo.

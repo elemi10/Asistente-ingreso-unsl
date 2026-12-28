@@ -21,7 +21,7 @@ a la hora local (UTC-3), salvo indicación.
 | DOC-003 | Calidad estructural de Markdown | Auditar los dos Markdown y contrastar los hallazgos con el PDF | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 9 | Consultar a los autores y a la carrera; resolver ENV-005 |
 | DOC-004 | Evaluación de confiabilidad documental (antes, Comparación PDF contra Markdown) | Decidir qué contenido puede usar cada agente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 10 | Autorizar las dos pruebas mínimas |
 | DOC-005 | Errores y cobertura documental | Reunir hallazgos y calcular cobertura | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 11 | Enviar las consultas a los autores y a la carrera |
-| DOC-006 | Estrategia documental | Definir qué fuente usa el asistente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, sección 12 | Preparar y validar las transcripciones |
+| DOC-006 | Estrategia documental | Definir qué fuente usa el asistente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `VALIDACIONES_TECNICAS.md`, secciones 12 y 13 | Transcribir MAT-001, MAT-002, MAT-003 y MAT-007 |
 | GIT-001 | Primera integración documental | Incorporar DOC-001 y DOC-002 a `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 (UTC) | PR #1, merge `03e951a` | Ninguno |
 | GIT-002 | Validación de versión actualizada | Comprobar que se trabaja sobre el último `main` | COMPLETADO | SATISFACTORIO | 2026-12-28 | `main` y rama en `03e951a` | Repetir al iniciar cada actividad |
 | DOC-REG-001 | Normalización de trazabilidad | Unificar el registro de actividades | COMPLETADO | SATISFACTORIO | 2026-12-28 | PR #2, merge `dccca41` | Ninguno |
@@ -79,6 +79,7 @@ aprobación queda "Sin registro".
 | DOC-003 | Usuario del proyecto | 2026-12-28 | Auditoría de solo lectura; uso temporal de los PDF en el entorno cloud; registro del diagnóstico; publicación de la rama y Pull Request, sin merge |
 | DOC-004 | Usuario del proyecto | 2026-12-28 | Evaluación con evidencia previa, sin consultar los cuadernillos; cambio de alcance; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 | DOC-005 y DOC-006 | Usuario del proyecto | 2026-12-28 | Ejecución conjunta sin nuevas auditorías; sincronización de la rama; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
+| Ampliación de DOC-006 | Usuario del proyecto | 2026-12-28 | Transcripción de ENV-001 a ENV-004 con una copia temporal del PDF; validación del texto; sincronización de la rama; registro en los dos documentos; publicación de la rama y Pull Request, sin merge |
 
 ### Equivalencia de estados anteriores
 
@@ -422,6 +423,11 @@ Reglas:
 - **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
 - **Evidencia:** `VALIDACIONES_TECNICAS.md`, sección 11, y el Pull Request
   titulado "[DOC-005/006] Cierre de validación documental del MVP".
+  - Pull Request: #6, fusionado a `main` por el usuario,
+    <https://github.com/elemi10/Asistente-ingreso-unsl/pull/6>
+  - Commit: `6c0790199cea327f1b5e1afb59b1ac0557ffda94`
+  - Merge: `7ab3c3598365e3f79da88d3fc45bcc90a4b9bca2` (2026-12-28 03:34,
+    hora local)
 - **Limitaciones:** la cobertura es parcial y no se midió la fidelidad total de
   la conversión.
 - **Decisiones:** mantener bloqueados los contenidos que dependen de los
@@ -448,6 +454,11 @@ Reglas:
 - **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
 - **Evidencia:** `VALIDACIONES_TECNICAS.md`, sección 12, y el Pull Request
   titulado "[DOC-005/006] Cierre de validación documental del MVP".
+  - Pull Request: #6, fusionado a `main` por el usuario,
+    <https://github.com/elemi10/Asistente-ingreso-unsl/pull/6>
+  - Commit: `6c0790199cea327f1b5e1afb59b1ac0557ffda94`
+  - Merge: `7ab3c3598365e3f79da88d3fc45bcc90a4b9bca2` (2026-12-28 03:34,
+    hora local)
 - **Limitaciones:** las reglas no se probaron con agentes, las transcripciones
   no existen todavía y falta validar el acceso en producción.
 - **Decisiones:**
@@ -455,6 +466,38 @@ Reglas:
   - El usuario valida las transcripciones y las guarda en OneDrive, en un
     archivo separado de los originales.
 - **Próxima actividad:** transcribir ENV-001 a ENV-004, sujeta a aprobación.
+
+## Ampliación de DOC-006: Transcripciones validadas de Entorno Virtual
+
+- **ID:** DOC-006 (ampliación; sin identificador nuevo)
+- **Fecha:** 2026-12-28
+- **Objetivo:** incorporar como fuente complementaria las transcripciones de
+  ENV-001 a ENV-004.
+- **Conceptos:** comprensión multimodal, grounding y validación humana.
+- **Procedimiento:** transcribir las páginas 3, 4, 6 y 29 del PDF, obtener la
+  validación del usuario y comprobar el archivo en OneDrive en modo de solo
+  lectura.
+- **Resultado esperado:** archivo disponible en OneDrive, con los cuatro
+  hallazgos y sus observaciones.
+- **Resultado obtenido:** el archivo `transcripciones_validadas_entorno_virtual_LAyGD_2027.md`
+  está en `02_conocimiento/entorno_virtual/`, con el contenido validado. En la
+  primera comprobación no estaba; se verificó después de que el usuario lo
+  subiera.
+- **Estado:** COMPLETADO CON LIMITACIONES
+- **Aprobación:** usuario del proyecto; 2026-12-28; transcripción, validación
+  del texto, registro en los dos documentos, publicación de la rama y Pull
+  Request, sin merge.
+- **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
+- **Evidencia:** `VALIDACIONES_TECNICAS.md`, sección 13, y el Pull Request
+  titulado "[DOC-006] Transcripciones validadas de Entorno Virtual".
+- **Limitaciones:** no se verificó la vigencia de los límites de Meet y Zoom;
+  el procedimiento de cursado puede variar en cada cuatrimestre; la regla 6 de
+  netiqueta está incompleta en el original.
+- **Decisiones:**
+  - Usar el archivo como complemento del PDF, que prevalece.
+  - Mantener la categoría APTO_CON_VERIFICACION y el bloqueo de ENV-009.
+- **Próxima actividad:** transcribir MAT-001, MAT-002, MAT-003 y MAT-007, o
+  diseñar el Orientador del Entorno Virtual; sujeta a aprobación.
 
 ## Cambios aprobados
 
@@ -465,6 +508,7 @@ Reglas:
 - Registro de los resultados de DOC-003.
 - Cambio de alcance y registro de DOC-004.
 - Matriz consolidada (DOC-005) y política documental del MVP (DOC-006).
+- Transcripciones validadas de ENV-001 a ENV-004 como fuente complementaria.
 
 ## Actividades pendientes
 
@@ -474,7 +518,10 @@ Reglas:
 - [ ] Consultar a la carrera por la grabación de las clases (ENV-009).
 - [ ] Autorizar las pruebas mínimas de ENV-005 y de los sistemas de MAT-009.
 - [x] Decidir quién valida las transcripciones y dónde se guardan (DOC-006).
-- [ ] Preparar y validar las transcripciones, empezando por ENV-001 a ENV-004.
+- [x] Transcribir y validar ENV-001 a ENV-004.
+- [x] Autorizar la publicación de la ampliación de DOC-006.
+- [ ] Verificar el merge de la ampliación de DOC-006.
+- [ ] Transcribir y validar MAT-001, MAT-002, MAT-003 y MAT-007.
 - [ ] Autorizar el traslado de la política documental a `CLAUDE.md` y a los
   agentes.
 - [ ] Validar el acceso documental en producción.
@@ -485,7 +532,7 @@ Reglas:
 - [x] Autorizar la publicación de DOC-004.
 - [x] Verificar el merge de DOC-004.
 - [x] Aprobar DOC-005 y DOC-006.
-- [ ] Verificar el merge de DOC-005 y DOC-006.
+- [x] Verificar el merge de DOC-005 y DOC-006.
 - [x] Verificar el merge de DOC-REG-001 y actualizar su estado.
 - [x] Verificar el merge de DOC-REG-002 y actualizar su estado.
 - [x] Verificar el merge de DOC-003.
@@ -529,7 +576,8 @@ ESTRUCTURA:
 - GitHub: 01_documentacion, 02_conocimiento, 03_configuracion,
   04_evaluaciones, .claude/agents y .claude/skills.
 - OneDrive: Asistente-ingreso-unsl/02_conocimiento/ con matematica y
-  entorno_virtual; cada una tiene un PDF y un Markdown.
+  entorno_virtual; cada una tiene un PDF y un Markdown. entorno_virtual suma
+  las transcripciones validadas de ENV-001 a ENV-004.
 
 INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 (INT-003, INT-004).
@@ -560,8 +608,9 @@ documentos ni crear archivos sin autorización; no inventar contenido ni
 evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
-PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es
-transcribir ENV-001 a ENV-004 y requiere aprobación explícita del usuario.
+PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. Las opciones
+propuestas son transcribir MAT-001, MAT-002, MAT-003 y MAT-007, o diseñar el
+Orientador del Entorno Virtual. Requieren aprobación explícita del usuario.
 
 Resumí el estado y esperá instrucciones.
 ```
