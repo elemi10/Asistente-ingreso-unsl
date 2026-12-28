@@ -55,7 +55,8 @@ secciones 12 (DOC-006) y 11.
 - **Orientador del Entorno Virtual:**
   `.claude/agents/orientador-entorno-virtual.md`. Aulas virtuales, trámites y
   herramientas.
-- **Tutor de Matemática:** previsto, sin crear.
+- **Tutor de Matemática:** `.claude/agents/tutor-matematica.md`. Teoría y
+  trabajos prácticos del cuadernillo. Creado, sin probar.
 
 Las reglas de cada agente van en su archivo, no acá. Sus pruebas están en
 `04_evaluaciones/`.

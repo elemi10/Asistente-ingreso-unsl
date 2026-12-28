@@ -32,7 +32,7 @@ El Markdown se obtuvo del PDF con Microsoft MarkItDown.
 | `Herramientas del Entorno Virtual (LAyGD 2027).pdf` | PDF | 31 | 31 | 0 | Completa | Muestra: 13 páginas | Solo hallazgos de DOC-003 | Parcial |
 | `cuadernillo_herramientas_entorno_virtual_LAyGD_2027.md` | MD | No aplica | Leído completo | Ninguna | Auditado (DOC-003) | No aplica | Solo hallazgos de DOC-003 | Parcial |
 | `transcripciones_validadas_entorno_virtual_LAyGD_2027.md` | MD | No aplica | Leído completo | Ninguna | Completa | No aplica | Páginas 3, 4, 6 y 29 | Validado por el usuario |
-| `transcripciones_validadas_matematica_LAyGD_2027.md` | MD | No aplica | Leído completo | Ninguna | Completa | No aplica | Páginas 24, 37 a 42, 63, 68, 96 y 97 | Validado por el usuario |
+| `transcripciones_validadas_matematica_LAyGD_2027.md` | MD | No aplica | Leído completo | Ninguna | Completa | No aplica | Páginas 24, 25, 37 a 42, 50, 51, 63, 68, 96 y 97 | Validado por el usuario |
 
 "Revisadas" y "Pendientes" se refieren a la extracción de texto de la
 página. No implican validación de su contenido. La revisión visual se
@@ -627,7 +627,7 @@ páginas indicadas para ese hallazgo. El detalle está en la sección 9.
 | MAT-003 | TP 2, problema 24 | 97 | ERROR_CONVERSION | CRÍTICO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcripto y validado (sección 14) |
 | MAT-004 | 1.4 y respuestas del TP 1 | 24, 75, 77, 79, 85 | ERROR_ORIGINAL | CRÍTICO | BLOQUEADO | Gráficos, tablas y recálculo | Confirmado | Consultar a los autores |
 | MAT-005 | TP 2, problema 23 | 68, 96 | ERROR_ORIGINAL | ALTO | BLOQUEADO | Completa | Confirmado | Consultar a los autores |
-| MAT-006 | 1.4.1 y 2.3.3 | 25, 50, 51 | ERROR_CONVERSION | ALTO | APTO_CON_VERIFICACION | Muestra | Confirmado | Transcribir en LaTeX |
+| MAT-006 | 1.4.1 y 2.3.3 | 25, 50, 51 | ERROR_CONVERSION | ALTO | APTO_CON_VERIFICACION | Muestra | Confirmado | Transcripto y validado, muestra (sección 14) |
 | MAT-007 | TP 1, problemas 5, 7–10 y 15–22 | 37–42 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcripto y validado (sección 14) |
 | MAT-008 | 1.3 y 2.2 | 21, 45, 46 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION, salvo los rótulos de la página 21 | Muestra | Confirmado | Transcribir; consultar la página 21 |
 | MAT-009 | Sistemas | 60, 62, 99, 100 | ERROR_ORIGINAL | ALTO | PENDIENTE | No consta si se separan sin ambigüedad | Confirmado | Prueba mínima |
@@ -674,7 +674,7 @@ consta que se hayan enviado.
 
 | Destinatario | Temas |
 |---|---|
-| Autores del cuadernillo | MAT-004, MAT-005, MAT-010, rótulos de la página 21, unidades del problema 19 del TP 1 y las tres observaciones menores de la sección 14 |
+| Autores del cuadernillo | MAT-004, MAT-005, MAT-010, rótulos de la página 21, unidades del problema 19 del TP 1 y las observaciones menores de la sección 14 |
 | La carrera | ENV-009 |
 
 ### Riesgos pendientes
@@ -777,7 +777,7 @@ menos.
   fórmulas. La lectura visual requirió una copia temporal del PDF.
 - Falta validar el acceso documental en producción.
 - Solo hay transcripciones validadas de ENV-001 a ENV-004 (sección 13) y de
-  MAT-001, MAT-002, MAT-003 y MAT-007 (sección 14).
+  MAT-001, MAT-002, MAT-003, MAT-006 y MAT-007 (sección 14).
 
 ### G. Segmentación inicial (chunking), sin implementar
 
@@ -872,15 +872,20 @@ definitivos se fijan al implementar.
 
 ### Procedimiento
 
-Se siguió el de la sección 13, con las páginas 24, 37 a 42, 63, 68, 96 y 97 del
-PDF. La copia temporal coincide en tamaño con el PDF de OneDrive.
+Se siguió el de la sección 13, con las páginas 24, 25, 37 a 42, 50, 51, 63, 68,
+96 y 97 del PDF. La copia temporal coincide en tamaño con el PDF de OneDrive.
+
+El archivo tuvo dos versiones. La primera (6.445 bytes) contenía MAT-001,
+MAT-002, MAT-003 y MAT-007. La segunda sumó MAT-006 y la reemplazó, sin cambiar
+las transcripciones anteriores.
 
 ### Comprobación en OneDrive
 
 | Control | Resultado |
 |---|---|
-| Archivo en la carpeta prevista | Cumplido; 6.445 bytes, igual que el validado |
-| Contiene MAT-001, MAT-002, MAT-003 y MAT-007 | Cumplido |
+| Archivo en la carpeta prevista | Cumplido; 9.079 bytes, igual que la segunda versión creada |
+| Contiene MAT-001, MAT-002, MAT-003, MAT-006 y MAT-007 | Cumplido |
+| Una sola versión en la carpeta | Cumplido |
 | Cuadernillos originales en su lugar | Cumplido; PDF de 5.748.090 bytes y Markdown de 154.667 |
 
 ### Contenido y control de los datos
@@ -890,6 +895,7 @@ PDF. La copia temporal coincide en tamaño con el PDF de OneDrive.
 | MAT-001 | 24 y 63 | Exponentes de las secciones 1.4 y 2.5 | Cálculos rehechos; coinciden |
 | MAT-002 | 68 y 96 | TP 2, problema 22, enunciado y respuesta | Cálculos rehechos; coinciden |
 | MAT-003 | 68, 96 y 97 | TP 2, problema 24, enunciado y respuesta | Cálculos rehechos; coinciden |
+| MAT-006 | 25, 50 y 51 | Expresión, vértice y raíces de la función cuadrática; problema de las hectáreas | Las dos soluciones cumplen la ecuación |
 | MAT-007 | 37 a 42 | TP 1: imagen de tarifas y 12 tablas | Problemas 5, 7, 8 y 10: coherentes con las respuestas del cuadernillo. Problemas 9 y 15: siguen un patrón regular. Problemas 16 a 22: solo la validación del usuario |
 
 ### Observaciones del original, sin corregir
@@ -901,20 +907,24 @@ PDF. La copia temporal coincide en tamaño con el PDF de OneDrive.
   2. TP 2, problema 22: el precio está en dólares y la respuesta dice "$ 9.53".
   3. TP 2, problema 24: la respuesta a llama "ecuación de demanda" a la de
      oferta.
+  4. Página 50: el enunciado usa "U$S 480000" y el esquema, "$ 480.000".
+  5. Página 51: al descartar −80 habla de hectáreas "compradas", pero `x`
+     representa las vendidas.
 
 ### Limitaciones
 
-- MAT-001 cubre una muestra. Puede haber otros exponentes perdidos en páginas
-  sin revisar.
+- MAT-001 y MAT-006 cubren una muestra. Puede haber otros exponentes, fracciones
+  o raíces mal convertidos en páginas sin revisar.
 - MAT-004 y MAT-005 siguen BLOQUEADOS. El archivo no transcribe el decimal
   erróneo de la página 24 ni el problema 23 del TP 2.
-- MAT-006 sigue sin transcribir.
+- La comprobación del problema de las hectáreas, en la página 52, no está
+  transcripta.
 
 ### Uso por parte del agente
 
 Rigen las reglas de uso de la sección 13. Además:
 
-- `^` indica exponente.
+- `^` indica exponente y `√( )`, la raíz cuadrada de todo el paréntesis.
 - No resolver los problemas 16 a 24 del TP 1, reservados para la clase; sus
   tablas sirven para explicar el enunciado y el método.
 - En el problema 19 del TP 1, informar la diferencia de unidades sin elegir una.
