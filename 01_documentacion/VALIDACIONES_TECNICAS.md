@@ -185,21 +185,22 @@ Entorno Virtual, el número impreso es dos menos.
 - **Estado:** COMPLETADO CON LIMITACIONES. Resultados en la sección 9.
 - **Próximo paso:** resolver ENV-005 y consultar a los autores y a la carrera.
 
-### DOC-004: Comparación PDF contra Markdown
+### DOC-004: Evaluación de confiabilidad documental
 
-- **Objetivo:** medir la fidelidad de la conversión.
-- **Herramientas:** `read_resource` por rangos y resultados de DOC-002.
-- **Concepto de IA:** evaluación de fidelidad entre fuente y derivado.
-- **Procedimiento:** comparar por rangos y clasificar: contenido omitido,
-  fórmulas incorrectas, tablas incompletas, gráficos ausentes, consignas
-  alteradas, relaciones matemáticas perdidas y procedimientos
-  institucionales incompletos.
-- **Criterio de aceptación:** toda página tiene resultado o figura como
-  pendiente.
-- **Evidencia requerida:** página del PDF, fragmento del Markdown y
-  clasificación.
-- **Estado:** PENDIENTE DE APROBACIÓN.
-- **Próximo paso:** aprobar la actividad.
+El usuario cambió el alcance el 2026-12-28. La ficha original se llamaba
+"Comparación PDF contra Markdown" y buscaba medir la fidelidad de la
+conversión página por página. Esa comparación no se realizó.
+
+- **Objetivo:** convertir los hallazgos de DOC-003 en decisiones de uso para
+  cada agente.
+- **Herramientas:** resultados documentados de DOC-001, DOC-002 y DOC-003.
+- **Concepto de IA:** grounding y control de respuestas sin fundamento.
+- **Procedimiento:** asignar a cada hallazgo una categoría de confiabilidad y
+  un comportamiento, sin repetir auditorías.
+- **Criterio de aceptación:** hallazgos clasificados, riesgos y reglas
+  definidos, contenidos bloqueados e incertidumbres identificados.
+- **Estado:** COMPLETADO CON LIMITACIONES. Resultados en la sección 10.
+- **Próximo paso:** autorizar las dos pruebas mínimas o DOC-005.
 
 ### DOC-005: Registro de errores y cobertura documental
 
@@ -212,7 +213,7 @@ Entorno Virtual, el número impreso es dos menos.
   todo porcentaje se apoya en páginas verificadas.
 - **Evidencia requerida:** registro de errores y matriz actualizada.
 - **Estado:** PENDIENTE DE APROBACIÓN.
-- **Próximo paso:** completar DOC-004.
+- **Próximo paso:** aprobar la actividad.
 
 ### DOC-006: Estrategia documental del asistente
 
@@ -247,14 +248,15 @@ La validación previa obligatoria está definida en la bitácora, sección
 | GIT-002 | COMPLETADO | SATISFACTORIO | GIT-001, DOC-REG-001 | Comprobó que la rama incluye el merge de GIT-001 |
 | DOC-REG-001 | COMPLETADO | SATISFACTORIO | Todas las anteriores | Normalizó sus registros y estados; PR #2, merge `dccca41` |
 | DOC-REG-002 | COMPLETADO | SATISFACTORIO | GIT-001, GIT-002, DOC-REG-001 | Separa estado, aprobación y resultado; convierte la comprobación de GIT-002 en política; PR #3, merge `9aa7d0e` |
-| DOC-003 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-001, DOC-002, DOC-004 | Audita los Markdown y usa evidencia visual de DOC-002; no reemplaza a DOC-004 |
+| DOC-003 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-001, DOC-002, DOC-004 | Audita los Markdown y usa evidencia visual de DOC-002; PR #4, merge `a677320` |
+| DOC-004 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-001, DOC-002, DOC-003, DOC-005, DOC-006 | Clasifica los hallazgos de DOC-003 por confiabilidad; prepara DOC-005 y DOC-006 |
 
 ### Herramientas utilizadas
 
 | Herramienta | Uso | Actividades |
 |---|---|---|
 | Claude Code Cloud | Ejecución, lectura de imágenes y documentación | Todas |
-| GitHub | Ramas, commits, Pull Request y merge | GIT-001, GIT-002, DOC-REG-001, DOC-REG-002 |
+| GitHub | Ramas, commits, Pull Request y merge | GIT-001, GIT-002, DOC-REG-001, DOC-REG-002, DOC-003 |
 | Microsoft 365 MCP | Acceso a los documentos | INT-004, DOC-001, DOC-002, DOC-003 |
 | OneDrive | Fuente documental | INT-004, DOC-001, DOC-002, DOC-003 |
 
@@ -280,13 +282,13 @@ La validación previa obligatoria está definida en la bitácora, sección
 - La lectura textual omite las imágenes sin aviso.
 - La búsqueda por nombre del PDF de Matemática no dio resultados.
 - Los Markdown se auditaron en su estructura; su fidelidad completa al PDF
-  sigue sin medirse (DOC-004).
+  sigue sin medirse. DOC-004 cambió de alcance y no la midió.
 - La sincronización con `main` vale solo para el momento en que se comprueba.
 
 ### Pruebas futuras
 
-DOC-004, DOC-005 y DOC-006: PENDIENTE DE APROBACIÓN. Sus fichas están en la
-sección 7.
+DOC-005 y DOC-006: PENDIENTE DE APROBACIÓN. Sus fichas están en la sección 7.
+Las dos pruebas mínimas de DOC-004 están en la sección 10, sin autorizar.
 
 ## 9. DOC-003: Resultados de la auditoría y validación cruzada
 
@@ -417,3 +419,166 @@ Hoy no es posible segmentar automáticamente por encabezados.
 - No es la comparación completa entre PDF y Markdown (DOC-004).
 - Los hallazgos marcados como muestra no se comprobaron en todo el documento.
 - No se verificó la vigencia de enlaces, correos ni límites de Meet y Zoom.
+
+## 10. DOC-004: Evaluación de confiabilidad documental
+
+Esta evaluación reutiliza las evidencias de DOC-003 y no constituye una nueva
+auditoría de los cuadernillos.
+
+- **Fecha:** 2026-12-28
+- **Evidencias reutilizadas:** secciones 5 (DOC-001), 6 (DOC-002) y 9
+  (DOC-003). No se consultaron los cuadernillos ni se cambiaron
+  clasificaciones o severidades.
+- **Estado:** COMPLETADO CON LIMITACIONES.
+- **Revisión humana:** evaluación aprobada por el usuario del proyecto.
+
+### Categorías
+
+| Categoría | Significado | Matemática | Entorno Virtual | Total |
+|---|---|---|---|---|
+| APTO | Hay evidencia suficiente para usarlo | 2 | 1 | 3 |
+| APTO_CON_VERIFICACION | Se usa solo después de consultar el PDF | 9 | 6 | 15 |
+| BLOQUEADO | Tiene inconsistencias que impiden usarlo | 3 | 1 | 4 |
+| PENDIENTE | Falta evidencia para decidir | 1 | 1 | 2 |
+
+- La categoría vale solo para el contenido y las páginas citadas.
+- **Contenido sin hallazgos:** no está verificado. Se trata por defecto como
+  APTO_CON_VERIFICACION.
+- **Consultar el PDF significa verlo como imagen.** La lectura de texto omite
+  imágenes y pierde la estructura de las fórmulas (DOC-001).
+
+### Matriz de confiabilidad
+
+Las páginas son las del PDF. TP significa trabajo práctico. El detalle y la
+evidencia de cada hallazgo están en la sección 9.
+
+#### Matemática
+
+| ID | Sección | Páginas | Clasificación DOC-003 | Severidad | Riesgo | Categoría | Comportamiento recomendado | Estado |
+|---|---|---|---|---|---|---|---|---|
+| MAT-001 | 1.4 y 2.5 | 24, 63 | ERROR_CONVERSION | CRÍTICO | Leer `120²` como 1202 | APTO_CON_VERIFICACION | No calcular con exponentes del Markdown | Confirmado, muestra |
+| MAT-002 | TP 2, problema 22 | 68, 96 | ERROR_CONVERSION | CRÍTICO | Tratar una exponencial como lineal | APTO_CON_VERIFICACION | Usar `800 − 2^p` | Confirmado |
+| MAT-003 | TP 2, problema 24 | 97 | ERROR_CONVERSION | CRÍTICO | Resultado falso | APTO_CON_VERIFICACION | Usar `10^3.10` | Confirmado |
+| MAT-004 | 1.4 y respuestas del TP 1 | 24, 75, 77, 79, 85 | ERROR_ORIGINAL | CRÍTICO | Validar valores erróneos | BLOQUEADO | No usar esos cinco valores; avisar | Confirmado |
+| MAT-005 | TP 2, problema 23 | 68, 96 | ERROR_ORIGINAL | ALTO | Resolver otra función | BLOQUEADO | No elegir entre `ln ln` y `ln` | Confirmado |
+| MAT-006 | 1.4.1 y 2.3.3 | 25, 50, 51 | ERROR_CONVERSION | ALTO | Reconstruir mal una fórmula | APTO_CON_VERIFICACION | Usar la fórmula vista en el PDF | Confirmado, muestra |
+| MAT-007 | TP 1, problemas 5, 7–10 y 15–22 | 37–42 | PERDIDA_VISUAL | ALTO | Inventar datos | APTO_CON_VERIFICACION | No calcular sin la tabla | Confirmado |
+| MAT-008 | 1.3 y 2.2 | 21, 45, 46 | PERDIDA_VISUAL | ALTO | Inventar fórmulas o gráficos | APTO_CON_VERIFICACION, salvo los rótulos de la página 21 | Avisar que falta el elemento | Confirmado, muestra |
+| MAT-009 | Sistemas | 60, 62, 99, 100 | ERROR_ORIGINAL | ALTO | Separar mal las ecuaciones | PENDIENTE | Confirmar el sistema con el estudiante | Confirmado |
+| MAT-009 | Subíndices | 26, 51, 60 | ERROR_CONVERSION | ALTO | Confundir variables | APTO_CON_VERIFICACION | Usar la notación del PDF | Confirmado |
+| MAT-010 | TP 2, problemas 7, 13 y 29 | 67, 69, 90, 92 | ERROR_ORIGINAL | ALTO | Dar por correcto un dato contradictorio | BLOQUEADO | Explicar el método, sin resultado final | Confirmado |
+| MAT-011 | Títulos | Ej. 25, 26, 45, 47 | ERROR_CONVERSION | MEDIO | Citar mal la sección | APTO_CON_VERIFICACION | Confirmar sección y página | Confirmado, muestra |
+| MAT-012 | Numeración de los TP | 39, 67, 85, 92 | SIN_INCONSISTENCIA | MEDIO | Responder otro problema | APTO | Pedir siempre TP y número | Descartado como error |
+| MAT-013 | Tablas y párrafos | 23, 36, 47 | ERROR_CONVERSION | MEDIO | Leer mal una tabla | APTO_CON_VERIFICACION | Usar la tabla del PDF | Confirmado |
+| MAT-014 | Consignas de los TP | 34, 64 | PERDIDA_VISUAL | BAJO | Consigna incompleta | APTO_CON_VERIFICACION | No completar la cita | Confirmado |
+| MAT-015 | Encabezados y pies | Ej. 23, 25 | SIN_INCONSISTENCIA | BAJO | Ruido al buscar | APTO | Excluir al segmentar | Descartado como error |
+
+MAT-009 tiene dos partes; en el conteo figura con la más restrictiva.
+
+#### Entorno Virtual
+
+| ID | Sección | Páginas | Clasificación DOC-003 | Severidad | Riesgo | Categoría | Comportamiento recomendado | Estado |
+|---|---|---|---|---|---|---|---|---|
+| ENV-001 | Netiqueta | 4 | PERDIDA_VISUAL | ALTO | Inventar reglas | APTO_CON_VERIFICACION | Usar solo las diez del PDF | Confirmado (DOC-002) |
+| ENV-002 | Perfil del estudiante | 3 | PERDIDA_VISUAL | ALTO | Inventar características | APTO_CON_VERIFICACION | Usar solo las seis del PDF | Confirmado (DOC-002) |
+| ENV-003 | Cursar una materia | 6 | PERDIDA_VISUAL | MEDIO | Omitir pasos | APTO_CON_VERIFICACION | Dar los tres pasos de cada sistema | Confirmado (DOC-002) |
+| ENV-004 | Meet y Zoom | 29 | ERROR_CONVERSION | ALTO | Cruzar datos entre plataformas | APTO_CON_VERIFICACION | Usar la tabla del PDF; avisar que los límites pueden cambiar | Confirmado (DOC-002) |
+| ENV-005 | Capturas y ejemplos | 27, 28 y otras | PENDIENTE_VERIFICACION | MEDIO | Describir algo no visto | PENDIENTE | Avisar que la imagen no fue revisada | Pendiente |
+| ENV-006 | "Ver Video" | 13–31 | ERROR_EXTRACCION | MEDIO | Inventar un enlace | APTO_CON_VERIFICACION | Dar solo enlaces extraídos y probados | Confirmado, sin probar |
+| ENV-007 | Títulos y rótulos | Ej. 7, 10, 15 | ERROR_CONVERSION | MEDIO | Citar letras sin sentido | APTO_CON_VERIFICACION | No usar A–D sin la captura | Confirmado, muestra |
+| ENV-008 | Excepción para ingresantes | 6, 7 | SIN_INCONSISTENCIA | ALTO | Dar la regla sin su excepción | APTO | Presentarlas siempre juntas | Descartado como error |
+| ENV-009 | Clases grabadas | 19, 31 | ERROR_ORIGINAL | ALTO | Prometer una grabación | BLOQUEADO | No afirmarlo; derivar a la carrera | Confirmado |
+
+### Contenidos bloqueados
+
+| Contenido | Quién lo desbloquea |
+|---|---|
+| MAT-004, MAT-005 y MAT-010 | Autores del cuadernillo |
+| Rótulos del gráfico de `y = a^x`, página 21 (DOC-002) | Autores del cuadernillo |
+| Unidades del problema 19 del TP 1, página 41 (observación de DOC-003) | Autores del cuadernillo |
+| ENV-009 | La carrera |
+
+Los datos de acceso a una reunión que muestra una captura de Entorno Virtual
+quedan excluidos siempre.
+
+### Riesgos
+
+La probabilidad es un juicio cualitativo basado en DOC-003, no una medición.
+
+| Riesgo | Agente | Probabilidad | Impacto | Mitigación |
+|---|---|---|---|---|
+| Fórmulas incorrectas | Matemática | Alta | Alto | Transcripción validada; no calcular desde el Markdown |
+| Ejercicios ambiguos | Matemática | Media | Alto | Bloquear e informar la contradicción |
+| Pérdida de datos visuales | Matemática | Alta | Alto | Transcribir las tablas; no completar datos |
+| Pérdida de contenido visual | Entorno Virtual | Alta | Medio | Transcribir ENV-001 a ENV-003 |
+| Procedimientos incompletos | Entorno Virtual | Media | Alto | Pasos, excepciones y contactos juntos |
+| Información institucional sin confirmar | Entorno Virtual | Media | Alto | Derivar a la carrera |
+| Recuperar un fragmento equivocado | Matemática | Alta | Medio | Identificadores como `TP2-P22` |
+| Recuperar un fragmento equivocado | Entorno Virtual | Media | Medio | Encabezados y metadatos |
+| Respuestas sin evidencia documental | Ambos | Media | Alto | Cita obligatoria |
+
+### Reglas propuestas para los agentes (sin implementar)
+
+**Ambos agentes**
+
+1. Citar documento, sección y página del PDF.
+2. Si falta una fórmula, tabla o imagen, avisarlo y no completarla.
+3. Separar lo que dice el cuadernillo de la explicación propia.
+4. No presentar como verificado un contenido bloqueado o pendiente.
+
+**Tutor de Matemática**
+
+1. No calcular con fórmulas del Markdown sin verificar.
+2. Pedir trabajo práctico y número de problema antes de responder.
+3. Informar los errores del original como "observación del cuadernillo, en
+   consulta con los autores", sin corregirlos. Usar esa frase recién cuando
+   la consulta se haya enviado.
+4. En contenido bloqueado, enseñar el método con un ejemplo propio e
+   identificado como tal.
+5. No resolver los problemas 16 a 24 del TP 1, reservados para la clase.
+
+**Orientador del Entorno Virtual**
+
+1. Dar la regla general junto con la excepción para ingresantes.
+2. No afirmar que las clases quedan grabadas.
+3. No presentar como vigentes los enlaces, correos ni límites de Meet y Zoom.
+4. No mencionar los rótulos A–D sin la captura.
+5. No difundir datos de acceso a reuniones.
+
+### Estrategia documental propuesta para DOC-006
+
+1. Buscar en el Markdown y comprobar la categoría del contenido.
+2. **APTO:** responder y citar.
+3. **APTO_CON_VERIFICACION:** usar una transcripción validada por una persona.
+   Si no existe, indicar la página del PDF y no dar el dato como cierto.
+4. **BLOQUEADO:** informar el problema, sin dar un resultado.
+5. **PENDIENTE:** declarar la incertidumbre y pedir la información que falta.
+
+| Opción | Ventaja | Desventaja |
+|---|---|---|
+| Solo PDF | Es la fuente de referencia | Requiere lectura visual en cada consulta |
+| Solo Markdown corregido | Búsqueda simple | Exige corregir y validar todo |
+| Híbrida con transcripciones validadas (recomendada) | Corrige solo lo necesario | Hay que mantener las categorías al día |
+
+Falta decidir quién valida las transcripciones y dónde se guardan.
+
+### Brechas de información
+
+Pruebas propuestas, no ejecutadas ni autorizadas.
+
+| Hallazgo | Evidencia faltante | Riesgo de no verificar | Prueba mínima |
+|---|---|---|---|
+| ENV-005 | Páginas 27, 28 y otras no enumeradas | Orientación incompleta | Ubicar las 10 menciones a imágenes y ver solo las páginas no revisadas |
+| MAT-009, sistemas | Si las ecuaciones se separan sin ambigüedad | Resolver otro sistema | Revisar las páginas 60, 62, 99 y 100 |
+
+### Preparación de DOC-005
+
+La información disponible alcanza para consolidar inventario, estados,
+cobertura, riesgos, evidencias y pendientes sin repetir auditorías. No permite
+calcular un porcentaje de fidelidad.
+
+### Limitaciones
+
+- No se midió la fidelidad completa entre PDF y Markdown.
+- Las categorías se apoyan en evidencia previa, no en verificaciones nuevas.
+- Las reglas no se probaron con ningún agente.
