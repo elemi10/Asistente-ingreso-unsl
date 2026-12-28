@@ -31,13 +31,35 @@ las existentes no se sobrescriben.
 - **Decisión:** el PDF es la referencia principal.
 - **Resultado:** plan DOC-002 a DOC-006 propuesto.
 
+## 2026-12-27 — DOC-002: Interpretación visual de PDF
+
+- **Objetivo:** comprobar si se interpretan gráficos, tablas, imágenes y
+  fórmulas en imagen.
+- **Autorización:** copia temporal de los dos PDF en el entorno cloud.
+- **Estado:** COMPLETADA SOBRE UNA MUESTRA. Lecturas confirmadas por el
+  responsable del proyecto.
+- **Resultado:** 14 páginas revisadas como imagen (4 de Matemática y 10 de
+  Entorno Virtual), con sus elementos principales legibles.
+- **Problema:** las reglas de netiqueta, el perfil del estudiante a
+  distancia y el esquema de SIU Guaraní y Aulas Virtuales son imágenes y
+  faltan en el Markdown.
+- **Problema:** probable error en el original, página 21 de Matemática
+  (rótulos del gráfico de `y = a^x`). Pendiente de consulta a los autores.
+- **Corrección a DOC-001:** en la página 100, los sistemas de ecuaciones ya
+  están en una sola línea en el PDF; no es un error de conversión. Las
+  soluciones ausentes son capturas de GeoGebra.
+- **Recomendación:** no usar los Markdown actuales como única fuente.
+- **Cambios en documentos fuente:** ninguno.
+
 ## Cambios aprobados
 
 - Creación de esta bitácora y de `VALIDACIONES_TECNICAS.md`.
+- Registro de DOC-002 en ambos archivos.
 
 ## Actividades pendientes
 
-- [ ] Aprobar DOC-002 y autorizar el uso de los PDF en el entorno cloud.
+- [x] Aprobar DOC-002 y autorizar el uso de los PDF en el entorno cloud.
+- [ ] Consultar a los autores por la página 21 de Matemática.
 - [ ] Aprobar DOC-003, DOC-004, DOC-005 y DOC-006.
 
 ## Prompt de restauración de contexto
@@ -55,7 +77,8 @@ El PDF es la referencia principal; el Markdown es un derivado a validar.
 No uses las copias de GitHub como fuente documental.
 
 Estado: INT-004 aprobada. DOC-001 completada con limitaciones.
-DOC-002 a DOC-006 pendientes de aprobación.
+DOC-002 completada sobre una muestra de 14 páginas.
+DOC-003 a DOC-006 pendientes de aprobación.
 
 Restricciones: no modificar ni eliminar documentos fuente, no descargar
 documentos ni crear archivos sin autorización, no inventar contenido
