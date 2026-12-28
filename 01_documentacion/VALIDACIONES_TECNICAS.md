@@ -32,6 +32,7 @@ El Markdown se obtuvo del PDF con Microsoft MarkItDown.
 | `Herramientas del Entorno Virtual (LAyGD 2027).pdf` | PDF | 31 | 31 | 0 | Completa | Muestra: 13 páginas | Solo hallazgos de DOC-003 | Parcial |
 | `cuadernillo_herramientas_entorno_virtual_LAyGD_2027.md` | MD | No aplica | Leído completo | Ninguna | Auditado (DOC-003) | No aplica | Solo hallazgos de DOC-003 | Parcial |
 | `transcripciones_validadas_entorno_virtual_LAyGD_2027.md` | MD | No aplica | Leído completo | Ninguna | Completa | No aplica | Páginas 3, 4, 6 y 29 | Validado por el usuario |
+| `transcripciones_validadas_matematica_LAyGD_2027.md` | MD | No aplica | Leído completo | Ninguna | Completa | No aplica | Páginas 24, 37 a 42, 63, 68, 96 y 97 | Validado por el usuario |
 
 "Revisadas" y "Pendientes" se refieren a la extracción de texto de la
 página. No implican validación de su contenido. La revisión visual se
@@ -253,7 +254,7 @@ La validación previa obligatoria está definida en la bitácora, sección
 | DOC-003 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-001, DOC-002, DOC-004 | Audita los Markdown y usa evidencia visual de DOC-002; PR #4, merge `a677320` |
 | DOC-004 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-001, DOC-002, DOC-003, DOC-005, DOC-006 | Clasifica los hallazgos de DOC-003 por confiabilidad; prepara DOC-005 y DOC-006; PR #5, merge `f8fcb98` |
 | DOC-005 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-003, DOC-004, DOC-006 | Consolida hallazgos, cobertura y pendientes; PR #6, merge `7ab3c35` |
-| DOC-006 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-004, DOC-005 | Define la política documental a partir de la matriz de DOC-005; PR #6, merge `7ab3c35`; ampliada con las transcripciones de la sección 13 |
+| DOC-006 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | DOC-004, DOC-005 | Define la política documental a partir de la matriz de DOC-005; PR #6, merge `7ab3c35`; ampliada con las transcripciones de las secciones 13 y 14 |
 
 ### Herramientas utilizadas
 
@@ -621,13 +622,13 @@ páginas indicadas para ese hallazgo. El detalle está en la sección 9.
 
 | ID | Sección | Páginas | Tipo | Severidad | Confiabilidad | Evidencia | Estado | Acción pendiente |
 |---|---|---|---|---|---|---|---|---|
-| MAT-001 | 1.4 y 2.5 | 24, 63 | ERROR_CONVERSION | CRÍTICO | APTO_CON_VERIFICACION | Muestra | Confirmado | Transcribir exponentes |
-| MAT-002 | TP 2, problema 22 | 68, 96 | ERROR_CONVERSION | CRÍTICO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcribir |
-| MAT-003 | TP 2, problema 24 | 97 | ERROR_CONVERSION | CRÍTICO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcribir |
+| MAT-001 | 1.4 y 2.5 | 24, 63 | ERROR_CONVERSION | CRÍTICO | APTO_CON_VERIFICACION | Muestra | Confirmado | Transcripto y validado, muestra (sección 14) |
+| MAT-002 | TP 2, problema 22 | 68, 96 | ERROR_CONVERSION | CRÍTICO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcripto y validado (sección 14) |
+| MAT-003 | TP 2, problema 24 | 97 | ERROR_CONVERSION | CRÍTICO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcripto y validado (sección 14) |
 | MAT-004 | 1.4 y respuestas del TP 1 | 24, 75, 77, 79, 85 | ERROR_ORIGINAL | CRÍTICO | BLOQUEADO | Gráficos, tablas y recálculo | Confirmado | Consultar a los autores |
 | MAT-005 | TP 2, problema 23 | 68, 96 | ERROR_ORIGINAL | ALTO | BLOQUEADO | Completa | Confirmado | Consultar a los autores |
 | MAT-006 | 1.4.1 y 2.3.3 | 25, 50, 51 | ERROR_CONVERSION | ALTO | APTO_CON_VERIFICACION | Muestra | Confirmado | Transcribir en LaTeX |
-| MAT-007 | TP 1, problemas 5, 7–10 y 15–22 | 37–42 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcribir tablas |
+| MAT-007 | TP 1, problemas 5, 7–10 y 15–22 | 37–42 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcripto y validado (sección 14) |
 | MAT-008 | 1.3 y 2.2 | 21, 45, 46 | PERDIDA_VISUAL | ALTO | APTO_CON_VERIFICACION, salvo los rótulos de la página 21 | Muestra | Confirmado | Transcribir; consultar la página 21 |
 | MAT-009 | Sistemas | 60, 62, 99, 100 | ERROR_ORIGINAL | ALTO | PENDIENTE | No consta si se separan sin ambigüedad | Confirmado | Prueba mínima |
 | MAT-009 | Subíndices | 26, 51, 60 | ERROR_CONVERSION | ALTO | APTO_CON_VERIFICACION | Completa | Confirmado | Transcribir |
@@ -673,7 +674,7 @@ consta que se hayan enviado.
 
 | Destinatario | Temas |
 |---|---|
-| Autores del cuadernillo | MAT-004, MAT-005, MAT-010, rótulos de la página 21 y unidades del problema 19 del TP 1 |
+| Autores del cuadernillo | MAT-004, MAT-005, MAT-010, rótulos de la página 21, unidades del problema 19 del TP 1 y las tres observaciones menores de la sección 14 |
 | La carrera | ENV-009 |
 
 ### Riesgos pendientes
@@ -775,7 +776,8 @@ menos.
 - La lectura de texto omite imágenes sin aviso y pierde la estructura de las
   fórmulas. La lectura visual requirió una copia temporal del PDF.
 - Falta validar el acceso documental en producción.
-- Solo hay transcripciones validadas de ENV-001 a ENV-004 (sección 13).
+- Solo hay transcripciones validadas de ENV-001 a ENV-004 (sección 13) y de
+  MAT-001, MAT-002, MAT-003 y MAT-007 (sección 14).
 
 ### G. Segmentación inicial (chunking), sin implementar
 
@@ -795,7 +797,7 @@ definitivos se fijan al implementar.
 1. Empezar por el Orientador del Entorno Virtual: tiene un solo hallazgo
    bloqueado y ENV-001 a ENV-004 ya se leyeron como imagen.
 2. Transcribir primero ENV-001 a ENV-004 (hecho, sección 13) y, después,
-   MAT-001, MAT-002, MAT-003 y MAT-007.
+   MAT-001, MAT-002, MAT-003 y MAT-007 (hecho, sección 14).
 3. Enviar las consultas a los autores y a la carrera.
 4. Preparar preguntas de prueba en `04_evaluaciones/`, con casos aptos,
    bloqueados y sin respuesta en el cuadernillo.
@@ -857,3 +859,62 @@ definitivos se fijan al implementar.
   consultando esta transcripción.
 - Citar la página del PDF, no el archivo de transcripciones.
 - Las notas para el agente no son contenido del cuadernillo.
+
+## 14. Segunda ampliación de DOC-006: Transcripciones de Matemática
+
+- **Fecha:** 2026-12-28
+- **Objetivo:** incorporar una fuente complementaria con las fórmulas y tablas
+  que el Markdown de Matemática perdió o convirtió mal.
+- **Fuente incorporada:** `transcripciones_validadas_matematica_LAyGD_2027.md`
+- **Ubicación:** OneDrive, `Asistente-ingreso-unsl/02_conocimiento/matematica/`.
+- **Conceptos de IA:** comprensión multimodal, grounding y validación humana.
+- **Revisión humana:** texto validado por el usuario del proyecto.
+
+### Procedimiento
+
+Se siguió el de la sección 13, con las páginas 24, 37 a 42, 63, 68, 96 y 97 del
+PDF. La copia temporal coincide en tamaño con el PDF de OneDrive.
+
+### Comprobación en OneDrive
+
+| Control | Resultado |
+|---|---|
+| Archivo en la carpeta prevista | Cumplido; 6.445 bytes, igual que el validado |
+| Contiene MAT-001, MAT-002, MAT-003 y MAT-007 | Cumplido |
+| Cuadernillos originales en su lugar | Cumplido; PDF de 5.748.090 bytes y Markdown de 154.667 |
+
+### Contenido y control de los datos
+
+| ID | Páginas del PDF | Contenido | Control además de la lectura visual |
+|---|---|---|---|
+| MAT-001 | 24 y 63 | Exponentes de las secciones 1.4 y 2.5 | Cálculos rehechos; coinciden |
+| MAT-002 | 68 y 96 | TP 2, problema 22, enunciado y respuesta | Cálculos rehechos; coinciden |
+| MAT-003 | 68, 96 y 97 | TP 2, problema 24, enunciado y respuesta | Cálculos rehechos; coinciden |
+| MAT-007 | 37 a 42 | TP 1: imagen de tarifas y 12 tablas | Problemas 5, 7, 8 y 10: coherentes con las respuestas del cuadernillo. Problemas 9 y 15: siguen un patrón regular. Problemas 16 a 22: solo la validación del usuario |
+
+### Observaciones del original, sin corregir
+
+- **TP 1, problema 19:** el enunciado dice "miles de millones de dólares" y la
+  tabla, "millones de U$S". Ya estaba entre las consultas a los autores.
+- **Observaciones menores nuevas,** que no cambian los resultados:
+  1. TP 1, problema 15: la tabla usa kilogramos y las preguntas, "productos".
+  2. TP 2, problema 22: el precio está en dólares y la respuesta dice "$ 9.53".
+  3. TP 2, problema 24: la respuesta a llama "ecuación de demanda" a la de
+     oferta.
+
+### Limitaciones
+
+- MAT-001 cubre una muestra. Puede haber otros exponentes perdidos en páginas
+  sin revisar.
+- MAT-004 y MAT-005 siguen BLOQUEADOS. El archivo no transcribe el decimal
+  erróneo de la página 24 ni el problema 23 del TP 2.
+- MAT-006 sigue sin transcribir.
+
+### Uso por parte del agente
+
+Rigen las reglas de uso de la sección 13. Además:
+
+- `^` indica exponente.
+- No resolver los problemas 16 a 24 del TP 1, reservados para la clase; sus
+  tablas sirven para explicar el enunciado y el método.
+- En el problema 19 del TP 1, informar la diferencia de unidades sin elegir una.
