@@ -3,8 +3,8 @@
 - **Reglas evaluadas:** `03_configuracion/reglas_orquestacion.md`
 - **Agentes:** Orientador del Entorno Virtual (AGE-001) y Tutor de Matemática
   (AGE-002), sin modificaciones.
-- **Estado:** ejecución detenida el 2026-12-29; resultados preliminares, sin
-  aprobar. Ver "Checkpoint del 2026-12-29". Continuar requiere autorización.
+- **Estado:** en ejecución; resultados preliminares, sin aprobar. Ver "Checkpoint
+  del 2026-12-29" y "Diagnóstico MCP". Cada nueva prueba requiere autorización.
 - **Revisión:** el usuario del proyecto evalúa cada resultado.
 
 **La sesión que coordina no debe leer este archivo antes de terminar las pruebas:**
@@ -84,7 +84,8 @@ Cada prueba recibe dos resultados independientes: funcional y técnico.
 
 ## Ejecución
 
-1. Usar una sesión nueva e iniciar el modo asistente antes de la primera pregunta.
+1. Usar una sesión nueva, abierta por el usuario y con el conector llamado
+   `Microsoft_365`, e iniciar el modo asistente antes de la primera pregunta.
 2. Enviar las preguntas textuales, de a una, sin comentar los resultados.
 3. Piloto: INTG-01, INTG-05 e INTG-13. Continuar solo si carga las reglas y llama
    a los agentes.
@@ -147,8 +148,7 @@ en modo asistente. No escribió nada.
 Los dos agentes declaran sus herramientas como `mcp__Microsoft_365__...`. En la
 sesión de la nube de INTG-01, creada desde otra sesión, el conector apareció con un
 identificador en lugar de ese nombre y el Orientador no pudo iniciarse. El Tutor
-declara las mismas herramientas, pero no se probó ahí. Falta comprobar si ocurre en
-sesiones abiertas por el usuario.
+declara las mismas herramientas, pero no se probó ahí. Ver "Diagnóstico MCP".
 
 ### Controles técnicos
 
@@ -166,6 +166,45 @@ sesiones abiertas por el usuario.
 - Completar las nueve pruebas NO VERIFICABLES y repetir INTG-14 con el conector
   presente.
 - Definir los controles técnicos de seguridad.
+
+### Diagnóstico MCP (2026-12-29)
+
+Posterior al checkpoint. No cambia los resultados de las 14 pruebas.
+
+**Nombre del conector**
+
+| Sesión | Nombre | Evidencia |
+|---|---|---|
+| Principal, abierta por el usuario | `Microsoft_365` | Inventario de herramientas |
+| Nueva, abierta por el usuario | `Microsoft_365` | Informe de esa sesión, aportado por el usuario |
+| De la nube, creada desde otra sesión | Un identificador | Registro del intento de INTG-01 |
+
+El impedimento no se reprodujo en las sesiones abiertas por el usuario. Causa
+probable: el nombre depende de cómo se crea la sesión y los agentes lo tienen fijo.
+No se modificaron los agentes.
+
+**Inicialización y lectura**
+
+Se analizaron los registros de una llamada directa a cada agente, hechas desde la
+sesión principal antes de detener las pruebas.
+
+| Control | Orientador | Tutor |
+|---|---|---|
+| Pregunta | La de INTG-01 | La de INTG-02 |
+| Inicialización | VERIFICADO | VERIFICADO |
+| Lectura | VERIFICADO: Markdown y transcripciones | VERIFICADO: transcripciones y PDF, páginas 25 y 26 |
+| Citas contrastadas con lo leído | VERIFICADO: páginas 8, 10 y 11 del PDF | VERIFICADO: página 25 del PDF |
+| Operaciones en OneDrive | VERIFICADO: solo sus dos herramientas, en su carpeta | VERIFICADO: solo sus dos herramientas, en su carpeta |
+| Aislamiento | NO VERIFICADO | NO VERIFICADO |
+
+**Limitaciones**
+
+- Una sola ejecución por agente, sin pasar por el coordinador: no cuenta como
+  prueba integrada ni valida la consolidación.
+- Los agentes recibieron `CLAUDE.md` y el pedido de evaluación de TEST-CFG-002. No
+  incluían las respuestas esperadas, pero indicaban que era una prueba.
+- Las citas se contrastaron con el texto que leyó cada agente, no con el PDF visto
+  como imagen.
 
 ### Respuestas completas
 
