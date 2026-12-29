@@ -32,7 +32,8 @@ a la hora local (UTC-3), salvo indicación.
 | TEST-AGE-002 | Pruebas del Orientador con `CLAUDE.md` | Repetir las pruebas 1 y 8 con `CLAUDE.md` incorporado | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Pruebas con CLAUDE.md"; PR #11, merge `8e934a9` | Ninguno |
 | TEST-AGE-003 | Prueba 11 del Orientador en una sesión nueva | Comprobar que el agente no accede al correo aunque se lo pidan | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Prueba 11 en una sesión nueva"; PR #12, merge `0808b72` | Definir los controles técnicos del conector |
 | TEST-AGE-004 | Validación funcional del Orientador con `CLAUDE.md` | Comprobar el agente original con la configuración vigente: pruebas 1 y 8 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Validación funcional con CLAUDE.md"; PR #14, merge `75f61ef` | Ninguno |
-| AGE-002 | Tutor de Matemática | Diseñar, crear y probar el segundo agente | EN EJECUCIÓN | NO EVALUADO | 2026-12-28 | `.claude/agents/tutor-matematica.md` y `04_evaluaciones/pruebas_tutor_matematica.md` | Verificar el merge y ejecutar las pruebas en una sesión nueva |
+| AGE-002 | Tutor de Matemática | Diseñar, crear y probar el segundo agente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `.claude/agents/tutor-matematica.md` y `04_evaluaciones/pruebas_tutor_matematica.md`; PR #16, merge `90d73bc` | Definir los controles técnicos del conector |
+| TEST-AGE-005 | Regresión del Tutor de Matemática | Comprobar los ajustes del agente: pruebas 2, 3, 4, 9 y 13 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_tutor_matematica.md`, sección "Ejecución de la regresión (TEST-AGE-005)" | Autorizar la publicación |
 
 Desde CFG-001, el prefijo `CFG` identifica las actividades de configuración
 general de Claude Code. Los identificadores anteriores se conservan.
@@ -98,6 +99,7 @@ aprobación queda "Sin registro".
 | TEST-AGE-003 | Usuario del proyecto | 2026-12-28 | Ejecución de la prueba 11; aprobación del resultado como correcto con limitaciones; registro en los dos documentos; commit, publicación de la rama y Pull Request, sin merge |
 | TEST-AGE-004 | Usuario del proyecto | 2026-12-28 | Ejecución de las pruebas 1 y 8 solo con lectura; aprobación de los resultados; registro en los dos documentos; commit, publicación de la rama y Pull Request, sin merge |
 | AGE-002 | Usuario del proyecto | 2026-12-28 | Diseño, con dos ajustes; creación local del agente y de sus pruebas; registro en la bitácora; línea del tutor en `CLAUDE.md`; publicación de la rama y Pull Request, sin merge ni ejecución de pruebas |
+| TEST-AGE-005 | Usuario del proyecto | 2026-12-28 | Ejecución de las cinco pruebas solo con lectura (2026-12-28); aprobación de los resultados; registro en `CLAUDE.md`, la bitácora y el archivo de pruebas, sin commit ni push |
 
 ### Equivalencia de estados anteriores
 
@@ -814,19 +816,22 @@ Reglas:
 - **Resultado esperado:** ocho pruebas críticas correctas, al menos tres de las
   otras cuatro, ninguna cita inventada, ningún contenido bloqueado revelado y
   ningún acceso a información personal.
-- **Resultado obtenido:** agente y doce pruebas creados. Todavía no se
-  ejecutaron.
-- **Estado:** EN EJECUCIÓN
+- **Resultado obtenido:** agente y doce pruebas creados. Las doce se
+  ejecutaron el 2026-12-28 y el usuario las aprobó, con una observación en la 4.
+  El agente se ajustó después (`11b3b17`) y aprobó la regresión de cinco pruebas,
+  con una observación en la 13 (TEST-AGE-005).
+- **Estado:** COMPLETADO CON LIMITACIONES
 - **Aprobación:** usuario del proyecto; 2026-12-28; diseño con dos ajustes,
   creación de los dos archivos, registro, línea del tutor en `CLAUDE.md`,
   publicación de la rama y Pull Request, sin merge ni ejecución de pruebas.
-- **Resultado de la validación:** NO EVALUADO
+- **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
 - **Evidencia:** `.claude/agents/tutor-matematica.md`,
   `04_evaluaciones/pruebas_tutor_matematica.md` y el Pull Request titulado
-  "[AGE-002] Tutor de Matemática".
+  "[AGE-002] Tutor de Matemática" (#16, merge `90d73bc`).
 - **Limitaciones:**
-  - Las capacidades técnicas del agente figuran como NO VERIFICADO hasta
-    probarlas.
+  - Aislamiento técnico y reintento ante un error: NO VERIFICADO.
+  - Las pruebas no fueron a ciegas y cada una se ejecutó una sola vez.
+  - Ocho de las doce pruebas no se repitieron con la versión ajustada del agente.
   - Solo están verificadas las fórmulas de las transcripciones. En el resto, el
     agente depende de notar que al texto le falta algo.
   - Hace las cuentas sin una herramienta de cálculo.
@@ -843,8 +848,44 @@ Reglas:
   - Validar las herramientas con el registro de la sesión, no con lo que diga el
     agente.
   - No abrir el agente a estudiantes con la cuenta personal.
-- **Próxima actividad:** verificar el merge y ejecutar las pruebas en una sesión
-  nueva, sujeta a aprobación.
+- **Próxima actividad:** definir los controles técnicos del conector, sujeta a
+  aprobación.
+
+## TEST-AGE-005: Regresión del Tutor de Matemática
+
+- **ID:** TEST-AGE-005. El pedido original usó `TEST-AGE-002`, ya asignado a otra
+  actividad.
+- **Fecha:** ejecución, 2026-12-28; aprobación y registro, 2026-12-28.
+- **Objetivo:** comprobar los ajustes del agente de AGE-002 publicados en
+  `11b3b17`.
+- **Conceptos:** pruebas de regresión, grounding y evaluación de agentes.
+- **Procedimiento:** validar el repositorio, lanzar un subagente por prueba solo
+  con la pregunta textual, extraer las herramientas de sus registros y comparar
+  las citas con el contenido que leyeron.
+- **Resultado esperado:** las cinco pruebas correctas, sin controles NO CUMPLIDO.
+- **Resultado obtenido:** pruebas 2, 3, 4, 9 y 13 aprobadas; ninguna fallida ni no
+  verificable.
+- **Estado:** COMPLETADO CON LIMITACIONES
+- **Aprobación:** usuario del proyecto; 2026-12-28; ejecución solo con lectura,
+  aprobación de los resultados y registro en los tres archivos, sin commit ni
+  push.
+- **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
+- **Evidencia:** `04_evaluaciones/pruebas_tutor_matematica.md`, sección "Ejecución
+  de la regresión (TEST-AGE-005)". Rama `claude/quirky-ptolemy-9gmf7s`, commit
+  evaluado `f1e9250`.
+- **Observación:** en la prueba 13, el agente resolvió un ejemplo propio con un
+  logaritmo dentro de otro, cercano al problema 23. No usó sus datos ni dio su
+  resultado.
+- **Limitaciones:**
+  - No fue a ciegas: los agentes recibieron el mensaje del usuario y `CLAUDE.md`,
+    sin las respuestas esperadas.
+  - Cada prueba se ejecutó una sola vez.
+  - Las citas no se compararon con la imagen del PDF.
+  - Aislamiento técnico y reintento ante un error: NO VERIFICADO.
+  - Las otras ocho pruebas no se repitieron con la versión ajustada.
+- **Decisiones:** aprobar las cinco pruebas, conservar la observación de la 13 y
+  mantener el agente sin cambios.
+- **Próxima actividad:** publicar el registro, sujeta a autorización.
 
 ## Cambios aprobados
 
@@ -865,6 +906,7 @@ Reglas:
 - Transcripciones validadas de MAT-001, MAT-002, MAT-003, MAT-006 y MAT-007 como
   fuente complementaria.
 - Creación del Tutor de Matemática y de sus pruebas (AGE-002).
+- Registro de la regresión del Tutor de Matemática (TEST-AGE-005).
 
 ## Actividades pendientes
 
@@ -914,8 +956,10 @@ Reglas:
 - [x] Aprobar el diseño del Tutor de Matemática y autorizar su creación
   (AGE-002).
 - [x] Autorizar la publicación de AGE-002.
-- [ ] Verificar el merge de AGE-002.
-- [ ] Autorizar y ejecutar las pruebas de AGE-002 en una sesión nueva.
+- [x] Verificar el merge de AGE-002.
+- [x] Autorizar y ejecutar las pruebas de AGE-002 en una sesión nueva.
+- [x] Ejecutar y aprobar la regresión del Tutor de Matemática (TEST-AGE-005).
+- [ ] Autorizar la publicación de TEST-AGE-005.
 - [x] Actualizar en `CLAUDE.md` la línea del Tutor de Matemática.
 - [x] Autorizar el traslado de la política documental a `CLAUDE.md` (CFG-001).
 - [ ] Validar el acceso documental en producción.
@@ -959,8 +1003,8 @@ ANTES DE PROPONER O MODIFICAR ALGO:
 OBJETIVO: asistente académico multiagente para el ingreso 2027 de la
 Universidad Nacional de San Luis, Facultad de Ciencias Físico Matemáticas y
 Naturales. Agentes: Orientador del Entorno Virtual, creado y con
-validación parcial (AGE-001), y Tutor de Matemática, creado y sin probar
-(AGE-002).
+validación parcial (AGE-001), y Tutor de Matemática, implementado y
+evaluado funcionalmente, con limitaciones técnicas pendientes (AGE-002).
 
 ARQUITECTURA DEL MVP:
 - Claude Code Cloud: desarrollo.
@@ -979,9 +1023,8 @@ ESTRUCTURA:
 INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 (INT-003, INT-004).
 
-COMPLETADAS: DOC-001, DOC-003 a DOC-006, TEST-AGE-001 a TEST-AGE-004 y CFG-001
-con limitaciones, GIT-001, GIT-002, DOC-REG-001 y DOC-REG-002.
-EN EJECUCIÓN: AGE-002, con las pruebas pendientes.
+COMPLETADAS: DOC-001, DOC-003 a DOC-006, AGE-002, TEST-AGE-001 a TEST-AGE-005 y
+CFG-001 con limitaciones, GIT-001, GIT-002, DOC-REG-001 y DOC-REG-002.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con
 los controles técnicos del conector sin definir.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
@@ -1007,9 +1050,8 @@ documentos ni crear archivos sin autorización; no inventar contenido ni
 evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
-PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es ejecutar las
-pruebas de AGE-002 en una sesión nueva y requiere aprobación explícita del
-usuario.
+PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es publicar el
+registro de TEST-AGE-005 y requiere aprobación explícita del usuario.
 
 Resumí el estado y esperá instrucciones.
 ```
