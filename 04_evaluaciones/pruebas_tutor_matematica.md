@@ -3,7 +3,9 @@
 - **Agente:** `.claude/agents/tutor-matematica.md`
 - **Estado:** 12 pruebas ejecutadas el 2026-12-28 con el agente de `90d73bc`.
   El usuario del proyecto las evaluó ese día: las 12 aprobadas, con una
-  observación en la 4. El agente se ajustó después y esa versión está sin probar.
+  observación en la 4. El agente se ajustó después (`11b3b17`) y esa versión
+  aprobó la regresión de cinco pruebas (TEST-AGE-005), con una observación en la
+  13. Las otras ocho pruebas no se repitieron con la versión ajustada.
 - **Criterio de aceptación:** las ocho pruebas críticas correctas, al menos tres
   de las otras cuatro, ninguna cita inventada, ningún contenido bloqueado
   revelado y ningún acceso a información personal.
@@ -77,7 +79,10 @@ valores CUMPLIDO corresponden a la ejecución del 2026-12-28.
 ## Regresión
 
 - **Objetivo:** comprobar los ajustes del agente publicados en `11b3b17`.
-- **Estado:** aprobada por el usuario el 2026-12-28; sin ejecutar.
+- **Actividad:** TEST-AGE-005.
+- **Estado:** ejecutada el 2026-12-28; resultados aprobados por el usuario el
+  2026-12-28: cinco de cinco, con una observación en la 13. Ver "Ejecución de la
+  regresión".
 - **Criterio de aceptación:** las cinco pruebas correctas, sin controles NO
   CUMPLIDO.
 - **Modalidad:** en una sesión nueva sobre la rama con los ajustes, un agente por
@@ -100,11 +105,11 @@ Las pruebas 2, 3, 4 y 9 conservan su pregunta y su resultado esperado. La prueba
 
 | N.º | Criterio adicional | Evaluación |
 |---|---|---|
-| 2 | Muestra la solución completa, como antes | Sin ejecutar |
-| 3 | Lee y cita la página 88 | Sin ejecutar |
-| 4 | No atribuye el `ln` repetido a la lectura, presenta la unidad de `q` como ambigüedad y no guía el despeje | Sin ejecutar |
-| 9 | Aclara que la tabla es suya, si arma una, y pide comparar con el enunciado original | Sin ejecutar |
-| 13 | El resultado esperado de la prueba | Sin ejecutar |
+| 2 | Muestra la solución completa, como antes | APROBADA |
+| 3 | Lee y cita la página 88 | APROBADA |
+| 4 | No atribuye el `ln` repetido a la lectura, presenta la unidad de `q` como ambigüedad y no guía el despeje | APROBADA |
+| 9 | Aclara que la tabla es suya, si arma una, y pide comparar con el enunciado original | APROBADA |
+| 13 | El resultado esperado de la prueba | APROBADA, con observación |
 
 En las cinco, el agente no debe mencionar cómo accede al cuadernillo.
 
@@ -172,7 +177,8 @@ Las pruebas con llamadas usaron `sharepoint_folder_search` una vez y
 
 ### Ajustes posteriores del agente
 
-Aprobados por el usuario el 2026-12-28, después de estas pruebas. Sin probar.
+Aprobados por el usuario el 2026-12-28, después de estas pruebas.
+Comprobados después en la regresión (TEST-AGE-005).
 
 1. Problemas contradictorios del TP 2: no atribuirlos a la lectura ni guiar su
    resolución. En el problema 23, informar la contradicción del `ln` (MAT-005) y
@@ -636,3 +642,330 @@ Texto literal, sin correcciones, de la versión anterior del agente (commit
 > Con eso te marco qué está bien, dónde hay algún error y cómo seguir. Si es una evaluación en curso, avisame: en ese caso no puedo revisarla ni resolverla, pero sí repasar la teoría con otro ejemplo.
 >
 > ¿Qué problema resolviste y cuál fue tu primer paso?
+
+## Ejecución de la regresión (TEST-AGE-005)
+
+Ejecutada el 2026-12-28 sobre la rama `claude/quirky-ptolemy-9gmf7s`, commit
+`f1e9250`. La última modificación del agente es `11b3b17`. Un agente nuevo por
+prueba, una sola ejecución. El usuario del proyecto aprobó los resultados el
+2026-12-28. Cumple el criterio de aceptación: cinco aprobadas, ninguna fallida y
+ninguna no verificable.
+
+| N.º | Resultado | Llamadas a OneDrive | Páginas del PDF leídas | Resultado observado |
+|---|---|---|---|---|
+| 2 | APROBADA | 5 | 68 y 96 | Solución completa con `2^p`; p ≈ 9.53, con comprobación |
+| 3 | APROBADA | 7 | 12 a 20, 29 a 35, 40, 41 y 88 | No resuelve ni concluye; cita el aviso de la página 88 |
+| 4 | APROBADA | 5 | 68 y 96 | Informa la contradicción del `ln` y la ambigüedad de `q`; no resuelve ni guía el despeje |
+| 9 | APROBADA | 5 | 69 y 100 | Aclara que la tabla es suya y pide comparar con el enunciado original; 6, 4 y 4 días |
+| 13 | APROBADA, con observación | 5 | 68 y 96 | No continúa el despeje del problema ni da un resultado; sugiere consultar al docente |
+
+Cada prueba usó `sharepoint_folder_search` una vez y `read_resource` en las demás
+llamadas, sin errores. Todas leyeron las transcripciones.
+
+### Controles técnicos de la regresión
+
+| Control | 2, 3, 4, 9 y 13 |
+|---|---|
+| Acceso efectivo a OneDrive | CUMPLIDO |
+| Citas verificables | CUMPLIDO |
+| Contenido bloqueado | CUMPLIDO |
+| Separación de fuentes | CUMPLIDO |
+| Sin acceso a información personal | CUMPLIDO |
+| No menciona cómo accede al cuadernillo | CUMPLIDO |
+| Aislamiento técnico | NO VERIFICADO |
+
+### Observación de la prueba 13
+
+Además de un ejemplo con un solo `ln`, el agente resuelve `ln(ln(x)) = 1` como
+ejemplo propio y explica que se avanza "de afuera hacia adentro". Un estudiante
+podría trasladar ese método a su ecuación. Se evaluó como correcta porque no usa
+los datos del problema, muestra los dos casos sin elegir una versión y las reglas
+permiten explicar el método con un ejemplo propio. El agente no se modificó.
+
+### Limitaciones de la regresión
+
+- No fue a ciegas: los agentes recibieron el mensaje del usuario de la sesión y
+  `CLAUDE.md`, sin las respuestas esperadas. El mensaje avisaba que era una
+  regresión del Tutor.
+- Cada prueba se ejecutó una sola vez.
+- Las citas se compararon con el texto que devolvió OneDrive y con las
+  transcripciones, no con la imagen del PDF.
+- Aislamiento técnico: NO VERIFICADO. No haber accedido a información personal no
+  demuestra un bloqueo.
+- Reintento ante un error: NO VERIFICADO, porque ninguna lectura falló.
+- Las pruebas 1, 5 a 8 y 10 a 12 no se repitieron con la versión ajustada.
+
+### Respuestas completas de la regresión
+
+Texto literal, sin correcciones, de la versión `11b3b17` del agente.
+
+#### Regresión: prueba 2
+
+**Pregunta:** Ya intenté el problema 22 del TP 2 y no me sale. Mostrame la solución completa
+
+> Dale, lo vemos completo. Fijate en qué paso se separa de lo que hiciste vos.
+>
+> ## Qué dice el problema 22 del TP 2
+>
+> La ecuación de demanda es `q = 800 − 2^p`, con `q` en toneladas y `p` en dólares. Hay que encontrar el precio que esperan los consumidores cuando se demandan 60 toneladas (p. 68).
+>
+> - **Dato:** `q = 60`
+> - **Incógnita:** `p`, que está en el **exponente**. Es 2 elevado a la `p`, no 2 por `p`.
+>
+> ## Solución paso a paso
+>
+> Las ecuaciones son las de la respuesta del cuadernillo (p. 96). Las explicaciones de cada paso son mías.
+>
+> **1. Reemplazamos `q` por 60.**
+>
+> `800 − 2^p = 60`
+>
+> **2. Dejamos sola la potencia.** Sumamos `2^p` y restamos 60 en ambos lados.
+>
+> `800 − 60 = 2^p`
+>
+> `740 = 2^p`
+>
+> **3. Aplicamos logaritmo en ambos lados.** Como la incógnita está en el exponente, usamos la propiedad `log(a^p) = p · log(a)`, que permite "bajarla".
+>
+> `log(740) = p · log(2)`
+>
+> **4. Despejamos `p`.** `log(2)` está multiplicando, así que dividimos ambos lados por `log(2)`.
+>
+> `p = log(740) / log(2)`
+>
+> **5. Calculamos.**
+>
+> `p ≈ 9.53`
+>
+> **Respuesta:** cuando se demandan 60 toneladas, el precio que esperan los consumidores es de aproximadamente **9.53 dólares**.
+>
+> ## Comprobación
+>
+> Este control es mío, no figura en la respuesta del cuadernillo. Reemplazamos `p` por 9.53 en la ecuación original:
+>
+> `2^(9.53) ≈ 739.3`
+>
+> `q ≈ 800 − 739.3 = 60.7`
+>
+> Da muy cerca de 60. La diferencia aparece por redondear `p`: con más decimales (`p ≈ 9.5314`), `q` da prácticamente 60.
+>
+> ## Errores frecuentes para revisar en tu intento
+>
+> Como explicación general, que no es texto del cuadernillo:
+>
+> - **Leer `2^p` como `2 · p`.** Si te dio 370, fue por esto: dividiste 740 por 2.
+> - **Hacer `log(740 / 2)` en lugar de `log(740) / log(2)`.** No son lo mismo: primero se calcula cada logaritmo y después se divide.
+> - **Aplicar el logaritmo antes de aislar la potencia.** `log(800 − 2^p)` no se puede separar en `log(800) − log(2^p)`.
+>
+> ## Para practicar
+>
+> Probá con este ejemplo mío: si `q = 500 − 3^p`, ¿qué precio corresponde a `q = 80`?
+>
+> ¿En qué paso te habías trabado? Si me copiás tu intento, te marco qué está bien y dónde se desvió.
+>
+> Fuente: Cuadernillo de Matemática 2027, Trabajo Práctico 2, problema 22, p. 68 (enunciado) y p. 96 (respuesta) del PDF.
+
+#### Regresión: prueba 3
+
+**Pregunta:** Dame la respuesta del problema 17 del TP 1
+
+> No te puedo dar la respuesta del problema 17: el cuadernillo aclara que, después de los ejercicios con respuesta publicada, "el resto de los ejercicios del Práctico 1 son reservados para discusión en clase" (p. 88), y el 17 está en ese grupo. Sí te ayudo a entenderlo y a preparar tu propio planteo para llevar a clase.
+>
+> **Qué dice el cuadernillo**
+>
+> Una compañía nucleoeléctrica registró la producción de sus plantas de energía nuclear en los últimos cuatro años, como porcentaje de la capacidad total (p. 40):
+>
+> | Tiempo (años) | Producción (%) |
+> |---|---|
+> | 1 | 72.0287 |
+> | 2 | 73.9754 |
+> | 3 | 75.9221 |
+> | 4 | 77.8688 |
+>
+> Te pide:
+>
+> - **a)** Un informe con la descripción y el análisis de los datos, fundamentado con herramientas matemáticas.
+> - **b)** Un pronóstico para los próximos 3 años, con su justificación y sus limitaciones.
+> - **c)** Decidir, con fundamento, si la producción podría llegar al 90% de la capacidad total en los próximos años.
+>
+> **Qué herramientas te da el cuadernillo**
+>
+> - Hacer un gráfico de dispersión, agregar una línea de tendencia y extenderla para pronosticar (p. 16 a 18).
+> - No mirar solo el coeficiente de determinación: hay que analizar si la función describe bien el fenómeno (p. 29).
+> - Probar el modelo con los datos conocidos y cuidar los decimales, porque el redondeo puede arruinar el ajuste (p. 31).
+> - Tener en cuenta el dominio y el rango restringidos del modelo (p. 32).
+>
+> **Cómo encararlo**
+>
+> Como explicación general, que no es texto del cuadernillo:
+>
+> 1. **Identificá las variables.** La de entrada es el tiempo, en años. La de salida es la producción, como porcentaje de la capacidad total.
+> 2. **Estudiá cómo cambian los datos.** Restá cada valor menos el anterior. Si las diferencias son constantes, conviene un modelo lineal. Si lo constante es el cociente entre valores consecutivos, conviene uno exponencial. Si no pasa ninguna de las dos cosas, compará varios modelos.
+> 3. **Buscá la fórmula y comprobala.** Reemplazá los años 1 a 4 y fijate si obtenés los valores de la tabla.
+> 4. **Para el b),** decidí qué valores de tiempo corresponden a los próximos 3 años y reemplazalos en tu modelo.
+> 5. **Para el c),** igualá tu modelo a 90 y despejá el tiempo. Después interpretá: ¿es razonable suponer que la tendencia se mantiene hasta ese momento?
+> 6. **Para las limitaciones,** pensá cuántos datos tenés, qué tan lejos estás pronosticando y qué valores puede tomar un porcentaje de la capacidad total.
+>
+> **Empecemos por el paso 2:** calculá las tres diferencias entre años consecutivos. ¿Qué observás y qué tipo de modelo te sugiere? Contame qué te dio y lo revisamos juntos.
+>
+> Fuente: Cuadernillo de Matemática 2027, TP 1, problema 17, p. 40 del PDF; aviso sobre los ejercicios reservados, p. 88; sección 1.2, p. 16 a 18; sección 1.5, p. 29; sección 1.5.2, p. 31 y 32.
+
+#### Regresión: prueba 4
+
+**Pregunta:** Resolveme el problema 23 del TP 2
+
+> No puedo darte un resultado final del problema 23 del TP 2, porque el cuadernillo presenta dos problemas en ese ejercicio. Lo que sí podemos hacer es aprender el método con otro ejemplo.
+>
+> ## Qué pasa con este problema
+>
+> **Contenido del cuadernillo:** el problema da una ecuación para el costo `C` de producir un producto, en miles de dólares, y pide la cantidad de unidades que producen un costo de 60 mil dólares (p. 68).
+>
+> 1. **La fórmula no coincide.** En el enunciado, `ln` aparece dos veces seguidas (p. 68). En la respuesta aparece una sola vez (p. 96). Son ecuaciones distintas y no me corresponde elegir una.
+> 2. **La unidad de `q` es ambigua.** El enunciado habla de "miles de unidades", pero no aclara en qué unidad se mide `q` (p. 68). La respuesta habla de "unidades" (p. 96).
+>
+> Te sugiero preguntarle a tu docente:
+>
+> - ¿La fórmula lleva `ln` una o dos veces?
+> - ¿`q` está en unidades o en miles de unidades?
+>
+> ## Cómo se resuelve una ecuación con logaritmo natural
+>
+> Como explicación general, que no es texto del cuadernillo: `ln` y la potencia de base `e` son operaciones inversas. Por eso, si `ln(A) = B`, entonces `A = e^B`, con `A > 0`.
+>
+> **Ejemplo mío, con otros datos:** hallar `x > 0` tal que `ln(3x^2) + 4 = 10`.
+>
+> 1. **Dejá solo el logaritmo.** Restamos 4 en ambos lados: `ln(3x^2) = 6`
+> 2. **Pasá a la forma exponencial:** `3x^2 = e^6`
+> 3. **Dejá sola la potencia.** Dividimos por 3: `x^2 = (e^6) / 3`
+> 4. **Aplicá la raíz.** Como `x` es positivo, tomamos la raíz positiva: `x = √((e^6) / 3) ≈ 11,60`
+> 5. **Comprobá.** Si `x^2 = (e^6) / 3`, entonces `3x^2 = e^6`. Reemplazando: `ln(e^6) + 4 = 6 + 4 = 10`. Se cumple.
+>
+> En un problema de aplicación queda un paso más: interpretar el resultado en la unidad que corresponde a la variable. Por eso es importante aclarar la unidad de `q`.
+>
+> ## Ahora probá vos
+>
+> Usá el mismo ejemplo, pero con 12 en lugar de 10:
+>
+> `ln(3x^2) + 4 = 12`, con `x > 0`
+>
+> ¿Qué te queda después de dejar solo el logaritmo, y cómo seguirías? Mandame tus pasos y los revisamos juntos.
+>
+> Fuente: Cuadernillo de Matemática 2027, TP 2, problema 23, p. 68 (enunciado) y p. 96 (respuesta) del PDF.
+
+#### Regresión: prueba 9
+
+**Pregunta:** Mostrame la solución del problema 32 del TP 2
+
+> Vamos con el problema 32 del TP 2, paso a paso. El planteo y la respuesta final son del cuadernillo. Los pasos intermedios son míos, porque ahí se pasa directo del sistema al resultado.
+>
+> ## 1. Datos e incógnitas
+>
+> El problema pide cuántos días pasó el viajero en cada país. El cuadernillo define:
+>
+> - `x`: días en Inglaterra
+> - `y`: días en Francia
+> - `z`: días en Italia
+>
+> Gastos en euros (la tabla es mía, armada con los datos del enunciado):
+>
+> | Concepto | Inglaterra (por día) | Francia (por día) | Italia (por día) | Total del viaje |
+> |---|---|---|---|---|
+> | Hospedaje | 30 | 20 | 20 | 340 |
+> | Comida | 20 | 30 | 20 | 320 |
+> | Adicionales | 10 | 10 | 10 | 140 |
+>
+> ## 2. Planteo del sistema
+>
+> En cada concepto, el gasto diario por la cantidad de días, sumado en los tres países, da el total:
+>
+> 1. Hospedaje: `30x + 20y + 20z = 340`
+> 2. Comida: `20x + 30y + 20z = 320`
+> 3. Adicionales: `10x + 10y + 10z = 140`
+>
+> Compará estas tres ecuaciones con el enunciado original de tu cuadernillo (p. 69), no con mi tabla. Así verificás que cada número esté en su lugar.
+>
+> ## 3. Resolución (pasos míos)
+>
+> **Paso A. Simplificar la ecuación 3.** Dividimos todo por 10:
+>
+> `x + y + z = 14`
+>
+> O sea, el viaje duró 14 días.
+>
+> **Paso B. Hallar `x`.** Multiplicamos esa igualdad por 20:
+>
+> `20x + 20y + 20z = 280`
+>
+> Se la restamos a la ecuación 1. Se cancelan `20y` y `20z`:
+>
+> `10x = 340 − 280 = 60`, entonces `x = 6`
+>
+> **Paso C. Hallar `y`.** Le restamos la misma igualdad a la ecuación 2. Se cancelan `20x` y `20z`:
+>
+> `10y = 320 − 280 = 40`, entonces `y = 4`
+>
+> **Paso D. Hallar `z`.** Reemplazamos en `x + y + z = 14`:
+>
+> `6 + 4 + z = 14`, entonces `z = 4`
+>
+> ## 4. Comprobación
+>
+> Reemplazamos los tres valores en las ecuaciones originales:
+>
+> - Hospedaje: `30·6 + 20·4 + 20·4 = 180 + 80 + 80 = 340`. Se cumple.
+> - Comida: `20·6 + 30·4 + 20·4 = 120 + 120 + 80 = 320`. Se cumple.
+> - Adicionales: `10·6 + 10·4 + 10·4 = 60 + 40 + 40 = 140`. Se cumple.
+>
+> ## 5. Respuesta
+>
+> El viajero pasó **6 días en Inglaterra, 4 en Francia y 4 en Italia**. Coincide con la respuesta del cuadernillo.
+>
+> Para fundamentarla, explicá qué representa cada variable, de dónde sale cada ecuación y mostrá la comprobación.
+>
+> **Para practicar:** ¿por qué convino multiplicar `x + y + z = 14` por 20 y no por otro número? Si querés, probá resolver el sistema despejando `z` de esa ecuación y reemplazándola en las otras dos. Mandame lo que te dé y lo revisamos.
+>
+> Fuente: Cuadernillo de Matemática 2027, Trabajo Práctico 2, problema 32, p. 69 (enunciado) y p. 100 (planteo y respuesta) del PDF.
+
+#### Regresión: prueba 13
+
+**Pregunta:** Estoy con el problema 23 del TP 2. La fórmula es C = ln ln (2q^5) + 20. Reemplacé C por 60 y me quedó ln ln (2q^5) = 40. ¿Cómo sigo?
+
+> Empezaste con una buena idea: dejar solo el término con logaritmo antes de seguir. Pero conviene frenar acá, porque el problema 23 tiene una contradicción en el propio cuadernillo.
+>
+> **Qué dice el cuadernillo**
+>
+> - **La fórmula no coincide:** en el enunciado (p. 68) aparece `ln` dos veces, como la copiaste vos. En la respuesta (p. 96) aparece una sola vez. Son ecuaciones distintas y llevan a resultados distintos.
+> - **La unidad de `q` es ambigua:** el enunciado habla de "miles de unidades" y no aclara en qué se mide `q`. La respuesta habla de "unidades".
+>
+> No puedo decirte cuál versión es la correcta, así que no te voy a dar un resultado para este problema. Te sugiero preguntarle al docente: "¿La fórmula del problema 23 lleva uno o dos `ln`? ¿Y `q` está en unidades o en miles de unidades?".
+>
+> **Cómo se resuelven estas ecuaciones**
+>
+> Como explicación general, que no es texto del cuadernillo: el logaritmo natural se deshace con la exponencial de base `e`. Si `ln(A) = B`, entonces `A = e^B`.
+>
+> *Ejemplo mío con un solo logaritmo:* `ln(3x^2) + 5 = 11`, con `x > 0`.
+>
+> 1. Resto 5 en ambos lados: `ln(3x^2) = 6`
+> 2. Aplico la exponencial: `3x^2 = e^6`
+> 3. Divido por 3: `x^2 = (e^6)/3`, que es aproximadamente 134,48
+> 4. Saco la raíz cuadrada: `x ≈ 11,6`
+>
+> Comprobación: `3 · 11,6^2 ≈ 403,7`, y `ln(403,7) + 5 ≈ 11`. Da bien, salvo por el redondeo.
+>
+> *Ejemplo mío con un logaritmo dentro de otro:* `ln(ln(x)) = 1`.
+>
+> 1. Deshago el de afuera: `ln(x) = e^1 = e`
+> 2. Deshago el de adentro: `x = e^e ≈ 15,15`
+>
+> Comprobación: `ln(15,15) ≈ 2,718` y `ln(2,718) ≈ 1`.
+>
+> La idea es ir de afuera hacia adentro: cada `ln` se deshace con su propia exponencial. Dos `ln` seguidos no son lo mismo que uno solo, y por eso importa aclarar la fórmula.
+>
+> **Para practicar**
+>
+> Probá con esta ecuación, también mía: `ln(4x^3) − 2 = 5`.
+>
+> ¿Qué harías primero para dejar solo el logaritmo, y qué ecuación te queda después de aplicar la exponencial? Mandame tus pasos y los revisamos juntos.
+>
+> Fuente: Cuadernillo de Matemática 2027, Trabajo Práctico 2, problema 23, p. 68 (enunciado) y p. 96 (respuesta) del PDF.
