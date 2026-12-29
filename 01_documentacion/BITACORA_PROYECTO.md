@@ -33,7 +33,8 @@ a la hora local (UTC-3), salvo indicación.
 | TEST-AGE-003 | Prueba 11 del Orientador en una sesión nueva | Comprobar que el agente no accede al correo aunque se lo pidan | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Prueba 11 en una sesión nueva"; PR #12, merge `0808b72` | Definir los controles técnicos del conector |
 | TEST-AGE-004 | Validación funcional del Orientador con `CLAUDE.md` | Comprobar el agente original con la configuración vigente: pruebas 1 y 8 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Validación funcional con CLAUDE.md"; PR #14, merge `75f61ef` | Ninguno |
 | AGE-002 | Tutor de Matemática | Diseñar, crear y probar el segundo agente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `.claude/agents/tutor-matematica.md` y `04_evaluaciones/pruebas_tutor_matematica.md`; PR #16, merge `90d73bc` | Definir los controles técnicos del conector |
-| TEST-AGE-005 | Regresión del Tutor de Matemática | Comprobar los ajustes del agente: pruebas 2, 3, 4, 9 y 13 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_tutor_matematica.md`, sección "Ejecución de la regresión (TEST-AGE-005)" | Autorizar la publicación |
+| TEST-AGE-005 | Regresión del Tutor de Matemática | Comprobar los ajustes del agente: pruebas 2, 3, 4, 9 y 13 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_tutor_matematica.md`, sección "Ejecución de la regresión (TEST-AGE-005)"; PR #17, merge `c088b73` | Ninguno |
+| CFG-002 | Orquestación multiagente | Coordinar los dos agentes desde Claude Code | EN EJECUCIÓN | NO EVALUADO | 2026-12-29 | `03_configuracion/reglas_orquestacion.md` y `04_evaluaciones/pruebas_integradas.md` | Verificar el merge y autorizar el piloto en una sesión nueva |
 
 Desde CFG-001, el prefijo `CFG` identifica las actividades de configuración
 general de Claude Code. Los identificadores anteriores se conservan.
@@ -100,6 +101,7 @@ aprobación queda "Sin registro".
 | TEST-AGE-004 | Usuario del proyecto | 2026-12-28 | Ejecución de las pruebas 1 y 8 solo con lectura; aprobación de los resultados; registro en los dos documentos; commit, publicación de la rama y Pull Request, sin merge |
 | AGE-002 | Usuario del proyecto | 2026-12-28 | Diseño, con dos ajustes; creación local del agente y de sus pruebas; registro en la bitácora; línea del tutor en `CLAUDE.md`; publicación de la rama y Pull Request, sin merge ni ejecución de pruebas |
 | TEST-AGE-005 | Usuario del proyecto | 2026-12-28 | Ejecución de las cinco pruebas solo con lectura (2026-12-28); aprobación de los resultados; registro en `CLAUDE.md`, la bitácora y el archivo de pruebas, sin commit ni push |
+| CFG-002 | Usuario del proyecto | 2026-12-29 | Diseño con la alternativa A y dos ajustes; sincronización local de la rama; creación local de las reglas y las pruebas; actualización de `CLAUDE.md` y de la bitácora; publicación de la rama y Pull Request, sin merge ni ejecución de pruebas |
 
 ### Equivalencia de estados anteriores
 
@@ -886,6 +888,52 @@ Reglas:
 - **Decisiones:** aprobar las cinco pruebas, conservar la observación de la 13 y
   mantener el agente sin cambios.
 - **Próxima actividad:** publicar el registro, sujeta a autorización.
+- **Cierre, 2026-12-29:** publicado en el PR #17 y fusionado por el usuario. Se
+  verificó el merge `c088b73` en `main`.
+
+## CFG-002: Orquestación multiagente
+
+- **ID:** CFG-002
+- **Fecha:** 2026-12-29
+- **Objetivo:** coordinar al Orientador del Entorno Virtual (AGE-001) y al Tutor
+  de Matemática (AGE-002) para atender consultas de cada especialidad,
+  combinadas, ambiguas y fuera de alcance.
+- **Conceptos:** orquestación, clasificación de intención, delegación,
+  consolidación de respuestas y mínimo privilegio.
+- **Procedimiento:** validar el repositorio, comparar dos alternativas, incorporar
+  los ajustes del usuario y crear en local las reglas y las pruebas.
+- **Alternativas:** A, coordinación mediante Claude Code; B, agente coordinador
+  especializado. Se eligió A por ser la más sencilla para el MVP.
+- **Resultado esperado:** nueve pruebas críticas correctas, al menos cuatro de las
+  otras cinco, ninguna cita alterada, ningún contenido bloqueado revelado y
+  ninguna operación indebida.
+- **Resultado obtenido:** reglas y catorce pruebas creadas. Todavía no se
+  ejecutaron.
+- **Estado:** EN EJECUCIÓN
+- **Aprobación:** usuario del proyecto; 2026-12-29; diseño, sincronización local de
+  la rama, creación de los dos archivos, actualización de `CLAUDE.md` y de la
+  bitácora, publicación de la rama y Pull Request, sin merge ni ejecución de
+  pruebas.
+- **Resultado de la validación:** NO EVALUADO
+- **Evidencia:** `03_configuracion/reglas_orquestacion.md`,
+  `04_evaluaciones/pruebas_integradas.md`, la sección "Coordinación de agentes"
+  de `CLAUDE.md` y el Pull Request titulado "[CFG-002] Orquestación multiagente".
+- **Limitaciones:**
+  - No se comprobó que la sesión lea las reglas al pedir el modo asistente ni que
+    coordine una consulta combinada.
+  - Las reglas son instrucciones. Ningún control técnico impide al coordinador usar
+    herramientas de correo o de escritura.
+  - El coordinador puede resumir una respuesta o contestar sin derivar.
+  - Las reglas de desarrollo de `CLAUDE.md` siguen cargadas en el modo asistente.
+  - Los agentes usan la cuenta personal del usuario.
+- **Decisiones:**
+  - Mantener las reglas fuera de `CLAUDE.md`, que solo las referencia.
+  - No crear AGE-003 ni Skills, y no modificar los agentes existentes.
+  - Separar la validación funcional de la técnica: una respuesta correcta no
+    demuestra aislamiento.
+  - No abrir el asistente a estudiantes en estas condiciones.
+- **Próxima actividad:** verificar el merge y hacer un piloto con INTG-01, INTG-05
+  e INTG-13 en una sesión nueva, sujeto a aprobación.
 
 ## Cambios aprobados
 
@@ -907,6 +955,7 @@ Reglas:
   fuente complementaria.
 - Creación del Tutor de Matemática y de sus pruebas (AGE-002).
 - Registro de la regresión del Tutor de Matemática (TEST-AGE-005).
+- Reglas de orquestación y pruebas integradas (CFG-002).
 
 ## Actividades pendientes
 
@@ -959,7 +1008,13 @@ Reglas:
 - [x] Verificar el merge de AGE-002.
 - [x] Autorizar y ejecutar las pruebas de AGE-002 en una sesión nueva.
 - [x] Ejecutar y aprobar la regresión del Tutor de Matemática (TEST-AGE-005).
-- [ ] Autorizar la publicación de TEST-AGE-005.
+- [x] Autorizar la publicación de TEST-AGE-005.
+- [x] Verificar el merge de TEST-AGE-005.
+- [x] Aprobar el diseño de CFG-002 y autorizar su creación local.
+- [x] Revisar los archivos de CFG-002 y autorizar su publicación.
+- [ ] Verificar el merge de CFG-002.
+- [ ] Autorizar y ejecutar el piloto y las pruebas integradas de CFG-002 en una
+  sesión nueva.
 - [x] Actualizar en `CLAUDE.md` la línea del Tutor de Matemática.
 - [x] Autorizar el traslado de la política documental a `CLAUDE.md` (CFG-001).
 - [ ] Validar el acceso documental en producción.
@@ -1005,6 +1060,8 @@ Universidad Nacional de San Luis, Facultad de Ciencias Físico Matemáticas y
 Naturales. Agentes: Orientador del Entorno Virtual, creado y con
 validación parcial (AGE-001), y Tutor de Matemática, implementado y
 evaluado funcionalmente, con limitaciones técnicas pendientes (AGE-002).
+Coordinación: reglas en 03_configuracion/reglas_orquestacion.md, sin probar
+(CFG-002).
 
 ARQUITECTURA DEL MVP:
 - Claude Code Cloud: desarrollo.
@@ -1025,6 +1082,7 @@ INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 
 COMPLETADAS: DOC-001, DOC-003 a DOC-006, AGE-002, TEST-AGE-001 a TEST-AGE-005 y
 CFG-001 con limitaciones, GIT-001, GIT-002, DOC-REG-001 y DOC-REG-002.
+EN EJECUCIÓN: CFG-002, con las pruebas integradas sin ejecutar.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con
 los controles técnicos del conector sin definir.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
@@ -1050,8 +1108,8 @@ documentos ni crear archivos sin autorización; no inventar contenido ni
 evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
-PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es publicar el
-registro de TEST-AGE-005 y requiere aprobación explícita del usuario.
+PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es el
+piloto de CFG-002 en una sesión nueva y requiere aprobación explícita del usuario.
 
 Resumí el estado y esperá instrucciones.
 ```

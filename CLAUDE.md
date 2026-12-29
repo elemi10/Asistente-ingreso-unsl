@@ -62,6 +62,12 @@ secciones 12 (DOC-006) y 11.
 Las reglas de cada agente van en su archivo, no acá. Sus pruebas están en
 `04_evaluaciones/`.
 
+## Coordinación de agentes
+
+Solo si el usuario pide el **modo asistente**, la sesión principal lee y aplica
+`03_configuracion/reglas_orquestacion.md`. Fuera de ese modo, trabajá como sesión
+de desarrollo. Los agentes no usan ese archivo.
+
 ## Evaluación y validación
 
 - Las pruebas funcionales de los agentes deberán realizarse, cuando
