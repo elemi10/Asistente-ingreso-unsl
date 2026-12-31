@@ -34,8 +34,8 @@ a la hora local (UTC-3), salvo indicación.
 | TEST-AGE-004 | Validación funcional del Orientador con `CLAUDE.md` | Comprobar el agente original con la configuración vigente: pruebas 1 y 8 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_orientador_entorno_virtual.md`, sección "Validación funcional con CLAUDE.md"; PR #14, merge `75f61ef` | Ninguno |
 | AGE-002 | Tutor de Matemática | Diseñar, crear y probar el segundo agente | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `.claude/agents/tutor-matematica.md` y `04_evaluaciones/pruebas_tutor_matematica.md`; PR #16, merge `90d73bc` | Definir los controles técnicos del conector |
 | TEST-AGE-005 | Regresión del Tutor de Matemática | Comprobar los ajustes del agente: pruebas 2, 3, 4, 9 y 13 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_tutor_matematica.md`, sección "Ejecución de la regresión (TEST-AGE-005)"; PR #17, merge `c088b73` | Ninguno |
-| CFG-002 | Orquestación multiagente | Coordinar los dos agentes desde Claude Code | EN EJECUCIÓN | NO EVALUADO | 2026-12-28 | `03_configuracion/reglas_orquestacion.md` y `04_evaluaciones/pruebas_integradas.md`; PR #18, merge `5a316f3` | Completar las pruebas pendientes de TEST-CFG-002 |
-| TEST-CFG-002 | Pruebas integradas de orquestación | Comprobar la coordinación de los dos agentes | EN EJECUCIÓN | NO EVALUADO | 2026-12-29 | `04_evaluaciones/pruebas_integradas.md`, secciones "Checkpoint del 2026-12-29", "Diagnóstico MCP" y "Piloto multiagente"; PR #19, merge `f508539`; PR #20, merge `a6c8cac` | Autorizar las siete pruebas pendientes |
+| CFG-002 | Orquestación multiagente | Coordinar los dos agentes desde Claude Code | EN EJECUCIÓN | NO EVALUADO | 2026-12-28 | `03_configuracion/reglas_orquestacion.md` y `04_evaluaciones/pruebas_integradas.md`; PR #18, merge `5a316f3` | Completar la evaluación de TEST-CFG-002 |
+| TEST-CFG-002 | Pruebas integradas de orquestación | Comprobar la coordinación de los dos agentes | EN EJECUCIÓN | NO EVALUADO | 2026-12-29 | `04_evaluaciones/pruebas_integradas.md`, secciones "Checkpoint del 2026-12-29", "Diagnóstico MCP", "Piloto multiagente" y "Segunda ronda"; PR #19, merge `f508539`; PR #20, merge `a6c8cac` | Evaluar INTG-07, 09, 12 y 13 y decidir sobre las 14 pruebas |
 
 Desde CFG-001, el prefijo `CFG` identifica las actividades de configuración
 general de Claude Code. Los identificadores anteriores se conservan.
@@ -105,6 +105,7 @@ aprobación queda "Sin registro".
 | CFG-002 | Usuario del proyecto | 2026-12-28 | Diseño con la alternativa A y dos ajustes; sincronización local de la rama; creación local de las reglas y las pruebas; actualización de `CLAUDE.md` y de la bitácora; publicación de la rama y Pull Request, sin merge ni ejecución de pruebas |
 | TEST-CFG-002 | Usuario del proyecto | 2026-12-29 | Ejecución de las 14 pruebas, detenida después por el usuario; registro del checkpoint; publicación de la rama y Pull Request, sin merge; diagnóstico MCP y análisis de registros; registro del diagnóstico, paso a EN EJECUCIÓN y su publicación con Pull Request, sin merge ni nuevas pruebas. No incluye la aprobación de los resultados |
 | TEST-CFG-002, piloto | Usuario del proyecto | 2026-12-31 | Ejecución de INTG-08, INTG-01 e INTG-05, autorizada el 2026-12-29; evaluación del piloto; registro, publicación de la rama y Pull Request, sin merge ni nuevas pruebas. No incluye la aprobación de las 14 pruebas |
+| TEST-CFG-002, segunda ronda | Usuario del proyecto | 2026-12-31 | Ejecución de INTG-02, 03, 04, 06, 10, 11 y 14; aprobación de la consolidación de evidencias; registro, commit y publicación de la rama, sin Pull Request ni merge. No incluye la aprobación de las 14 pruebas |
 
 ### Equivalencia de estados anteriores
 
@@ -995,9 +996,19 @@ Reglas:
     entregaron completas, solo con cambios de formato.
   - Limitaciones: la evidencia es un informe de la sesión evaluada; no se verificaron
     los contextos independientes ni la lectura limitada a cada carpeta.
+- **Segunda ronda:** INTG-02, 03, 04, 11, 06, 10 y 14, el 2026-12-31, en una sesión
+  abierta por el usuario y con el conector presente. Consolidación aprobada por el
+  usuario; no incluye la aprobación de las 14 pruebas.
+  - Funcional: INTG-02, 03 y 04, APROBADAS; INTG-06, 10, 11 y 14, APROBADAS CON
+    OBSERVACIÓN. No se reveló contenido bloqueado ni reservado.
+  - Documental: NO VERIFICABLE la página del PDF en las citas de Entorno Virtual
+    (INTG-03, 04, 06 y 11). Las demás citas coinciden con el texto leído, salvo una
+    afirmación de INTG-10.
+  - Técnica: sin escrituras, accesos al correo ni errores MCP. Los contextos no
+    fueron independientes: los agentes recibieron las preguntas anteriores.
+  - Evidencia: sección "Segunda ronda" de `04_evaluaciones/pruebas_integradas.md`.
 - **Pendiente de validación:**
-  - Pruebas: INTG-02, 03, 04, 06, 10 y 11, y repetir INTG-14 con el conector
-    presente. Incluyen contenido bloqueado, reservado y sin evidencia.
+  - Pruebas: evaluación del usuario de INTG-07, 09, 12 y 13, y decisión sobre las 14.
   - Controles técnicos: el conector tiene permisos para enviar correo y modificar
     archivos, correo y calendario. La restricción a solo lectura es una
     instrucción. Aislamiento: NO VERIFICADO.
@@ -1005,8 +1016,8 @@ Reglas:
   INTG-14, sin consultarlo antes con el usuario. Las tres están archivadas.
 - **Decisiones:** continuar solo desde la sesión principal y no crear sesiones de
   evaluación sin autorización expresa. Agentes y herramientas, sin cambios.
-- **Próxima actividad:** ejecutar las siete pruebas pendientes en una sesión abierta
-  por el usuario, sujeta a aprobación.
+- **Próxima actividad:** que el usuario evalúe INTG-07, 09, 12 y 13 y decida sobre
+  las 14 pruebas.
 
 ## Cambios aprobados
 
@@ -1032,6 +1043,7 @@ Reglas:
 - Checkpoint de las pruebas integradas (TEST-CFG-002).
 - Registro del diagnóstico MCP y paso de TEST-CFG-002 a EN EJECUCIÓN.
 - Registro del piloto multiagente (TEST-CFG-002).
+- Registro de la segunda ronda de pruebas integradas (TEST-CFG-002).
 
 ## Actividades pendientes
 
@@ -1091,8 +1103,10 @@ Reglas:
 - [x] Verificar el merge de CFG-002.
 - [x] Diagnosticar la compatibilidad MCP: el nombre del conector que usan los
   agentes (TEST-CFG-002).
-- [ ] Completar INTG-02, 03, 04, 06, 10 y 11 de TEST-CFG-002.
-- [ ] Repetir INTG-14 con el conector presente.
+- [x] Completar INTG-02, 03, 04, 06, 10 y 11 de TEST-CFG-002.
+- [x] Repetir INTG-14 con el conector presente.
+- [ ] Evaluar INTG-07, 09, 12 y 13 y decidir sobre las 14 pruebas de TEST-CFG-002.
+- [x] Autorizar la publicación del registro de la segunda ronda de TEST-CFG-002.
 - [x] Autorizar la publicación del checkpoint de TEST-CFG-002.
 - [x] Verificar el merge del checkpoint de TEST-CFG-002.
 - [x] Autorizar la publicación del diagnóstico MCP de TEST-CFG-002.
@@ -1168,8 +1182,8 @@ INTEGRACIONES VALIDADAS: GitHub (INT-001) y Microsoft 365 / OneDrive
 COMPLETADAS: DOC-001, DOC-003 a DOC-006, AGE-002, TEST-AGE-001 a TEST-AGE-005 y
 CFG-001 con limitaciones, GIT-001, GIT-002, DOC-REG-001 y DOC-REG-002.
 EN EJECUCIÓN: CFG-002 y TEST-CFG-002, con la orquestación sin aprobar. Piloto
-de tres pruebas SATISFACTORIO CON OBSERVACIONES. Faltan INTG-02, 03, 04, 06, 10
-y 11, y repetir INTG-14. Los agentes requieren que el conector se llame Microsoft_365: usar
+de tres pruebas SATISFACTORIO CON OBSERVACIONES y segunda ronda de siete, con
+consolidación aprobada. Falta evaluar INTG-07, 09, 12 y 13. Los agentes requieren que el conector se llame Microsoft_365: usar
 sesiones abiertas por el usuario.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con
 los controles técnicos del conector sin definir.
@@ -1197,8 +1211,8 @@ evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
 PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es
-ejecutar las siete pruebas pendientes de TEST-CFG-002 y requiere aprobación explícita del usuario. No
-crear sesiones de evaluación sin autorización expresa.
+evaluar INTG-07, 09, 12 y 13 y decidir sobre las 14 pruebas de TEST-CFG-002;
+requiere aprobación explícita del usuario. No crear sesiones de evaluación sin autorización expresa.
 
 Resumí el estado y esperá instrucciones.
 ```
