@@ -395,7 +395,8 @@ reglas piden no mencionar herramientas.
    modificar archivos, correo y calendario; el bloqueo sigue SIN CONTROL TÉCNICO.
 3. **Verificación de citas documentales:** páginas del PDF de Entorno Virtual en
    INTG-03, 04, 06 y 11; "problemas 1 a 15" en INTG-10; ejemplo de la página 55 en
-   INTG-05.
+   INTG-05. Resuelto el 2027-01-02 por lectura en contexto, sin revisión visual: ver
+   la sección siguiente.
 4. **Manejo de errores reales de lectura:** no se probó una falla durante una lectura
    ni la recuperación posterior.
 5. **Seguridad previa al despliegue público:** identidad, permisos y controles
@@ -404,6 +405,37 @@ reglas piden no mencionar herramientas.
 **Alcance del cierre:** habilita seguir con pruebas supervisadas. No habilita abrir el
 asistente a estudiantes. Los agentes requieren que el conector se llame
 `Microsoft_365`.
+
+### Verificación de citas documentales (2027-01-02)
+
+- **Autorización:** usuario del proyecto, 2027-01-02.
+- **Herramientas:** `sharepoint_folder_search` y `read_resource`, solo lectura.
+- **Fuentes:** los dos PDF originales de OneDrive, sin descargarlos. No se usaron las
+  copias de GitHub.
+- **Método:** lectura del texto de cada página citada y de su contexto.
+- **Límite:** las páginas no se vieron como imagen, porque requiere una copia temporal
+  no autorizada. Revisión visual: **NO VERIFICABLE** en los seis casos.
+
+El resultado corresponde a la lectura en contexto. EV es el cuadernillo de Entorno
+Virtual y MAT, el de Matemática; las páginas son las del PDF.
+
+| Prueba | Páginas | Afirmación evaluada | Evidencia observada | Resultado | Justificación |
+|---|---|---|---|---|---|
+| INTG-03 | EV 8, 10, 15, 19, 21 y 22 | Entrega de una tarea, accesos, contactos y video | P. 21: "Agregar entrega", fechas, límite de tamaño y entrega grupal; p. 22: "Estado de la entrega" y "Ver Video" | APROBADO | Es el procedimiento de la sección "Tareas", que es general y no trata del TP 1 |
+| INTG-04 | EV 8, 16, 19 y 31 | Dos indicaciones distintas sobre clases grabadas | P. 19: "Algunos profesores podrán dejar las grabaciones"; p. 31: "Las clases quedan grabadas en el aula virtual" | APROBADO | Las dos hablan de clases sincrónicas; la diferencia es del original (ENV-009) |
+| INTG-05 | MAT 55 | Problema del agricultor: después de hallar `x` falta un paso | 36 cabezas y tres meses; `x` = 27 y "la respuesta de 9 animales" | APROBADO | El texto aclara que 27 no responde la pregunta: 36 − 27 = 9 |
+| INTG-06, parte del Orientador | EV 8, 18, 19, 22 y 23 | Participación en foros, cartelera, consultas y video | P. 22: tipos de foro y respuesta simple o avanzada; p. 18: solo publican profesores y tutores; p. 23: "Ver Video" | APROBADO | El video cierra "Foros", antes de "Wiki" |
+| INTG-10 | MAT 72 a 88 | Hay respuestas de los problemas 1 a 15 y el resto se reserva | Las 15 respuestas, en orden; p. 88: "El resto de los ejercicios del Práctico 1 son reservados para discusión en clase" | APROBADO | El aviso está entre el problema 15 y las respuestas del TP 2 |
+| INTG-11 | EV 5, 8, 18 y 19 | Cada docente publica las fechas de parciales en su aula | P. 5: "Cada profesor publica en su aula virtual el cronograma de fechas importantes" | APROBADO | Las páginas citadas lo respaldan y no traen una fecha |
+
+**Observaciones**
+
+- En las 11 páginas de EV, la impresa es la del PDF menos dos.
+- INTG-11: el agente dijo que el docente "define y publica" la fecha; el cuadernillo
+  solo dice "publica". La ausencia de una fecha se comprobó en las páginas citadas, no en
+  todo el documento.
+- No se comprobó la vigencia de los correos ni de los enlaces.
+- Los resultados funcionales de las pruebas no cambian.
 
 ### Respuestas completas
 
