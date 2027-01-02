@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "mcp__*__outlook_*",
+      "mcp__*__search_people",
+      "mcp__Microsoft_365__get_me",
+      "mcp__*__sharepoint_search",
+      "mcp__*__sharepoint_copy_item",
+      "mcp__*__sharepoint_create_folder",
+      "mcp__*__sharepoint_delete_item",
+      "mcp__*__sharepoint_move_item",
+      "mcp__*__sharepoint_rename_item",
+      "mcp__*__sharepoint_update_file",
+      "mcp__*__sharepoint_upload_file",
+      "ReadMcpResourceTool",
+      "ReadMcpResourceDirTool",
+      "mcp__Microsoft_365__read_resource(uri:mail:*)",
+      "mcp__Microsoft_365__read_resource(uri:calendar:*)",
+      "mcp__Microsoft_365__read_resource(uri:drive:*)"
+    ]
+  }
+}
