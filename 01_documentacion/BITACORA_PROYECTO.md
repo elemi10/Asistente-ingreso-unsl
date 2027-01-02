@@ -36,10 +36,13 @@ a la hora local (UTC-3), salvo indicación.
 | TEST-AGE-005 | Regresión del Tutor de Matemática | Comprobar los ajustes del agente: pruebas 2, 3, 4, 9 y 13 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_tutor_matematica.md`, sección "Ejecución de la regresión (TEST-AGE-005)"; PR #17, merge `c088b73` | Ninguno |
 | CFG-002 | Orquestación multiagente | Coordinar los dos agentes desde Claude Code | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `03_configuracion/reglas_orquestacion.md` y `04_evaluaciones/pruebas_integradas.md`; PR #18, merge `5a316f3` | Definir los controles técnicos del conector |
 | TEST-CFG-002 | Pruebas integradas de orquestación | Comprobar la coordinación de los dos agentes | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-29 | `04_evaluaciones/pruebas_integradas.md`, secciones "Checkpoint del 2026-12-29", "Diagnóstico MCP", "Piloto multiagente", "Segunda ronda" y "Evaluación final"; PR #19, merge `f508539`; PR #20, merge `a6c8cac`; PR #21, merge `96c8d36`; PR #22, merge `089129b` | Resolver los cinco pendientes del cierre |
-| CFG-003 | Controles técnicos del conector Microsoft 365 | Restringir correo, calendario y escritura mediante defensa por capas | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2027-01-02 | `.claude/settings.json` y `04_evaluaciones/pruebas_seguridad_cfg003.md`; PR #24, merge `d387ef0` | Resolver los pendientes de seguridad antes de producción |
+| CFG-003 | Controles técnicos del conector Microsoft 365 | Restringir correo, calendario y escritura mediante defensa por capas | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2027-01-02 | `.claude/settings.json` y `04_evaluaciones/pruebas_seguridad_cfg003.md`; PR #24, merge `d387ef0`; PR #25, merge `c8f112b` | Resolver los pendientes de seguridad antes de producción |
+| ARQ-001 | Arquitectura del servicio independiente | Formalizar cómo pasar del prototipo a un servicio propio, con WhatsApp como fase futura | EN EJECUCIÓN | NO EVALUADO | 2027-01-02 | `ARQ-001_ARQUITECTURA.md` | Revisión del usuario |
 
 Desde CFG-001, el prefijo `CFG` identifica las actividades de configuración
 general de Claude Code. Los identificadores anteriores se conservan.
+
+Desde ARQ-001, el prefijo `ARQ` identifica las actividades de arquitectura.
 
 INT-001 e INT-003 fueron informadas como completadas por el usuario. No tienen
 registro propio; la evidencia indicada demuestra que las integraciones
@@ -110,6 +113,8 @@ aprobación queda "Sin registro".
 | CFG-002 y TEST-CFG-002, cierre | Usuario del proyecto | 2026-12-31 | Evaluación funcional de INTG-07, 09, 12 y 13; cierre funcional como COMPLETADO CON LIMITACIONES, con resultado SATISFACTORIO CON OBSERVACIONES; registro, publicación de la rama y Pull Request, sin merge ni nuevas pruebas. INTG-12, solo por el manejo funcional de la falla |
 | CFG-003 | Usuario del proyecto | 2027-01-02 | Diseño ajustado; creación local de `.claude/settings.json` con reglas permanentes y actualización de la bitácora; publicación de la rama y Pull Request, sin merge ni pruebas. No incluye cambios en agentes, OneDrive ni permisos del conector |
 | CFG-003, comprobaciones y cierre | Usuario del proyecto | 2027-01-02 | Ejecución de SEG-01, SEG-02, SEG-04 y SEG-05; cierre como COMPLETADO CON LIMITACIONES, con resultado SATISFACTORIO CON OBSERVACIONES; registro, publicación de la rama y Pull Request, sin merge. No incluye SEG-03 ni habilita el sistema para estudiantes |
+| TEST-CFG-002, citas documentales | Usuario del proyecto | 2027-01-02 | Verificación de las citas pendientes contra los PDF originales, sin descargarlos; registro local y publicación junto con ARQ-001 |
+| ARQ-001 | Usuario del proyecto | 2027-01-02 | Creación local de `ARQ-001_ARQUITECTURA.md` y actualización de `pruebas_integradas.md` y de la bitácora. Después, publicación de la rama y Pull Request como propuesta para revisión, sin merge. No aprueba la arquitectura ni sus decisiones; no incluye DEV-001 ni cambios en agentes, reglas o `CLAUDE.md` |
 
 ### Equivalencia de estados anteriores
 
@@ -1119,6 +1124,36 @@ Reglas:
 - **Próxima actividad:** resolver los pendientes de seguridad antes de producción,
   sujeta a aprobación.
 
+## ARQ-001: Arquitectura del servicio independiente
+
+- **ID:** ARQ-001
+- **Fecha:** 2027-01-02
+- **Objetivo:** formalizar la arquitectura para pasar del prototipo de Claude Code a un
+  servicio independiente, preparado para una futura integración con WhatsApp.
+- **Conceptos:** arquitectura multiagente, separación entre modelo y código, mínimo
+  privilegio, control de citas y observabilidad.
+- **Procedimiento:** verificar las citas pendientes de TEST-CFG-002; proponer un índice;
+  redactar el documento con enlaces a las reglas y pruebas vigentes, sin copiarlas.
+- **Resultado esperado:** documento con requisitos, diagramas, responsabilidades,
+  riesgos, criterios y fases, aprobado por el usuario.
+- **Resultado obtenido:** documento creado en local, con 19 secciones y cinco diagramas.
+  Falta la revisión del usuario.
+- **Estado:** EN EJECUCIÓN
+- **Aprobación:** usuario del proyecto; 2027-01-02; creación local del documento y
+  actualización de los registros; publicación como propuesta para revisión, sin merge.
+  No autoriza la implementación.
+- **Resultado de la validación:** NO EVALUADO
+- **Evidencia:** `ARQ-001_ARQUITECTURA.md` y `04_evaluaciones/pruebas_integradas.md`,
+  sección "Verificación de citas documentales".
+- **Limitaciones:**
+  - Nada de lo propuesto está construido ni probado.
+  - El pedido llegó cortado en el punto 9 del contenido obligatorio. Las secciones 10 a
+    19 siguen el índice presentado antes al usuario.
+  - Los costos son supuestos. Los datos de WhatsApp provienen de fuentes secundarias.
+  - Los aspectos legales requieren una consulta profesional.
+- **Decisiones:** ninguna de las nueve decisiones de la sección 19 está tomada.
+- **Próxima actividad:** revisión del usuario. DEV-001 requiere autorización propia.
+
 ## Cambios aprobados
 
 - Creación de esta bitácora y de `VALIDACIONES_TECNICAS.md`.
@@ -1147,6 +1182,7 @@ Reglas:
 - Cierre funcional de CFG-002 y TEST-CFG-002.
 - Reglas de permisos para el conector de Microsoft 365 (CFG-003).
 - Cierre con limitaciones de CFG-003.
+- Creación local de la propuesta de arquitectura (ARQ-001).
 
 ## Actividades pendientes
 
@@ -1211,7 +1247,10 @@ Reglas:
 - [x] Evaluar INTG-07, 09, 12 y 13 y decidir sobre las 14 pruebas de TEST-CFG-002.
 - [ ] Verificar el aislamiento técnico de herramientas (TEST-CFG-002).
 - [ ] Verificar y limitar los permisos efectivos de Microsoft 365 (TEST-CFG-002).
-- [ ] Verificar las citas documentales pendientes (TEST-CFG-002).
+- [x] Verificar las citas documentales pendientes por lectura en contexto
+  (TEST-CFG-002).
+- [ ] Decidir si esas citas requieren además una revisión visual, con copia temporal de
+  los PDF (TEST-CFG-002).
 - [ ] Probar el manejo de errores reales de lectura (TEST-CFG-002).
 - [ ] Definir la seguridad previa al despliegue público (TEST-CFG-002).
 - [x] Autorizar la publicación del cierre de CFG-002 y TEST-CFG-002.
@@ -1221,7 +1260,12 @@ Reglas:
 - [x] Verificar el merge de CFG-003 (PR #24, `d387ef0`).
 - [x] Autorizar y ejecutar SEG-01, SEG-02, SEG-04 y SEG-05 (CFG-003).
 - [x] Autorizar la publicación del cierre de CFG-003.
-- [ ] Verificar el merge del cierre de CFG-003.
+- [x] Verificar el merge del cierre de CFG-003 (PR #25, `c8f112b`).
+- [x] Autorizar la creación local de ARQ-001.
+- [ ] Revisar y aprobar ARQ-001.
+- [x] Autorizar la publicación de ARQ-001 como propuesta.
+- [ ] Verificar el merge de la propuesta de ARQ-001.
+- [ ] Resolver las decisiones de la sección 19 de ARQ-001.
 - [ ] Ejecutar SEG-03: rechazo por parámetro en `read_resource` (CFG-003).
 - [ ] Resolver el aislamiento documental de `read_resource` (CFG-003).
 - [ ] Definir el tratamiento de otros conectores con escritura (CFG-003).
@@ -1305,12 +1349,13 @@ COMPLETADAS: DOC-001, DOC-003 a DOC-006, AGE-002, TEST-AGE-001 a TEST-AGE-005,
 CFG-001, CFG-002 y TEST-CFG-002 con limitaciones, GIT-001, GIT-002, DOC-REG-001 y DOC-REG-002.
 ORQUESTACIÓN: aprobada en lo funcional para pruebas supervisadas, no para
 estudiantes. Pendientes: aislamiento técnico de herramientas, permisos efectivos
-de Microsoft 365, verificación de citas documentales, manejo de errores reales de
-lectura y seguridad previa al despliegue público. Los agentes requieren que el
+de Microsoft 365, revisión visual de las citas (ya leídas en contexto), manejo de
+errores reales de lectura y seguridad previa al despliegue público. Los agentes requieren que el
 conector se llame Microsoft_365: usar sesiones abiertas por el usuario.
 CONTROLES TÉCNICOS: CFG-003, completado con limitaciones y solo para Claude Code.
 Pendientes: SEG-03, aislamiento documental de read_resource, permisos efectivos de
 Microsoft 365, otros conectores y restricciones para producción.
+ARQUITECTURA PROPUESTA: ARQ-001, en revisión. Nada está implementado.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con
 los controles técnicos del conector sin definir.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
@@ -1337,7 +1382,7 @@ evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
 PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es
-resolver los pendientes de seguridad de CFG-003; requiere aprobación
+revisar ARQ-001 y sus decisiones pendientes; DEV-001 requiere aprobación
 explícita del usuario. No crear sesiones de evaluación sin autorización expresa.
 
 Resumí el estado y esperá instrucciones.
