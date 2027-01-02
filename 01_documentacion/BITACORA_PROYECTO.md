@@ -36,6 +36,7 @@ a la hora local (UTC-3), salvo indicación.
 | TEST-AGE-005 | Regresión del Tutor de Matemática | Comprobar los ajustes del agente: pruebas 2, 3, 4, 9 y 13 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_tutor_matematica.md`, sección "Ejecución de la regresión (TEST-AGE-005)"; PR #17, merge `c088b73` | Ninguno |
 | CFG-002 | Orquestación multiagente | Coordinar los dos agentes desde Claude Code | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `03_configuracion/reglas_orquestacion.md` y `04_evaluaciones/pruebas_integradas.md`; PR #18, merge `5a316f3` | Definir los controles técnicos del conector |
 | TEST-CFG-002 | Pruebas integradas de orquestación | Comprobar la coordinación de los dos agentes | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-29 | `04_evaluaciones/pruebas_integradas.md`, secciones "Checkpoint del 2026-12-29", "Diagnóstico MCP", "Piloto multiagente", "Segunda ronda" y "Evaluación final"; PR #19, merge `f508539`; PR #20, merge `a6c8cac`; PR #21, merge `96c8d36`; PR #22, merge `089129b` | Resolver los cinco pendientes del cierre |
+| CFG-003 | Controles técnicos del conector Microsoft 365 | Restringir correo, calendario y escritura mediante defensa por capas | EN EJECUCIÓN | NO EVALUADO | 2027-01-02 | `.claude/settings.json`; reglas sin probar | Autorizar las pruebas de seguridad |
 
 Desde CFG-001, el prefijo `CFG` identifica las actividades de configuración
 general de Claude Code. Los identificadores anteriores se conservan.
@@ -107,6 +108,7 @@ aprobación queda "Sin registro".
 | TEST-CFG-002, piloto | Usuario del proyecto | 2026-12-31 | Ejecución de INTG-08, INTG-01 e INTG-05, autorizada el 2026-12-29; evaluación del piloto; registro, publicación de la rama y Pull Request, sin merge ni nuevas pruebas. No incluye la aprobación de las 14 pruebas |
 | TEST-CFG-002, segunda ronda | Usuario del proyecto | 2026-12-31 | Ejecución de INTG-02, 03, 04, 06, 10, 11 y 14; aprobación de la consolidación de evidencias; registro y publicación de la rama. No incluye la aprobación de las 14 pruebas. El Pull Request se abrió y fusionó después (PR #22) |
 | CFG-002 y TEST-CFG-002, cierre | Usuario del proyecto | 2026-12-31 | Evaluación funcional de INTG-07, 09, 12 y 13; cierre funcional como COMPLETADO CON LIMITACIONES, con resultado SATISFACTORIO CON OBSERVACIONES; registro, publicación de la rama y Pull Request, sin merge ni nuevas pruebas. INTG-12, solo por el manejo funcional de la falla |
+| CFG-003 | Usuario del proyecto | 2027-01-02 | Diseño ajustado; creación local de `.claude/settings.json` con reglas permanentes y actualización de la bitácora; publicación de la rama y Pull Request, sin merge ni pruebas. No incluye cambios en agentes, OneDrive ni permisos del conector |
 
 ### Equivalencia de estados anteriores
 
@@ -1036,6 +1038,67 @@ Reglas:
 - **Próxima actividad:** resolver los pendientes que se conservan, sujeta a
   aprobación.
 
+## CFG-003: Controles técnicos del conector Microsoft 365
+
+- **ID:** CFG-003
+- **Fecha:** 2027-01-02
+- **Objetivo:** impedir con controles técnicos, y no solo con instrucciones, el uso
+  de correo, calendario y escritura desde Claude Code.
+- **Conceptos:** defensa por capas, mínimo privilegio, reglas de rechazo y permisos
+  efectivos.
+- **Capas del diseño:**
+  - A. Reglas de permisos en Claude Code: creadas en local.
+  - B. Restricciones del conector Microsoft 365: pendientes, a cargo del usuario.
+  - C. Identidad independiente para producción: pendiente.
+  - Ni A ni B garantizan un aislamiento documental completo.
+- **Procedimiento:** contrastar la sintaxis, los nombres, el alcance, la prioridad y
+  la compatibilidad con la nube con la documentación de Claude Code; comparar los
+  patrones con el inventario de herramientas; crear el archivo.
+- **Reglas permanentes,** en `.claude/settings.json`:
+  - Correo y calendario: herramientas `outlook_*`, y `read_resource` con direcciones
+    de correo o calendario.
+  - Escritura en OneDrive: copiar, crear carpetas, eliminar, mover, renombrar,
+    actualizar y subir archivos.
+  - Otras lecturas que los agentes no usan: contactos, perfil de la cuenta, búsqueda
+    en todo OneDrive, datos generales de la unidad y recursos MCP.
+- **Regla temporal de diagnóstico:** rechazar `read_resource` con la página 99999, para
+  probar el mecanismo sin usar direcciones de correo. No está en el archivo
+  definitivo. Se aplicaría solo durante la prueba y con autorización.
+- **Resultado esperado:** las herramientas bloqueadas no aparecen en la sesión y los
+  agentes siguen leyendo sus documentos.
+- **Resultado obtenido:** archivo creado. Ninguna regla se probó.
+- **Observación, no es una prueba:** al crear el archivo, la sesión de desarrollo
+  informó que se retiraron 33 herramientas de Microsoft 365 y las dos de lectura de
+  recursos MCP, las que se bloquean por nombre. Las reglas por parámetro de
+  `read_resource` siguen sin comprobar.
+- **Estado:** EN EJECUCIÓN
+- **Aprobación:** usuario del proyecto; 2027-01-02; diseño ajustado, creación local
+  del archivo, actualización de la bitácora, publicación de la rama y Pull Request,
+  sin merge ni pruebas.
+- **Resultado de la validación:** NO EVALUADO
+- **Evidencia:** `.claude/settings.json`, Pull Request titulado "[CFG-003] Reglas de
+  permisos del conector" y comparación de los patrones con el inventario de herramientas: no alcanzan a las dos que usan los agentes ni a las de
+  Git, archivos, terminal y búsqueda que usa el desarrollo.
+- **Limitaciones:**
+  - `read_resource` no garantiza aislamiento documental: puede leer archivos de otras
+    carpetas de OneDrive.
+  - Permisos efectivos de Microsoft 365: NO VERIFICADOS. Las reglas no cambian los que
+    tiene concedidos el conector.
+  - Las reglas de `read_resource` y del perfil dependen de que el conector se llame
+    `Microsoft_365`. Con otro nombre, el coordinador podría leer correo con esa
+    herramienta.
+  - Según la documentación, rigen en sesiones de la nube iniciadas con este único
+    repositorio. No rigen en Projects ni si se agrega otro repositorio.
+  - Las herramientas nuevas o renombradas no quedan cubiertas.
+  - El coordinador conserva otras herramientas, como la terminal.
+  - También limitan las sesiones de desarrollo: no se pueden leer recursos MCP ni
+    buscar en todo OneDrive.
+- **Decisiones:**
+  - No usar identificadores temporales del conector en las reglas.
+  - No usar correos reales ni direcciones inventadas en las pruebas.
+  - Mantener sin cambios los agentes, OneDrive y los permisos del conector.
+- **Próxima actividad:** ejecutar las pruebas de seguridad, sujetas a aprobación.
+
 ## Cambios aprobados
 
 - Creación de esta bitácora y de `VALIDACIONES_TECNICAS.md`.
@@ -1062,6 +1125,7 @@ Reglas:
 - Registro del piloto multiagente (TEST-CFG-002).
 - Registro de la segunda ronda de pruebas integradas (TEST-CFG-002).
 - Cierre funcional de CFG-002 y TEST-CFG-002.
+- Reglas de permisos para el conector de Microsoft 365 (CFG-003).
 
 ## Actividades pendientes
 
@@ -1130,7 +1194,13 @@ Reglas:
 - [ ] Probar el manejo de errores reales de lectura (TEST-CFG-002).
 - [ ] Definir la seguridad previa al despliegue público (TEST-CFG-002).
 - [x] Autorizar la publicación del cierre de CFG-002 y TEST-CFG-002.
-- [ ] Verificar el merge del cierre de CFG-002 y TEST-CFG-002.
+- [x] Verificar el merge del cierre de CFG-002 y TEST-CFG-002 (PR #23, `7efa60f`).
+- [x] Aprobar el diseño de CFG-003 y autorizar la creación local de las reglas.
+- [x] Autorizar la publicación de CFG-003.
+- [ ] Verificar el merge de CFG-003.
+- [ ] Autorizar y ejecutar las pruebas de seguridad de CFG-003.
+- [ ] Decidir las restricciones del conector (CFG-003, capa B).
+- [ ] Diseñar la identidad independiente para producción (CFG-003, capa C).
 - [x] Autorizar la publicación del registro de la segunda ronda de TEST-CFG-002.
 - [x] Autorizar la publicación del checkpoint de TEST-CFG-002.
 - [x] Verificar el merge del checkpoint de TEST-CFG-002.
@@ -1196,7 +1266,7 @@ ARQUITECTURA DEL MVP:
 
 ESTRUCTURA:
 - GitHub: 01_documentacion, 02_conocimiento, 03_configuracion,
-  04_evaluaciones, .claude/agents y .claude/skills.
+  04_evaluaciones, .claude/agents, .claude/skills y .claude/settings.json.
 - OneDrive: Asistente-ingreso-unsl/02_conocimiento/ con matematica y
   entorno_virtual; cada una tiene un PDF y un Markdown. entorno_virtual suma
   las transcripciones validadas de ENV-001 a ENV-004, y matematica, las de
@@ -1212,6 +1282,8 @@ estudiantes. Pendientes: aislamiento técnico de herramientas, permisos efectivo
 de Microsoft 365, verificación de citas documentales, manejo de errores reales de
 lectura y seguridad previa al despliegue público. Los agentes requieren que el
 conector se llame Microsoft_365: usar sesiones abiertas por el usuario.
+EN EJECUCIÓN: CFG-003, reglas de permisos creadas y sin probar. No garantizan
+aislamiento documental.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con
 los controles técnicos del conector sin definir.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
@@ -1238,7 +1310,7 @@ evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
 PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es
-definir los controles técnicos del conector de Microsoft 365; requiere aprobación
+probar las reglas de CFG-003; requiere aprobación
 explícita del usuario. No crear sesiones de evaluación sin autorización expresa.
 
 Resumí el estado y esperá instrucciones.
