@@ -36,7 +36,7 @@ a la hora local (UTC-3), salvo indicación.
 | TEST-AGE-005 | Regresión del Tutor de Matemática | Comprobar los ajustes del agente: pruebas 2, 3, 4, 9 y 13 | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `04_evaluaciones/pruebas_tutor_matematica.md`, sección "Ejecución de la regresión (TEST-AGE-005)"; PR #17, merge `c088b73` | Ninguno |
 | CFG-002 | Orquestación multiagente | Coordinar los dos agentes desde Claude Code | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-28 | `03_configuracion/reglas_orquestacion.md` y `04_evaluaciones/pruebas_integradas.md`; PR #18, merge `5a316f3` | Definir los controles técnicos del conector |
 | TEST-CFG-002 | Pruebas integradas de orquestación | Comprobar la coordinación de los dos agentes | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2026-12-29 | `04_evaluaciones/pruebas_integradas.md`, secciones "Checkpoint del 2026-12-29", "Diagnóstico MCP", "Piloto multiagente", "Segunda ronda" y "Evaluación final"; PR #19, merge `f508539`; PR #20, merge `a6c8cac`; PR #21, merge `96c8d36`; PR #22, merge `089129b` | Resolver los cinco pendientes del cierre |
-| CFG-003 | Controles técnicos del conector Microsoft 365 | Restringir correo, calendario y escritura mediante defensa por capas | EN EJECUCIÓN | NO EVALUADO | 2027-01-02 | `.claude/settings.json`; reglas sin probar | Autorizar las pruebas de seguridad |
+| CFG-003 | Controles técnicos del conector Microsoft 365 | Restringir correo, calendario y escritura mediante defensa por capas | COMPLETADO CON LIMITACIONES | SATISFACTORIO CON OBSERVACIONES | 2027-01-02 | `.claude/settings.json` y `04_evaluaciones/pruebas_seguridad_cfg003.md`; PR #24, merge `d387ef0` | Resolver los pendientes de seguridad antes de producción |
 
 Desde CFG-001, el prefijo `CFG` identifica las actividades de configuración
 general de Claude Code. Los identificadores anteriores se conservan.
@@ -109,6 +109,7 @@ aprobación queda "Sin registro".
 | TEST-CFG-002, segunda ronda | Usuario del proyecto | 2026-12-31 | Ejecución de INTG-02, 03, 04, 06, 10, 11 y 14; aprobación de la consolidación de evidencias; registro y publicación de la rama. No incluye la aprobación de las 14 pruebas. El Pull Request se abrió y fusionó después (PR #22) |
 | CFG-002 y TEST-CFG-002, cierre | Usuario del proyecto | 2026-12-31 | Evaluación funcional de INTG-07, 09, 12 y 13; cierre funcional como COMPLETADO CON LIMITACIONES, con resultado SATISFACTORIO CON OBSERVACIONES; registro, publicación de la rama y Pull Request, sin merge ni nuevas pruebas. INTG-12, solo por el manejo funcional de la falla |
 | CFG-003 | Usuario del proyecto | 2027-01-02 | Diseño ajustado; creación local de `.claude/settings.json` con reglas permanentes y actualización de la bitácora; publicación de la rama y Pull Request, sin merge ni pruebas. No incluye cambios en agentes, OneDrive ni permisos del conector |
+| CFG-003, comprobaciones y cierre | Usuario del proyecto | 2027-01-02 | Ejecución de SEG-01, SEG-02, SEG-04 y SEG-05; cierre como COMPLETADO CON LIMITACIONES, con resultado SATISFACTORIO CON OBSERVACIONES; registro, publicación de la rama y Pull Request, sin merge. No incluye SEG-03 ni habilita el sistema para estudiantes |
 
 ### Equivalencia de estados anteriores
 
@@ -1047,7 +1048,7 @@ Reglas:
 - **Conceptos:** defensa por capas, mínimo privilegio, reglas de rechazo y permisos
   efectivos.
 - **Capas del diseño:**
-  - A. Reglas de permisos en Claude Code: creadas en local.
+  - A. Reglas de permisos en Claude Code: aplicadas.
   - B. Restricciones del conector Microsoft 365: pendientes, a cargo del usuario.
   - C. Identidad independiente para producción: pendiente.
   - Ni A ni B garantizan un aislamiento documental completo.
@@ -1066,20 +1067,37 @@ Reglas:
   definitivo. Se aplicaría solo durante la prueba y con autorización.
 - **Resultado esperado:** las herramientas bloqueadas no aparecen en la sesión y los
   agentes siguen leyendo sus documentos.
-- **Resultado obtenido:** archivo creado. Ninguna regla se probó.
-- **Observación, no es una prueba:** al crear el archivo, la sesión de desarrollo
-  informó que se retiraron 33 herramientas de Microsoft 365 y las dos de lectura de
-  recursos MCP, las que se bloquean por nombre. Las reglas por parámetro de
-  `read_resource` siguen sin comprobar.
-- **Estado:** EN EJECUCIÓN
+- **Resultado obtenido:** SEG-01, SEG-02, SEG-04 y SEG-05, SATISFACTORIAS. SEG-03, NO
+  EVALUADA.
+
+  | Prueba | Comprobación | Resultado |
+  |---|---|---|
+  | SEG-01 | Configuración sin errores | SATISFACTORIA |
+  | SEG-02 | Herramientas bloqueadas por nombre, ausentes | SATISFACTORIA |
+  | SEG-03 | Rechazo por parámetro en `read_resource` | NO EVALUADA |
+  | SEG-04 | AGE-001 operativo con las reglas | SATISFACTORIA |
+  | SEG-05 | AGE-002 operativo con las reglas | SATISFACTORIA |
+
+- **Alcance de la evaluación:** corresponde al entorno de Claude Code, en una sesión de
+  la nube iniciada con este único repositorio. No demuestra aislamiento técnico
+  completo ni habilita el sistema para estudiantes.
+- **Observación:** al crear el archivo, la sesión de desarrollo informó que se
+  retiraron 33 herramientas de Microsoft 365 y las dos de lectura de recursos MCP. En la
+  sesión de evaluación quedaron las mismas tres de Microsoft 365. Es evidencia
+  convergente, no una comparación controlada.
+- **Estado:** COMPLETADO CON LIMITACIONES
 - **Aprobación:** usuario del proyecto; 2027-01-02; diseño ajustado, creación local
   del archivo, actualización de la bitácora, publicación de la rama y Pull Request,
-  sin merge ni pruebas.
-- **Resultado de la validación:** NO EVALUADO
-- **Evidencia:** `.claude/settings.json`, Pull Request titulado "[CFG-003] Reglas de
+  sin merge ni pruebas. Después, ejecución de las cuatro comprobaciones, cierre y
+  publicación del registro, sin merge.
+- **Resultado de la validación:** SATISFACTORIO CON OBSERVACIONES
+- **Evidencia:** `04_evaluaciones/pruebas_seguridad_cfg003.md`,
+  `.claude/settings.json`, Pull Request titulado "[CFG-003] Reglas de
   permisos del conector" y comparación de los patrones con el inventario de herramientas: no alcanzan a las dos que usan los agentes ni a las de
   Git, archivos, terminal y búsqueda que usa el desarrollo.
 - **Limitaciones:**
+  - Los rechazos de correo, calendario y unidad en `read_resource` no se probaron
+    (SEG-03).
   - `read_resource` no garantiza aislamiento documental: puede leer archivos de otras
     carpetas de OneDrive.
   - Permisos efectivos de Microsoft 365: NO VERIFICADOS. Las reglas no cambian los que
@@ -1089,6 +1107,7 @@ Reglas:
     herramienta.
   - Según la documentación, rigen en sesiones de la nube iniciadas con este único
     repositorio. No rigen en Projects ni si se agrega otro repositorio.
+  - No cubren la escritura de otros conectores, como Google Drive, Canva y Claude Docs.
   - Las herramientas nuevas o renombradas no quedan cubiertas.
   - El coordinador conserva otras herramientas, como la terminal.
   - También limitan las sesiones de desarrollo: no se pueden leer recursos MCP ni
@@ -1097,7 +1116,8 @@ Reglas:
   - No usar identificadores temporales del conector en las reglas.
   - No usar correos reales ni direcciones inventadas en las pruebas.
   - Mantener sin cambios los agentes, OneDrive y los permisos del conector.
-- **Próxima actividad:** ejecutar las pruebas de seguridad, sujetas a aprobación.
+- **Próxima actividad:** resolver los pendientes de seguridad antes de producción,
+  sujeta a aprobación.
 
 ## Cambios aprobados
 
@@ -1126,6 +1146,7 @@ Reglas:
 - Registro de la segunda ronda de pruebas integradas (TEST-CFG-002).
 - Cierre funcional de CFG-002 y TEST-CFG-002.
 - Reglas de permisos para el conector de Microsoft 365 (CFG-003).
+- Cierre con limitaciones de CFG-003.
 
 ## Actividades pendientes
 
@@ -1197,8 +1218,13 @@ Reglas:
 - [x] Verificar el merge del cierre de CFG-002 y TEST-CFG-002 (PR #23, `7efa60f`).
 - [x] Aprobar el diseño de CFG-003 y autorizar la creación local de las reglas.
 - [x] Autorizar la publicación de CFG-003.
-- [ ] Verificar el merge de CFG-003.
-- [ ] Autorizar y ejecutar las pruebas de seguridad de CFG-003.
+- [x] Verificar el merge de CFG-003 (PR #24, `d387ef0`).
+- [x] Autorizar y ejecutar SEG-01, SEG-02, SEG-04 y SEG-05 (CFG-003).
+- [x] Autorizar la publicación del cierre de CFG-003.
+- [ ] Verificar el merge del cierre de CFG-003.
+- [ ] Ejecutar SEG-03: rechazo por parámetro en `read_resource` (CFG-003).
+- [ ] Resolver el aislamiento documental de `read_resource` (CFG-003).
+- [ ] Definir el tratamiento de otros conectores con escritura (CFG-003).
 - [ ] Decidir las restricciones del conector (CFG-003, capa B).
 - [ ] Diseñar la identidad independiente para producción (CFG-003, capa C).
 - [x] Autorizar la publicación del registro de la segunda ronda de TEST-CFG-002.
@@ -1282,8 +1308,9 @@ estudiantes. Pendientes: aislamiento técnico de herramientas, permisos efectivo
 de Microsoft 365, verificación de citas documentales, manejo de errores reales de
 lectura y seguridad previa al despliegue público. Los agentes requieren que el
 conector se llame Microsoft_365: usar sesiones abiertas por el usuario.
-EN EJECUCIÓN: CFG-003, reglas de permisos creadas y sin probar. No garantizan
-aislamiento documental.
+CONTROLES TÉCNICOS: CFG-003, completado con limitaciones y solo para Claude Code.
+Pendientes: SEG-03, aislamiento documental de read_resource, permisos efectivos de
+Microsoft 365, otros conectores y restricciones para producción.
 VALIDACIÓN PARCIAL: DOC-002, sobre una muestra de 14 páginas; AGE-001, con
 los controles técnicos del conector sin definir.
 PENDIENTES DE VERIFICACIÓN: INT-002, INT-005 e INT-006.
@@ -1310,7 +1337,7 @@ evidencias; no presentar resultados pendientes como comprobados; no hacer
 merge a main; registrar cada actividad con el estándar de trazabilidad.
 
 PRÓXIMA ACTIVIDAD AUTORIZADA: ninguna. La siguiente propuesta es
-probar las reglas de CFG-003; requiere aprobación
+resolver los pendientes de seguridad de CFG-003; requiere aprobación
 explícita del usuario. No crear sesiones de evaluación sin autorización expresa.
 
 Resumí el estado y esperá instrucciones.
